@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OFFOLIO 2027 : la liste des besoins</title>
+<meta name="claude:search" content="Interface pour valider, modifier, compléter ou supprimer une liste de besoins à automatiser classés par système, avec note valeur × facilité, jours estimés et réévaluation par IA. Fond noir quadrillé, violet et rose.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f4f4f6;--mute:#a4a4a4;--line:#26262c;--vio:#9d00ff;--vio2:#b84dff;--pink:#e0218a;--card:#0c0c10;--ok:#2fd27a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:var(--ink);font:15px/1.45 "Hanken Grotesk",system-ui,sans-serif;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:34px 34px;background-attachment:fixed}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 16px 150px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-weight:800;font-size:20px;background:linear-gradient(90deg,#7546ea,#e0218a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-size:13px;color:var(--mute)}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.05;margin:18px 0 8px;font-weight:800}
+.lead{color:#d8d8de;margin:0 0 14px;max-width:720px}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.lab::before{content:"";width:18px;height:2px;background:var(--pink)}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:#cfcfd6}
+.how b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.leg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#cfcfd6;display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:16px}
+.leg span{display:inline-flex;align-items:center;gap:5px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;position:sticky;top:0;z-index:5;background:#000;padding-top:8px}
+.tabs button{flex:none}
+button{font:inherit;cursor:pointer;border:1px solid #3a3a44;background:#111117;color:var(--ink);border-radius:99px;padding:6px 12px;font-size:13px}
+button:hover{border-color:var(--vio2)}
+button.on{background:var(--vio);border-color:var(--vio);color:#fff}
+.sys{margin:0 0 18px}
+.sys h2{font-size:20px;margin:0 0 8px;display:flex;align-items:baseline;gap:10px}
+.sys h2 small{font-size:13px;color:var(--mute);font-weight:500}
+.need{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.need.st-ok{border-color:#1f6b45;background:#06130c}
+.need.st-mod{border-color:var(--vio2)}
+.need.st-add{border-color:var(--pink)}
+.need.st-del{opacity:.45}
+.need.st-del .nm{text-decoration:line-through}
+.nm{font-weight:700;font-size:15px}
+.badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:1px 7px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.b-ok{background:#0f3a24;color:#7ff0b3}.b-mod{background:#2a0b45;color:#e2b8ff}.b-add{background:#3d0a25;color:#ffb3dc}.b-del{background:#2a2a30;color:#bbb}.b-ia{background:#1a1a40;color:#b9c4ff}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mute);margin-top:4px}
+.v{padding:1px 8px;border-radius:99px;font-weight:700;font-size:12px}
+.v1{background:#222;color:#ccc}.v2{background:#2a0b45;color:#e2b8ff}.v3{background:var(--vio);color:#fff}
+.g{display:inline-flex;gap:3px}
+.g b{width:19px;height:19px;border-radius:5px;display:grid;place-items:center;font-size:10.5px;font-weight:800}
+.g0{background:#17171c;color:#555}.g1{background:#2a0f1e;color:#ffb3dc}.g2{background:#7a1250;color:#fff}.g3{background:var(--pink);color:#fff}
+.days{color:#d8d8de;font-weight:700}
+.score{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:17px;background:#17171c;color:#888;grid-row:span 2}
+.s9{background:linear-gradient(135deg,#7546ea,#e0218a);color:#fff}.s6{background:#2a0b45;color:#e2b8ff}.s4{background:#1d1d24;color:#ccc}
+.why{grid-column:1/-1;font-size:12.5px;color:#b9c4ff;background:#0d0d22;border-radius:8px;padding:6px 9px}
+.com{grid-column:1/-1;font-size:12.5px;color:#e6d0dc;background:#12040c;border-radius:8px;padding:6px 9px}
+.acts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.acts button{padding:4px 11px;font-size:12.5px}
+.acts .a-ok.on{background:#0f3a24;border-color:var(--ok);color:#7ff0b3}
+.edit{grid-column:1/-1;display:grid;gap:8px;background:#0a0a0e;border:1px dashed #3a3a44;border-radius:8px;padding:10px}
+.edit label{font-size:12px;color:var(--mute);display:grid;gap:4px}
+input,textarea{font:inherit;font-size:14px;color:var(--ink);background:#15151b;border:1px solid #33333c;border-radius:8px;padding:7px 9px;width:100%}
+textarea{min-height:56px;resize:vertical}
+.vpick{display:flex;gap:6px;flex-wrap:wrap}
+.vpick button.on{background:var(--vio)}
+.addbtn{border-style:dashed;color:#ffb3dc;border-color:#6b1a45;background:transparent;margin-top:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(8,8,12,.96);border-top:1px solid #33333c;z-index:10;backdrop-filter:blur(6px)}
+.bar .in{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.cnt{font-size:13px;color:#cfcfd6;display:flex;gap:10px;flex-wrap:wrap}
+.cnt b{color:var(--ink)}
+.prog{height:4px;border-radius:9px;background:#1b1b22;flex:1 1 100%}.prog i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--vio),var(--pink));width:0}
+.sp{flex:1}
+.cta{background:linear-gradient(90deg,#7546ea,#e0218a);border:0;color:#fff;font-weight:700}
+.ia{background:#1a1a40;border-color:#4a55c0;color:#dfe4ff;font-weight:700}
+.ia[disabled]{opacity:.45;cursor:default}
+dialog{background:#0c0c10;color:var(--ink);border:1px solid #3a3a44;border-radius:12px;max-width:640px;width:calc(100% - 24px)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+pre{white-space:pre-wrap;font:13px/1.45 "Hanken Grotesk",sans-serif;background:#15151b;border-radius:8px;padding:10px;max-height:46vh;overflow:auto}
+.msg{font-size:13px;color:#b9c4ff}
+.prop{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0 0}.prop img{display:block;width:100%;max-width:720px;margin:0 auto;border-radius:6px}.dl{text-align:center;margin-top:10px}.dl a{color:#fff;background:linear-gradient(90deg,#7546ea,#e0218a);padding:7px 14px;border-radius:99px;text-decoration:none;font-size:14px;font-weight:700}
+@media (max-width:700px){.how{grid-template-columns:1fr 1fr}.wrap{padding-bottom:190px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="logo">OFFOLIO</div><div class="tag">2027 · systémiser OFFOLIO</div></div>
+<div class="lab">01 · La proposition</div>
+<div class="prop"><img src="recto.png" alt="One pager OFFOLIO 2027 : la carte des six systèmes, la demi-journée de formation, mon rôle et l'effort"><div class="dl"><a href="one-pager-offolio.pdf" target="_blank" rel="noopener">Télécharger le one pager en PDF</a></div></div>
+<div class="lab" style="margin-top:26px">02 · La liste des besoins</div>
+<h1>Cette liste est-elle la bonne ?</h1>
+<p class="lead">Voici les idées de besoins à systémiser, rangées par système et triées par note. Passe-les en revue : c'est ta liste, pas la mienne. Tes choix restent sur ton appareil, tu peux revenir plus tard. Quand tu as fini, clique sur « Envoyer mes retours » : je recalcule les critères, les jours et les notes des besoins que tu as changés.</p>
+<div class="how">
+<div><b>✓ Valider</b>le besoin est bon tel quel</div>
+<div><b>✎ Modifier</b>le renommer, préciser, changer sa valeur</div>
+<div><b>＋ Compléter</b>ajouter un besoin qui manque</div>
+<div><b>✕ Supprimer</b>il ne sert pas chez OFFOLIO</div>
+</div>
+<div class="leg">
+<span>Valeur <i class="v v1">1 utile</i><i class="v v2">2 important</i><i class="v v3">3 critique</i></span>
+<span>Effort, de 0 à 3 par critère : <span class="g"><b class="g1">O</b></span> outils <span class="g"><b class="g1">D</b></span> données <span class="g"><b class="g1">J</b></span> jugement de l'IA <span class="g"><b class="g1">S</b></span> sortie vers l'extérieur</span>
+<span>Jours : 0-3 pts → 2 j · 4-6 → 4 j · 7-12 → 8 j</span>
+<span>Note = valeur × facilité <i class="score s9" style="width:22px;height:22px;font-size:12px;display:inline-grid">9</i> prioritaire</span>
+</div>
+<div class="tabs" id="tabs"></div>
+<div id="list"></div>
+</div>
+<div class="bar"><div class="in">
+<div class="prog"><i id="prog"></i></div>
+<div class="cnt" id="cnt"></div>
+<span class="sp"></span>
+<button class="ia" id="ia" hidden title="L'IA recalcule critères, valeur, jours et note des besoins modifiés ou ajoutés">✦ Réévaluer avec l'IA</button>
+<button class="cta" id="send">Envoyer mes retours</button>
+</div><div class="in" style="padding-top:0"><span class="msg" id="msg"></span></div></div>
+<dialog id="dlg">
+<h2 style="margin:0 0 6px;font-size:20px">Tes retours</h2>
+<p style="margin:0 0 8px;color:#cfcfd6;font-size:14px">Un mot général pour Stéphane (facultatif) :</p>
+<textarea id="gen" placeholder="Ce qui te frappe, ce qui manque, par où tu commencerais…"></textarea>
+<p style="margin:10px 0 6px;color:#cfcfd6;font-size:14px">Ce qui part :</p>
+<pre id="sum"></pre>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+<a id="mail" class="cta" style="text-decoration:none;border-radius:99px;padding:7px 14px;font-size:14px">Envoyer par e-mail</a>
+<button id="copy">Copier le texte</button>
+<button id="close">Fermer</button>
+</div>
+</dialog>
+<script id="seed" type="application/json">
+[{"s": "Trouver les clients", "n": "Trouver les bons interlocuteurs", "v": 3, "g": [1, 1, 2, 0], "f": null}, {"s": "Trouver les clients", "n": "Rédiger les séquences", "v": 3, "g": [2, 1, 2, 3], "f": null}, {"s": "Trouver les clients", "n": "Qualifier les réponses et poser les rendez-vous", "v": 3, "g": [2, 1, 2, 2], "f": null}, {"s": "Trouver les clients", "n": "Enrichir et vérifier les coordonnées", "v": 2, "g": [1, 2, 0, 0], "f": null}, {"s": "Trouver les clients", "n": "Constituer la liste des comptes cibles", "v": 3, "g": [1, 2, 2, 0], "f": null}, {"s": "Trouver les clients", "n": "Noter les comptes", "v": 3, "g": [0, 2, 2, 0], "f": null}, {"s": "Trouver les clients", "n": "Détecter les signaux d'achat", "v": 3, "g": [2, 1, 2, 0], "f": null}, {"s": "Trouver les clients", "n": "Tenir à jour le profil de compte idéal", "v": 2, "g": [0, 1, 2, 0], "f": null}, {"s": "Trouver les clients", "n": "Préparer les sessions d'appels", "v": 2, "g": [0, 1, 2, 0], "f": null}, {"s": "Trouver les clients", "n": "Traiter les leads entrants", "v": 2, "g": [2, 1, 2, 0], "f": null}, {"s": "Trouver les clients", "n": "Réactiver les anciens contacts", "v": 2, "g": [1, 1, 2, 2], "f": null}, {"s": "Trouver les clients", "n": "Publier du contenu", "v": 2, "g": [2, 1, 2, 2], "f": null}, {"s": "Trouver les clients", "n": "Suivre les changements de poste", "v": 2, "g": [2, 1, 0, 0], "f": null}, {"s": "Trouver les clients", "n": "Exploiter les salons", "v": 2, "g": [2, 2, 2, 3], "f": null}, {"s": "Trouver les clients", "n": "Veiller sur les appels d'offres publics", "v": 2, "g": [2, 2, 2, 0], "f": null}, {"s": "Trouver les clients", "n": "Organiser les webinars", "v": 1, "g": [2, 1, 0, 2], "f": null}, {"s": "Trouver les clients", "n": "Tenir le site à jour", "v": 1, "g": [2, 0, 1, 1], "f": null}, {"s": "Trouver les clients", "n": "Prospecter avec les partenaires", "v": 1, "g": [1, 2, 0, 1], "f": null}, {"s": "Trouver les clients", "n": "Repérer les contacts qui réagissent", "v": 1, "g": [2, 1, 1, 0], "f": null}, {"s": "Vendre", "n": "Préparer chaque démo", "v": 3, "g": [1, 0, 2, 0], "f": null}, {"s": "Vendre", "n": "Faire le compte rendu de rendez-vous", "v": 3, "g": [1, 0, 2, 0], "f": null}, {"s": "Vendre", "n": "Mettre le deal à jour", "v": 2, "g": [0, 1, 2, 0], "f": null}, {"s": "Vendre", "n": "Envoyer le récapitulatif après la démo", "v": 2, "g": [1, 0, 2, 1], "f": null}, {"s": "Vendre", "n": "Générer proposition et devis", "v": 3, "g": [1, 2, 2, 1], "f": null}, {"s": "Vendre", "n": "Répondre aux questionnaires techniques et sécurité", "v": 3, "g": [0, 2, 2, 1], "f": null}, {"s": "Vendre", "n": "Relancer les deals inactifs", "v": 2, "g": [1, 0, 2, 1], "f": null}, {"s": "Vendre", "n": "Préparer le référencement fournisseur", "v": 2, "g": [0, 2, 0, 1], "f": null}, {"s": "Vendre", "n": "Prévoir le chiffre d'affaires", "v": 2, "g": [0, 2, 1, 0], "f": null}, {"s": "Vendre", "n": "Cartographier le comité d'achat", "v": 2, "g": [0, 1, 2, 0], "f": null}, {"s": "Vendre", "n": "Préparer le contrat et la signature", "v": 2, "g": [2, 1, 0, 1], "f": null}, {"s": "Vendre", "n": "Analyser les deals gagnés et perdus", "v": 2, "g": [0, 2, 2, 0], "f": null}, {"s": "Vendre", "n": "Briefer Cyril avant un rendez-vous de direction", "v": 1, "g": [0, 0, 2, 0], "f": null}, {"s": "Vendre", "n": "Adapter la démo au secteur", "v": 2, "g": [2, 2, 2, 0], "f": null}, {"s": "Vendre", "n": "Suivre un essai ou une preuve de concept", "v": 2, "g": [2, 1, 2, 1], "f": null}, {"s": "Délivrer", "n": "Faire les comptes rendus d'atelier", "v": 3, "g": [1, 0, 2, 0], "f": null}, {"s": "Délivrer", "n": "Lancer le déploiement à la signature", "v": 3, "g": [2, 2, 0, 0], "f": null}, {"s": "Délivrer", "n": "Suivre les jalons", "v": 3, "g": [2, 1, 1, 0], "f": null}, {"s": "Délivrer", "n": "Préparer le lancement", "v": 2, "g": [1, 0, 2, 1], "f": null}, {"s": "Délivrer", "n": "Informer le client chaque semaine", "v": 2, "g": [1, 0, 2, 1], "f": null}, {"s": "Délivrer", "n": "Clôturer le déploiement", "v": 2, "g": [1, 1, 2, 1], "f": null}, {"s": "Délivrer", "n": "Collecter les données du client", "v": 2, "g": [1, 2, 0, 2], "f": null}, {"s": "Délivrer", "n": "Former les utilisateurs", "v": 2, "g": [2, 0, 0, 2], "f": null}, {"s": "Délivrer", "n": "Remonter les bugs et demandes au produit", "v": 2, "g": [2, 1, 2, 0], "f": null}, {"s": "Délivrer", "n": "Enrichir la base de connaissances", "v": 2, "g": [1, 1, 2, 1], "f": null}, {"s": "Délivrer", "n": "Répondre aux questions courantes", "v": 3, "g": [2, 2, 3, 2], "f": null}, {"s": "Délivrer", "n": "Embarquer les partenaires intégrateurs", "v": 1, "g": [1, 2, 0, 2], "f": null}, {"s": "Délivrer", "n": "Créer les accès utilisateurs", "v": 1, "g": [2, 0, 0, 0], "f": null}, {"s": "Délivrer", "n": "Suivre les projets des partenaires", "v": 1, "g": [2, 2, 0, 0], "f": null}, {"s": "Fidéliser", "n": "Préparer les renouvellements", "v": 3, "g": [1, 2, 2, 1], "f": null}, {"s": "Fidéliser", "n": "Repérer les ventes additionnelles", "v": 3, "g": [2, 1, 2, 0], "f": null}, {"s": "Fidéliser", "n": "Mesurer la satisfaction", "v": 2, "g": [1, 1, 0, 2], "f": null}, {"s": "Fidéliser", "n": "Collecter témoignages et cas clients", "v": 2, "g": [1, 1, 2, 1], "f": null}, {"s": "Fidéliser", "n": "Surveiller les sponsors chez le client", "v": 2, "g": [2, 1, 0, 0], "f": null}, {"s": "Fidéliser", "n": "Préparer les revues trimestrielles", "v": 2, "g": [2, 1, 2, 0], "f": null}, {"s": "Fidéliser", "n": "Calculer la santé de chaque client", "v": 3, "g": [3, 2, 2, 0], "f": null}, {"s": "Fidéliser", "n": "Alerter sur un risque de départ", "v": 3, "g": [1, 2, 2, 0], "f": null}, {"s": "Fidéliser", "n": "Informer les clients des nouveautés", "v": 1, "g": [1, 0, 2, 2], "f": null}, {"s": "Fidéliser", "n": "Suivre la consommation AI EXPERT", "v": 2, "g": [3, 2, 0, 0], "f": null}, {"s": "Fidéliser", "n": "Animer un programme de recommandation", "v": 1, "g": [1, 1, 1, 1], "f": null}, {"s": "Piloter", "n": "Envoyer le rapport du lundi", "v": 3, "g": [1, 0, 2, 0], "f": null}, {"s": "Piloter", "n": "Préparer les revues garder ou couper", "v": 3, "g": [1, 1, 2, 0], "f": null}, {"s": "Piloter", "n": "Tenir un tableau de bord à jour", "v": 2, "g": [2, 2, 0, 0], "f": null}, {"s": "Piloter", "n": "Relancer les paiements", "v": 3, "g": [3, 1, 1, 2], "f": null}, {"s": "Piloter", "n": "Suivre les coûts des outils et de l'IA", "v": 2, "g": [2, 2, 0, 0], "f": null}, {"s": "Piloter", "n": "Suivre les objectifs annuels", "v": 2, "g": [1, 2, 0, 0], "f": null}, {"s": "Piloter", "n": "Préparer le bilan mensuel", "v": 2, "g": [1, 0, 2, 0], "f": null}, {"s": "Piloter", "n": "Facturer abonnements et usage", "v": 3, "g": [3, 2, 0, 2], "f": null}, {"s": "Piloter", "n": "Veiller sur la concurrence", "v": 1, "g": [1, 1, 2, 0], "f": null}, {"s": "Piloter", "n": "Prévoir la trésorerie", "v": 2, "g": [3, 2, 1, 0], "f": null}, {"s": "Piloter", "n": "Préparer les éléments pour l'expert-comptable", "v": 1, "g": [2, 1, 0, 1], "f": null}, {"s": "Piloter", "n": "Monter les dossiers d'aides et de financement", "v": 2, "g": [0, 2, 2, 1], "f": null}, {"s": "Fiabiliser", "n": "Fixer les règles de saisie", "v": 3, "g": [1, 2, 0, 0], "f": null}, {"s": "Fiabiliser", "n": "Garder HubSpot propre", "v": 3, "g": [1, 2, 2, 0], "f": null}, {"s": "Fiabiliser", "n": "Relier les outils", "v": 3, "g": [3, 2, 0, 0], "f": null}, {"s": "Fiabiliser", "n": "Valider en un clic dans Teams", "v": 3, "g": [2, 0, 0, 0], "f": null}, {"s": "Fiabiliser", "n": "Superviser le système", "v": 3, "g": [3, 1, 0, 0], "f": null}, {"s": "Fiabiliser", "n": "Garantir la souveraineté des données", "v": 3, "g": [1, 3, 1, 0], "f": null}, {"s": "Fiabiliser", "n": "Gérer les droits et les accès", "v": 2, "g": [2, 1, 0, 0], "f": null}, {"s": "Fiabiliser", "n": "Respecter le RGPD en prospection", "v": 2, "g": [2, 2, 0, 0], "f": null}, {"s": "Fiabiliser", "n": "Documenter chaque module", "v": 2, "g": null, "f": 3}, {"s": "Fiabiliser", "n": "Former l'équipe au dépannage", "v": 2, "g": null, "f": 3}, {"s": "Fiabiliser", "n": "Sauvegarder et restaurer", "v": 2, "g": [2, 1, 0, 0], "f": null}, {"s": "Fiabiliser", "n": "Mettre à jour les agents", "v": 2, "g": null, "f": 2}]
+</script>
+<script>
+const MAIL="stephane@wickra.pro";
+const KEY="offolio-besoins-v1";
+const SYS=["Trouver les clients","Vendre","Délivrer","Fidéliser","Piloter","Fiabiliser"];
+const seed=JSON.parse(document.getElementById("seed").textContent);
+let items, filter="Tous", editing=null;
+function fresh(){return seed.map((x,i)=>({id:"b"+i,s:x.s,n:x.n,v:x.v,g:x.g,f:x.f,st:"",o:{n:x.n,v:x.v},c:"",why:"",vFix:false,ia:false}))}
+function load(){try{const r=localStorage.getItem(KEY);if(r){items=JSON.parse(r);return}}catch(e){}items=fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+const tot=g=>g?g.reduce((a,b)=>a+b,0):null;
+const fac=it=>it.g?(tot(it.g)<=3?3:tot(it.g)<=6?2:1):it.f;
+const days=it=>it.g?(tot(it.g)<=3?2:tot(it.g)<=6?4:8):null;
+const score=it=>{const f=fac(it);return f&&it.v?it.v*f:null};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const VL={1:"utile",2:"important",3:"critique"};
+function tabs(){const t=document.getElementById("tabs");t.innerHTML="";["Tous",...SYS].forEach(s=>{const b=document.createElement("button");b.textContent=s==="Tous"?"Tous les systèmes":s;if(s===filter)b.className="on";b.onclick=()=>{filter=s;tabs();render()};t.appendChild(b)})}
+function needHTML(it){
+ const sc=score(it),d=days(it);
+ const scl=sc===9?"s9":sc>=6?"s6":sc?"s4":"";
+ const badge={ok:'<span class="badge b-ok">validé</span>',mod:'<span class="badge b-mod">modifié</span>',add:'<span class="badge b-add">ajouté</span>',del:'<span class="badge b-del">supprimé</span>'}[it.st]||"";
+ const g=it.g?'<span class="g">'+["O","D","J","S"].map((l,k)=>`<b class="g${it.g[k]}" title="${["Outils","Données","Jugement de l'IA","Sortie"][k]} : ${it.g[k]}">${l}</b>`).join("")+'</span>':(it.f?'<span>effort inclus dans chaque besoin</span>':'<span style="color:#ffb3dc">effort à estimer</span>');
+ let h=`<div class="need st-${it.st||"none"}" data-id="${it.id}"><div><span class="nm">${esc(it.n)}</span>${badge}${it.ia?'<span class="badge b-ia">réévalué par l\'IA</span>':""}
+ <div class="meta">${it.v?`<span class="v v${it.v}">${it.v} ${VL[it.v]}</span>`:'<span>valeur à définir</span>'}${g}${d?`<span class="days">${d} j</span>`:it.f?'<span class="days">inclus</span>':""}${it.o.n!==it.n&&it.st!=="add"?`<span>(avant : ${esc(it.o.n)})</span>`:""}</div></div>
+ <div class="score ${scl}" title="Note = valeur × facilité">${sc??"?"}</div>`;
+ if(it.c)h+=`<div class="com">💬 ${esc(it.c)}</div>`;
+ if(it.why)h+=`<div class="why">✦ ${esc(it.why)}</div>`;
+ if(editing===it.id){h+=`<div class="edit"><label>Nom du besoin<input class="e-n" value="${esc(it.n)}"></label>
+ <label>Précision (ce qu'il doit faire, pour qui…)<textarea class="e-c">${esc(it.c)}</textarea></label>
+ <label>Valeur pour OFFOLIO<div class="vpick">${[0,1,2,3].map(v=>`<button type="button" data-v="${v}" class="${(v===0&&!it.vFix)||(v&&it.vFix&&it.v===v)?"on":""}">${v?v+" "+VL[v]:"laisser l'IA proposer"}</button>`).join("")}</div></label>
+ <div class="acts"><button class="a-save cta">Enregistrer</button><button class="a-cancel">Annuler</button></div></div>`}
+ else if(it.st==="del")h+=`<div class="acts"><button class="a-undel">↺ Rétablir</button></div>`;
+ else h+=`<div class="acts"><button class="a-ok ${it.st==="ok"?"on":""}">✓ Valider</button><button class="a-edit">✎ Modifier</button><button class="a-del">✕ Supprimer</button></div>`;
+ return h+"</div>"}
+function render(){
+ const L=document.getElementById("list");let h="";
+ (filter==="Tous"?SYS:[filter]).forEach(s=>{
+  const arr=items.filter(x=>x.s===s).sort((a,b)=>(b.st==="del"?-1:0)-(a.st==="del"?-1:0)||(score(b)??-1)-(score(a)??-1)||b.v-a.v);
+  const live=arr.filter(x=>x.st!=="del").length;
+  h+=`<section class="sys"><h2>${esc(s)} <small>${live} besoin${live>1?"s":""}</small></h2>${arr.map(needHTML).join("")}<button class="addbtn" data-sys="${esc(s)}">＋ Ajouter un besoin dans « ${esc(s)} »</button></section>`});
+ L.innerHTML=h;counts()}
+function counts(){
+ const c={ok:0,mod:0,add:0,del:0};items.forEach(x=>{if(c[x.st]!=null)c[x.st]++});
+ const base=items.filter(x=>x.st!=="add").length,done=items.filter(x=>x.st&&x.st!=="add").length;
+ document.getElementById("cnt").innerHTML=`<span><b>${done}</b>/${base} passés en revue</span><span>✓ ${c.ok}</span><span>✎ ${c.mod}</span><span>＋ ${c.add}</span><span>✕ ${c.del}</span>`;
+ document.getElementById("prog").style.width=(100*done/base)+"%";
+ const pend=items.filter(x=>(x.st==="mod"||x.st==="add")&&!x.ia).length;
+ const ia=document.getElementById("ia");ia.hidden=!sample;ia.disabled=!pend||!sample;ia.textContent=pend?`✦ Réévaluer avec l'IA (${pend})`:"✦ Réévaluer avec l'IA";
+ save()}
+const byId=id=>items.find(x=>x.id===id);
+document.getElementById("list").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.classList.contains("addbtn")){const it={id:"n"+Date.now(),s:b.dataset.sys,n:"Nouveau besoin",v:null,g:null,f:null,st:"add",o:{n:"",v:null},c:"",why:"",vFix:false,ia:false};items.push(it);editing=it.id;render();setTimeout(()=>{const i=document.querySelector(`[data-id="${it.id}"] .e-n`);if(i){i.select();i.scrollIntoView({block:"center"})}},0);return}
+ const card=b.closest(".need");if(!card)return;const it=byId(card.dataset.id);
+ if(b.classList.contains("a-ok")){it.st=it.st==="ok"?"":"ok";render()}
+ else if(b.classList.contains("a-del")){it.st="del";render()}
+ else if(b.classList.contains("a-undel")){it.st=(it.n!==it.o.n||it.c)?"mod":"";render()}
+ else if(b.classList.contains("a-edit")){editing=it.id;render()}
+ else if(b.dataset.v!=null){card.querySelectorAll(".vpick button").forEach(x=>x.classList.toggle("on",x===b))}
+ else if(b.classList.contains("a-cancel")){if(it.st==="add"&&it.n==="Nouveau besoin"&&!it.c)items=items.filter(x=>x!==it);editing=null;render()}
+ else if(b.classList.contains("a-save")){
+  const n=card.querySelector(".e-n").value.trim()||it.n,c=card.querySelector(".e-c").value.trim();
+  const vb=+card.querySelector(".vpick button.on")?.dataset.v||0;
+  const changed=n!==it.n||c!==it.c||(vb&&vb!==it.v)||(!vb&&it.vFix);
+  it.n=n;it.c=c;it.vFix=!!vb;if(vb)it.v=vb;
+  if(changed){it.ia=false;it.why="";if(it.st!=="add")it.st="mod"}
+  editing=null;render()}
+});
+/* ---- IA ---- */
+let sample=null;
+(async()=>{try{sample=await window.claude?.use("sample")}catch(e){}counts()})();
+const msg=t=>document.getElementById("msg").textContent=t;
+document.getElementById("ia").onclick=async()=>{
+ const todo=items.filter(x=>(x.st==="mod"||x.st==="add")&&!x.ia);if(!todo.length||!sample)return;
+ const ref=items.filter(x=>x.g&&!x.st).slice(0,40).map(x=>({besoin:x.n,systeme:x.s,valeur:x.v,O:x.g[0],D:x.g[1],J:x.g[2],S:x.g[3]}));
+ const prompt=`Tu évalues des besoins d'automatisation pour OFFOLIO : éditeur SaaS français d'IA de planification pour industriels (SMART PPM, AI EXPERT, AI LAB), 5-6 personnes, une trentaine de clients, autofinancé. Outils : HubSpot (source de vérité), Lemlist, Lusha, suite Microsoft et Teams. Chaque besoin sera construit en code maison (avec Claude Code), puis rodé 6 semaines.
+
+Grille, à appliquer strictement :
+- valeur (1 à 3) : 1 utile, 2 important, 3 critique pour le chiffre d'affaires ou la survie de l'entreprise.
+- O outils (0-3) : 0 un seul outil, 1 deux outils reliés, 2 trois outils, 3 plus de trois outils ou intégration critique.
+- D données (0-3) : 0 rien à structurer, 1 quelques champs, 2 un registre à créer ou fiabiliser, 3 plusieurs registres reliés ou données sensibles.
+- J jugement de l'IA (0-3) : 0 aucune IA, 1 l'IA suggère, 2 l'IA rédige ou classe et un humain valide, 3 l'IA décide seule.
+- S sortie vers l'extérieur (0-3) : 0 reste en interne, 1 brouillon validé avant envoi, 2 envoi automatique ciblé, 3 envois en volume.
+
+Exemples déjà notés, pour rester cohérent avec eux :
+${JSON.stringify(ref)}
+
+Besoins à (ré)évaluer. Le dirigeant d'OFFOLIO les a renommés, précisés ou ajoutés. Quand "valeur_fixee" est vrai, garde exactement sa valeur.
+${JSON.stringify(todo.map(x=>({id:x.id,systeme:x.s,besoin:x.n,precision:x.c||null,ancien_nom:x.st==="mod"?x.o.n:null,valeur_actuelle:x.v,valeur_fixee:x.vFix})))}
+
+Réponds UNIQUEMENT avec un tableau JSON, un objet par besoin : {"id":"...","valeur":1-3,"O":0-3,"D":0-3,"J":0-3,"S":0-3,"pourquoi":"une phrase simple en français, sans jargon, qui explique la note"}.`;
+ const ia=document.getElementById("ia");ia.disabled=true;ia.textContent="✦ L'IA réévalue…";msg("");
+ try{
+  const res=await sample.json(prompt,{modelTier:"default"});
+  const arr=Array.isArray(res)?res:(res.besoins||res.items||[]);let n=0;
+  arr.forEach(r=>{const it=byId(r.id);if(!it)return;const c=k=>Math.max(0,Math.min(3,Math.round(+r[k]||0)));
+   if(!it.vFix)it.v=Math.max(1,Math.min(3,Math.round(+r.valeur||it.v||2)));it.g=[c("O"),c("D"),c("J"),c("S")];it.f=null;it.why=String(r.pourquoi||"").slice(0,300);it.ia=true;n++});
+  msg(n?`${n} besoin${n>1?"s":""} réévalué${n>1?"s":""} : critères, jours et note recalculés.`:"L'IA n'a rien renvoyé, réessaie dans un instant.");
+ }catch(e){msg(e&&e.code==="rate_limited"?"L'IA est très demandée, réessaie dans une minute.":"La réévaluation n'a pas marché, réessaie plus tard.")}
+ render()};
+/* ---- envoi ---- */
+function summary(){
+ const L=[],g=document.getElementById("gen").value.trim();
+ const f=it=>`${it.n} (${it.s}${it.v?", valeur "+it.v:""}${it.g?", "+days(it)+" j, note "+score(it):""})`;
+ const part=(t,a,fn)=>{if(a.length){L.push(t);a.forEach(x=>L.push("- "+fn(x)));L.push("")}};
+ if(g)L.push("Mot général : "+g,"");
+ part("AJOUTÉS",items.filter(x=>x.st==="add"),x=>f(x)+(x.c?" : "+x.c:""));
+ part("MODIFIÉS",items.filter(x=>x.st==="mod"),x=>(x.o.n!==x.n?x.o.n+" → ":"")+f(x)+(x.c?" : "+x.c:""));
+ part("SUPPRIMÉS",items.filter(x=>x.st==="del"),x=>x.n+" ("+x.s+")");
+ part("VALIDÉS",items.filter(x=>x.st==="ok"),x=>x.n);
+ const rest=items.filter(x=>!x.st).length;L.push(`Pas encore passés en revue : ${rest}`);
+ return L.join("\n")}
+const dlg=document.getElementById("dlg");
+function refresh(){const s=summary();document.getElementById("sum").textContent=s;document.getElementById("mail").href=`mailto:${MAIL}?subject=${encodeURIComponent("OFFOLIO : mes retours sur la liste des besoins")}&body=${encodeURIComponent(s)}`}
+document.getElementById("send").onclick=()=>{refresh();dlg.showModal()};
+document.getElementById("gen").oninput=refresh;
+document.getElementById("close").onclick=()=>dlg.close();
+document.getElementById("copy").onclick=async e=>{try{await navigator.clipboard.writeText(summary());e.target.textContent="Copié ✓"}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById("sum"));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent="Texte sélectionné"}};
+load();tabs();render();
+</script>
+</body></html>
