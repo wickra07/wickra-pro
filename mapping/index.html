@@ -233,11 +233,11 @@ const auteurs = () => [...new Set(changes().map(auteur).filter(Boolean))].sort((
 
 /* ---------- Affichage ---------- */
 function squelette() {
-  const E = esc(D.entreprise);
-  document.title = `${D.entreprise} : proposition de Stéphane Wickra`;
+  const E = esc(D.entreprise), moi = D.entreprise === 'Wickra'; // la même page, pour ma propre activité
+  document.title = moi ? 'Stéphane Wickra : systémiser mon activité' : `${D.entreprise} : proposition de Stéphane Wickra`;
   $('#page').innerHTML = `
 ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas encore été envoyée</div>' : ''}
-<header class="w"><div class="haut"><div class="nom">${E}</div><span>2027 · Proposition de Stéphane Wickra${D.prenom ? ' pour ' + esc(D.prenom) : ''}</span></div>
+<header class="w"><div class="haut"><div class="nom">${E}</div><span>2027 · ${moi ? 'Stéphane Wickra' : `Proposition de Stéphane Wickra${D.prenom ? ' pour ' + esc(D.prenom) : ''}`}</span></div>
 <h1>${esc(D.contenu.titre || `Systémiser ${D.entreprise} en 2027, avec toute l'équipe.`)}</h1>
 <p class="intro">${esc(D.contenu.intro || `Une page pour construire ensemble la liste de ce que ${D.entreprise} doit systémiser.`)}</p></header>
 <nav aria-label="Sections"><div class="w"><a href="#ensemble">Vue d'ensemble</a><a href="#methode">La méthode</a><a href="#liste">La liste des besoins</a></div></nav>
@@ -247,7 +247,7 @@ ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas enco
 <div class="carte6" id="carte"></div>
 <h3 style="margin-top:28px">Par quoi je commencerais</h3>
 <ol class="dabord" id="dabord"></ol>
-<p class="note">Note sur 9 : la valeur du besoin multipliée par la facilité à le construire. C'est une première estimation, faite de l'extérieur, à revoir ensemble.</p></section>
+<p class="note">Note sur 9 : la valeur du besoin multipliée par la facilité à le construire. C'est une première estimation${moi ? '' : ', faite de l\'extérieur, à revoir ensemble'}.</p></section>
 <section id="methode"><div class="lab"><b>02</b>La méthode</div><h2>Une demi-journée de formation pour toute l'équipe, puis un besoin à la fois.</h2>
 <p class="sous">Chaque besoin est construit, rodé six semaines, puis gardé ou coupé selon ses chiffres.</p>
 <div class="deux"><div class="enc"><h3>La demi-journée de formation</h3><ol class="etapes">
@@ -273,7 +273,7 @@ ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas enco
 <div id="systemes"></div>
 <div class="zone"><div><h3>Revenir à la version envoyée par Stéphane</h3><p id="zone-texte"></p></div><button id="origine" type="button">Tout effacer et revenir au départ…</button></div></section>
 </main>
-<footer class="w"><span class="sig"><i></i><span><b>Stéphane Wickra</b> · <a href="https://wickra.pro">wickra.pro</a> · <a href="mailto:${MAIL}">${MAIL}</a></span></span><span>Proposition indépendante, préparée à partir d'informations publiques sur ${E}. Cette page n'est pas référencée ; toute personne à qui vous transmettez votre lien peut l'ouvrir.</span></footer>
+<footer class="w"><span class="sig"><i></i><span><b>Stéphane Wickra</b> · <a href="https://wickra.pro">wickra.pro</a> · <a href="mailto:${MAIL}">${MAIL}</a></span></span><span>${moi ? '' : `Proposition indépendante, préparée à partir d'informations publiques sur ${E}. `}Cette page n'est pas référencée ; toute personne à qui vous transmettez votre lien peut l'ouvrir.</span></footer>
 <div class="barre"><div class="w"><div class="cpt" id="cpt" aria-live="polite"></div><button class="fort" id="envoyer" type="button">Prévenir Stéphane</button></div></div>
 <div class="avis" id="avis" hidden><span></span><button id="annuler" type="button">Annuler</button></div>
 <dialog id="d-origine" aria-labelledby="do-t"><h2 id="do-t">Effacer tout le travail fait sur cette liste ?</h2><p id="do-p"></p><pre id="do-l"></pre><p id="do-err" role="alert"></p><div class="fin"><button id="do-non" class="fort" type="button" autofocus>Garder le travail</button><button id="do-oui" class="danger" type="button">Oui, tout effacer</button></div></dialog>
