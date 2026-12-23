@@ -9,23 +9,20 @@
 <meta property="og:image" content="https://wickra.pro/img/og.jpg">
 <meta property="og:url" content="https://wickra.pro/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b1424">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1424'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%232dd4bf' font-family='Arial' font-weight='700'%3ESW%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#e4e5e3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161616'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='Arial' font-weight='700'%3ESW%3C/text%3E%3C/svg%3E">
 <title>Stéphane Wickra, systèmes, processus et IA</title>
 <meta name="description" content="Je cartographie les systèmes dont votre entreprise a besoin, puis je les construis avec l'IA. Comprendre d'abord, automatiser ensuite : un besoin par semaine.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Concept : une page de studio. Héros sombre avec portrait, puis chaque projet montré en grand dans un cadre de navigateur, avec le besoin, le construit et le résultat à côté. Signature : le filet dégradé du CV. */
 :root{
-  --ink:#0b1424; --ink-2:#13203a; --paper:#f4f6f9; --surface:#ffffff; --fg:#0f1a2e; --muted:#58657a; --line:#dce1e8;
-  --accent:#0f9d8c; --accent-ink:#06756a; --accent-soft:#e1f4f1; --on-dark:#eef2f7; --on-dark-muted:#a9b6c8;
-  --grad:linear-gradient(90deg,#ff4d8d,#ff9a3c,#8b5cf6);
+  --photo-bg:#e4e5e3; /* fond de la photo d'identité : à caler sur la vraie teinte */
+  --ink:var(--photo-bg); --ink-2:#d8d9d7; --paper:#f6f6f4; --surface:#ffffff; --fg:#161616; --muted:#5a5a58; --line:#dcdcd8;
+  --accent:#b4532a; --accent-ink:#9a4422; --accent-soft:#f3e9e3; --on-dark:#161616; --on-dark-muted:#4a4a48;
+  --grad:var(--fg);
   --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#0a111d; --surface:#111b2c; --fg:#e8edf4; --muted:#9aa8bb; --line:#223048; --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#0f2a2c; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#0a111d; --surface:#111b2c; --fg:#e8edf4; --muted:#9aa8bb; --line:#223048; --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#0f2a2c; color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 html,body{margin:0}
@@ -53,13 +50,12 @@ nav .links a:hover{color:var(--on-dark)}
 .hero .sub strong{color:var(--on-dark);font-weight:500}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{display:inline-block;font-weight:600;font-size:.95rem;text-decoration:none;padding:12px 20px;border-radius:8px}
-.btn.primary{background:#2dd4bf;color:#04201d}
-.btn.ghost{border:1px solid #2c3d5a;color:var(--on-dark)}
+.btn.primary{background:var(--fg);color:#fff}
+.btn.ghost{border:1px solid #9a9a96;color:var(--fg)}
 .btn:hover{filter:brightness(1.08)}
-.portrait{justify-self:center;position:relative;width:min(100%,320px)}
-.portrait::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 200deg,#ff4d8d,#ff9a3c,#8b5cf6,#ff4d8d)}
-.portrait img{position:relative;display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid var(--ink)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;border-top:1px solid #1f2f4b}
+.portrait{justify-self:end;position:relative;width:min(100%,280px)}
+.portrait img{position:relative;display:block;width:100%;height:auto;aspect-ratio:7/9;object-fit:cover;object-position:50% 20%}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;border-top:1px solid #c9cac7}
 .facts div{padding:22px 24px 26px 0;display:flex;flex-direction:column;gap:2px}
 .facts b{font-family:var(--f-display);font-size:1.9rem;font-weight:600;color:var(--on-dark)}
 .facts span{color:var(--on-dark-muted);font-size:.9rem}
@@ -73,7 +69,7 @@ section{padding-block:84px 0}
 .project + .project{margin-top:84px}
 .shots{display:grid;gap:18px}
 .shots.two{grid-template-columns:minmax(0,1fr)}
-.frame{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 18px 50px -24px rgba(8,16,34,.45)}
+.frame{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 14px 40px -26px rgba(0,0,0,.35)}
 .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--line)}
 .bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
 .bar span{margin-left:10px;flex:1;min-width:0;font-family:var(--f-mono);font-size:.76rem;color:var(--muted);background:var(--paper);border-radius:6px;padding:3px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -149,7 +145,7 @@ dd ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:7px}
 .seq-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;position:relative}
 .seq-steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;position:relative;padding-bottom:20px}
 .seq-steps li:not(:last-child)::before{content:"";position:absolute;left:25px;top:34px;bottom:0;width:2px;background:var(--line)}
-.seq-day{align-self:start;font-family:var(--f-mono);font-size:.78rem;font-weight:500;color:#04201d;background:#2dd4bf;border-radius:99px;padding:6px 0;text-align:center}
+.seq-day{align-self:start;font-family:var(--f-mono);font-size:.78rem;font-weight:500;color:#fff;background:var(--accent);border-radius:99px;padding:6px 0;text-align:center}
 .seq-mail{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:var(--paper);min-width:0}
 .seq-subj{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);overflow-wrap:anywhere}
 .seq-mail blockquote{margin:0;border-left:3px solid var(--accent);padding:2px 0 2px 12px;font-size:.93rem;color:var(--fg)}
@@ -185,7 +181,7 @@ svg.flow .n-main rect{fill:var(--accent-soft);stroke:var(--accent);stroke-width:
 svg.flow .n-end{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
 svg.flow .n-resp{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
 svg.flow .n-ok{fill:var(--accent);stroke:none}
-svg.flow .n-ok + text,svg.flow .n-ok + text + text{fill:#04201d}
+svg.flow .n-ok + text,svg.flow .n-ok + text + text{fill:#fff}
 svg.flow .n-mid{fill:var(--surface);stroke:var(--accent);stroke-width:1.5}
 svg.flow .n-ko{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
 svg.flow .e-main line,svg.flow .e-out line{stroke:currentColor;stroke-width:1.5}
@@ -215,7 +211,7 @@ svg.flow .e-resp line{stroke:currentColor;stroke-width:1.3;stroke-dasharray:5 4}
 
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;gap:34px;padding-block:36px 56px}
-  .portrait{justify-self:start;width:200px}
+  .portrait{justify-self:start;width:180px}
   .body,.honest,.stack{grid-template-columns:1fr}
   nav .links{display:none}
   section{padding-top:60px}
@@ -252,7 +248,7 @@ svg.flow .e-resp line{stroke:currentColor;stroke-width:1.3;stroke-dasharray:5 4}
 .reco figcaption{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;border-top:1px solid var(--line);padding-top:14px;font-size:.9rem;color:var(--muted)}
 .reco figcaption b{color:var(--fg);font-family:var(--f-display);font-size:1.02rem}
 .reco .ava{grid-row:1/3;width:56px;height:56px;border-radius:50%}
-.hero h1 .hl{color:#f5a524}
+.hero h1 .hl{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -266,7 +262,7 @@ svg.flow .e-resp line{stroke:currentColor;stroke-width:1.3;stroke-dasharray:5 4}
     </nav>
     <div class="hero" id="top">
       <div>
-        <span class="kicker" style="color:#5eead4">Systèmes · Processus · IA</span>
+        <span class="kicker">Systèmes · Processus · IA</span>
         <h1>Comprendre d'abord.<br><span class="hl">Automatiser</span> ensuite.</h1>
         <p class="sub"><strong>Je cartographie les systèmes dont votre entreprise a besoin, puis je les construis avec l'IA.</strong> Une entreprise peut fonctionner comme une équipe d'astronautes&nbsp;: chacun a sa spécialité, mais tout le monde comprend le système et avance dans le même sens.</p>
         <div class="cta">
@@ -325,35 +321,33 @@ svg.flow .e-resp line{stroke:currentColor;stroke-width:1.3;stroke-dasharray:5 4}
     <svg class="eq-illu" viewBox="0 0 720 480" role="img" aria-labelledby="eq-illu-t" xmlns="http://www.w3.org/2000/svg">
   <title id="eq-illu-t">L'équipage dans sa capsule, relié à un système commun, avec une IA qui suit son workflow et une IA avec qui l'équipage discute</title>
   <defs>
-    <linearGradient id="eqg" x1="0" x2="1"><stop offset="0" stop-color="#ff4d8d"/><stop offset=".5" stop-color="#ff9a3c"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
-    <g id="astro">
-      <rect x="-26" y="26" width="52" height="46" rx="18" fill="#eef2f7"/>
-      <circle r="30" fill="#eef2f7"/>
-      <ellipse cx="0" cy="2" rx="19" ry="15" fill="#f5a524"/>
-      <ellipse cx="-6" cy="-3" rx="6" ry="4" fill="#fff" opacity=".55"/>
+    <g id="astro" stroke="#161616" stroke-width="3">
+      <rect x="-26" y="26" width="52" height="46" rx="18" fill="#ffffff"/>
+      <circle r="30" fill="#ffffff"/>
+      <ellipse cx="0" cy="2" rx="19" ry="15" fill="#b4532a"/>
+      <ellipse cx="-6" cy="-3" rx="6" ry="4" fill="#fff" opacity=".55" stroke="none"/>
     </g>
   </defs>
-  <rect x="12" y="12" width="696" height="456" rx="140" fill="#0b1424" stroke="url(#eqg)" stroke-width="5"/>
-  <circle cx="110" cy="100" r="4" fill="#a9b6c8" opacity=".5"/><circle cx="620" cy="90" r="3" fill="#a9b6c8" opacity=".5"/>
-  <g stroke="#2dd4bf" stroke-width="3" stroke-dasharray="7 8" fill="none" opacity=".85">
+  <rect x="12" y="12" width="696" height="456" rx="140" fill="#ffffff" stroke="#161616" stroke-width="3"/>
+  <g stroke="#b4532a" stroke-width="3" stroke-dasharray="7 8" fill="none" opacity=".85">
     <path d="M236 172 L326 212"/><path d="M360 164 L360 202"/><path d="M484 172 L394 212"/>
     <path d="M214 258 L298 252"/><path d="M422 252 L494 238"/>
   </g>
   <use href="#astro" x="230" y="88"/><use href="#astro" x="360" y="80"/><use href="#astro" x="490" y="88"/>
-  <path d="M300 222 v58 a60 16 0 0 0 120 0 v-58" fill="#0f9d8c"/>
-  <ellipse cx="360" cy="222" rx="60" ry="16" fill="#2dd4bf"/>
-  <path d="M300 251 a60 16 0 0 0 120 0" fill="none" stroke="#2dd4bf" stroke-width="3"/>
-  <text x="360" y="340" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="30" font-weight="600" fill="#eef2f7">Système commun</text>
-  <rect x="70" y="226" width="140" height="70" rx="35" fill="none" stroke="#a9b6c8" stroke-width="3" stroke-dasharray="4 7"/>
-  <path d="M196 220 l12 8 -14 6" fill="none" stroke="#a9b6c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="114" y="210" width="52" height="34" rx="9" fill="#13203a" stroke="#2dd4bf" stroke-width="3"/>
-  <text x="140" y="234" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="17" font-weight="700" fill="#2dd4bf">IA</text>
-  <text x="140" y="398" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="27" font-weight="600" fill="#a9b6c8">IA · workflow</text>
-  <path d="M510 208 h74 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-48 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#eef2f7"/>
-  <circle cx="530" cy="231" r="4" fill="#0b1424"/><circle cx="547" cy="231" r="4" fill="#0b1424"/><circle cx="564" cy="231" r="4" fill="#0b1424"/>
-  <path d="M546 276 h80 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-12 v12 l-14 -12 h-54 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#13203a" stroke="#2dd4bf" stroke-width="3"/>
-  <text x="586" y="306" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="17" font-weight="700" fill="#2dd4bf">IA</text>
-  <text x="566" y="398" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="26" font-weight="600" fill="#a9b6c8">IA · conversation</text>
+  <path d="M300 222 v58 a60 16 0 0 0 120 0 v-58" fill="#161616"/>
+  <ellipse cx="360" cy="222" rx="60" ry="16" fill="#4a4a48"/>
+  <path d="M300 251 a60 16 0 0 0 120 0" fill="none" stroke="#8a8a86" stroke-width="3"/>
+  <text x="360" y="340" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="30" font-weight="600" fill="#161616">Système commun</text>
+  <rect x="70" y="226" width="140" height="70" rx="35" fill="none" stroke="#8a8a86" stroke-width="3" stroke-dasharray="4 7"/>
+  <path d="M196 220 l12 8 -14 6" fill="none" stroke="#8a8a86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="114" y="210" width="52" height="34" rx="9" fill="#ffffff" stroke="#161616" stroke-width="3"/>
+  <text x="140" y="234" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="17" font-weight="700" fill="#161616">IA</text>
+  <text x="140" y="398" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="27" font-weight="600" fill="#5a5a58">IA · workflow</text>
+  <path d="M510 208 h74 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-48 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#e4e5e3"/>
+  <circle cx="530" cy="231" r="4" fill="#161616"/><circle cx="547" cy="231" r="4" fill="#161616"/><circle cx="564" cy="231" r="4" fill="#161616"/>
+  <path d="M546 276 h80 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-12 v12 l-14 -12 h-54 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#ffffff" stroke="#161616" stroke-width="3"/>
+  <text x="586" y="306" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="17" font-weight="700" fill="#161616">IA</text>
+  <text x="566" y="398" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="26" font-weight="600" fill="#5a5a58">IA · conversation</text>
 </svg>
     <h3 class="team-sub">Deux façons de travailler avec l'IA, un seul système.</h3>
     <div class="ia2">
