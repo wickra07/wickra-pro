@@ -95,10 +95,12 @@ nav a.ici{color:var(--texte);border-color:var(--p-texte)}
 .piste i{height:22px;border-radius:5px;font-style:normal}
 .fait{background:var(--p)}.rode{background:var(--p-pale);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p-texte) 45%,var(--carte))}.form{background:var(--s);width:50%;min-width:6px}
 .cles{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--doux)}.cles span{display:flex;align-items:center;gap:7px}.cles i{width:20px;height:12px;min-width:0;border-radius:3px}
-/* deux façons de travailler avec l'IA */
+/* une façon de travailler avec l'IA */
 .ia{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ia div{border:1px solid var(--ligne);border-radius:var(--r);padding:15px 16px}
 .ia h4,.ia p{margin:0}.ia h4{font:700 17px/1.25 var(--ft),system-ui,sans-serif}.ia .qd{color:var(--p-texte);font-weight:600;font-size:14.5px;margin:3px 0 8px}.ia p{color:var(--doux);font-size:15px}.ia p+p{margin-top:7px}
 .ia .socle{grid-column:1/-1;background:var(--p-pale);border-color:var(--p-texte);text-align:center}.ia .socle b{color:var(--texte)}
+/* le gain : ce qui se chiffre, ce qui ne se chiffre pas */
+.gt{margin:22px 0 12px}.nc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.nc div{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:15px 17px}.nc h4{margin:0 0 5px;font:700 17px/1.25 var(--ft),system-ui,sans-serif}.nc p{margin:0;color:var(--doux);font-size:15px}@media(max-width:700px){.nc{grid-template-columns:1fr;gap:8px}}
 /* ce que ça peut rapporter */
 .lev{display:grid;grid-template-columns:repeat(var(--l),minmax(0,1fr));gap:12px;align-items:stretch}
 .lev>div{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:17px 18px;display:grid;gap:9px;align-content:start}
@@ -112,7 +114,7 @@ nav a.ici{color:var(--texte);border-color:var(--p-texte)}
 .total{margin-top:12px;background:var(--p-pale);border:1px solid var(--p-texte);border-radius:var(--r);padding:17px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 28px;align-items:center}
 .total .gros{font:700 clamp(28px,4vw,38px)/1.1 var(--ft),system-ui,sans-serif;display:block}.total p{font-size:15px}.total label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-weight:600}.total .val{display:flex;align-items:center;gap:8px}.total input{width:150px;flex:none;text-align:right}
 .mo{background:var(--carte);border:1px solid var(--p-texte);border-radius:var(--r);padding:20px 20px 10px;margin-bottom:12px}
-.amb{margin:12px 0 0}.amb .cult{border-top:1px solid var(--ligne);margin-top:16px;padding:14px 0 10px}.amb .cult h4{margin-top:0}.amb .cult p{margin:0;font-size:15px}
+.amb{margin:12px 0 0}
 .deuxniv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.deuxniv div{background:var(--carte);border:1px solid var(--p-texte);border-radius:var(--r);padding:16px 18px;font-size:15px;line-height:1.4}.deuxniv span{font-weight:600}.deuxniv b{display:block;font:700 clamp(27px,4vw,38px)/1.15 var(--ft),system-ui,sans-serif;color:var(--p-texte);margin:2px 0}.deuxniv .res3{background:var(--p);color:var(--sur-p)}.deuxniv .res3 b{color:var(--sur-p)}
 .mo .pas3+.note{margin-top:14px}.choix{border:0;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.choix legend{font-weight:600;font-size:14.5px;margin-bottom:7px;padding:0}.mo .choix label{display:inline-flex;gap:8px;margin:0;padding:9px 14px;min-height:44px;border:1px solid var(--ligne);border-radius:var(--r);color:var(--texte);cursor:pointer}.mo .choix input{padding:0;width:17px;height:17px;accent-color:var(--p-texte)}.choix label:has(:checked){border-color:var(--p-texte);background:var(--p-pale)}
 .mo h3{margin:0 0 4px}.mo>p{color:var(--doux);font-size:15px;margin:0}.mo h4{font:600 14.5px/1.3 var(--fx),system-ui,sans-serif;margin:16px 0 7px}
@@ -290,7 +292,7 @@ function squelette() {
   montres = Object.fromEntries(leviers().filter(l => D.economie && l.gain != null).map(l => [l.id, 1]));
   /* D.figee : le prospect a répondu ou partagé sa page, elle reste comme il l'a reçue.
      Toute partie ajoutée plus tard doit être masquée ici aussi. */
-  const gain = !D.figee && Object.keys(montres).length > 0; // aucun gain chiffrable : pas de partie « Le gain »
+  const gain = !D.figee && Object.keys(montres).length > 0; // aucun gain chiffrable : « Le gain » dit seulement ce qui ne se chiffre pas
   const v2 = D.contenu.version >= 2; // textes « comprendre d'abord » ; les présentations envoyées avant gardent les leurs
   document.title = moi ? 'Stéphane Wickra : systémiser mon activité' : `${D.entreprise} : proposition de Stéphane Wickra`;
   $('#page').innerHTML = `
@@ -298,7 +300,7 @@ ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas enco
 <header class="w"><div class="haut"><div class="nom">${E}</div><span>2027 · ${moi ? 'Stéphane Wickra' : `Proposition de Stéphane Wickra${D.destinataire || D.prenom ? ' pour ' + esc(D.destinataire || D.prenom) : ''}`}</span></div>
 <h1>${esc(D.contenu.titre || `Systémiser ${D.entreprise} en 2027, avec toute l'équipe.`)}</h1>
 <p class="intro">${esc(D.contenu.intro || `Une page pour construire ensemble la liste de ce que ${D.entreprise} doit systémiser.`)}</p></header>
-<nav aria-label="Sections"><div class="w"><a href="#ensemble">Vue d'ensemble</a><a href="#methode">La méthode</a>${gain ? '<a href="#gain">Le gain</a>' : ''}<a href="#liste">La liste des besoins</a></div></nav>
+<nav aria-label="Sections"><div class="w"><a href="#ensemble">Vue d'ensemble</a><a href="#methode">La méthode</a>${D.figee ? '' : '<a href="#gain">Le gain</a>'}<a href="#liste">La liste des besoins</a></div></nav>
 <main class="w">
 <section id="ensemble"><div class="lab"><b>01</b>Vue d'ensemble</div><h2 id="titre-carte"></h2>
 <p class="sous ecran">Touchez un système pour voir ses besoins.</p>
@@ -330,16 +332,21 @@ ${D.figee ? '' : `<div class="enc large"><h3>Le planning : pendant qu'un besoin 
 <ol class="casc" id="casc"></ol>
 <div class="cles"><span><i class="form"></i>Formation, une demi-journée</span><span><i class="fait"></i>Construction</span><span><i class="rode"></i>Rodage, six semaines</span></div>
 <p class="note">Un exemple avec les premiers besoins de la liste. L'ordre se choisit ensemble, et les plus gros prennent deux semaines.</p></div>
-<div class="enc large"><h3>Deux façons de travailler avec l'IA, un seul système</h3><div class="ia">
-<div><h4>L'IA dans une automatisation</h4><p class="qd">Quand le processus est sûr</p><p>Elle fait toujours la même tâche, au même moment, sans qu'on lui parle. On contrôle le résultat.</p><p>Par exemple : trier les demandes reçues.</p></div>
-<div><h4>L'IA en conversation</h4><p class="qd">Quand il faut rester souple</p><p>On lui parle, elle répond, on corrige en direct. Pas besoin de figer le processus d'abord.</p><p>Par exemple : préparer un rendez-vous important.</p></div>
-<div class="socle"><p><b>La même base de données pour les deux.</b> L'automatisation et l'équipe travaillent sur les mêmes informations, donc tout le monde voit la même chose.</p></div></div></div>`}</section>
-${gain ? `<section id="gain"><div class="lab"><b>03</b>Le gain</div><h2>Ce que ces systèmes pourraient rapporter, en première estimation.</h2>
+<div class="enc large"><h3>Une façon de travailler : avec l'IA, sur un système commun</h3><div class="ia">
+<div class="socle"><h4>D'abord, le système</h4><p>Les mêmes données et les mêmes règles pour tous. Sans lui, on ne peut pas coordonner une équipe, ni une IA.</p></div>
+<div><h4>On travaille avec l'IA</h4><p class="qd">À l'écrit ou à l'oral, comme avec un assistant</p><p>Elle fait, votre équipe supervise et corrige en direct. On reste souple.</p><p>Par exemple : préparer un rendez-vous important.</p></div>
+<div><h4>Puis on cristallise</h4><p class="qd">Quand le processus est clair</p><p>Il devient une automatisation, qui fait toujours la même tâche. Parfois sans IA : une simple suite d'instructions suffit.</p><p>Par exemple : trier les demandes reçues.</p></div></div>
+<p class="note">Comme un équipage d'astronautes : chacun a sa spécialité, et tous maîtrisent le système dans lequel ils agissent.</p></div>`}</section>
+${D.figee ? '' : `<section id="gain"><div class="lab"><b>03</b>Le gain</div>${gain ? `<h2>Ce que ces systèmes pourraient rapporter, en première estimation.</h2>
 <p class="sous" id="g-intro"></p>
+<h3 class="gt">Ce qui se chiffre : des euros et du temps</h3>
 <div id="g-corps"><div class="deuxniv" id="niv"></div><div class="mo" id="mo"></div><div class="lev" id="lev"></div>
 <div class="total"><div><p>Le premier pas, si ces hypothèses sont justes, sur un an</p><b class="gros" id="g-total"></b><p id="g-part"></p></div><div><label for="g-budget"><span>Budget envisagé</span><span class="val"><input id="g-budget" data-g="budget" inputmode="numeric" autocomplete="off" placeholder="à compléter">€</span></label><p class="note" id="g-retour" aria-live="polite"></p></div></div><div class="mo amb" id="amb"></div></div>
-<p class="note">C'est un ordre de grandeur, pas une promesse. Ces chiffres de départ s'ajustent au fil de la mission, avec ce qu'on mesure chez vous. Vous pouvez déjà les corriger : vos corrections restent dans ce navigateur, je ne les reçois pas. <button type="button" class="ecran" id="g-depart" style="min-height:36px;padding:6px 13px;font-size:14px">Remettre les chiffres de départ</button></p></section>` : ''}
-<section id="liste"><div class="lab"><b>${gain ? '04' : '03'}</b>À vous</div><h2>Cette liste est-elle la bonne ?</h2>
+<p class="note">C'est un ordre de grandeur, pas une promesse. Ces chiffres de départ s'ajustent au fil de la mission, avec ce qu'on mesure chez vous. Vous pouvez déjà les corriger : vos corrections restent dans ce navigateur, je ne les reçois pas. <button type="button" class="ecran" id="g-depart" style="min-height:36px;padding:6px 13px;font-size:14px">Remettre les chiffres de départ</button></p>
+<h3 class="gt">Ce qui ne se chiffre pas, et qui compte autant</h3>` : `<h2>Ce que ces systèmes pourraient vous apporter.</h2>
+<p class="sous">Sans vos chiffres, je préfère ne pas inventer de montant : on l'estimera ensemble. Voici ce qui ne se chiffre pas, et qui compte autant.</p>`}
+<div class="nc"><div><h4>Une autre façon de travailler</h4><p>L'équipe travaille avec l'IA et supervise, au lieu de saisir, copier et relancer.</p></div><div><h4>Un savoir qui reste et se partage</h4><p>Ce que l'un ajoute au système sert aux autres. Le savoir reste dans l'entreprise, et un nouvel arrivant trouve ses réponses plus vite.</p></div><div><h4>Une équipe plus autonome</h4><p>Chacun comprend le système dans lequel il agit, et peut le faire évoluer.</p></div></div></section>`}
+<section id="liste"><div class="lab"><b>${D.figee ? '03' : '04'}</b>À vous</div><h2>Cette liste est-elle la bonne ?</h2>
 <p class="sous">Validez ce qui compte, corrigez, ajoutez ce qui manque, supprimez ce qui ne sert pas. Vos choix s'enregistrent tout seuls : vos collègues qui ont leur propre lien les voient, et moi aussi. Pour en faire venir un, touchez « Inviter un collègue ».</p>
 <div class="outils"><button id="tout" type="button"></button><button id="pdf" type="button">Enregistrer en PDF</button></div>
 <div id="systemes"></div>
@@ -521,8 +528,7 @@ function dessinerAmbition(total) {
   $('#niv').innerHTML = `<div><span>Le premier pas</span><b>${euros(total)}</b>par an, avec ${nb} besoins de la liste</div><div class="res3"><span>L'ambition, une fois l'entreprise structurée</span>${frais() ? `<b>${euros(m.ambition)}</b>par an d'embauches ou de sous-traitance évitées pendant que l'activité grandit` : `<b>+ ${cap} % de capacité</b>à équipe égale, soit ${euros(m.ambition)} de temps rendu par an`}</div>`;
   $('#amb').innerHTML = `<h3>L'ambition : faire plus avec la même équipe</h3><p>Quand l'essentiel de la liste est en place et que toute l'équipe travaille avec l'IA, sur le même système. Ce niveau comprend déjà le temps rendu du premier pas.</p>
 <div class="pas3" style="margin-top:14px"><div><b>${a} %</b>de la semaine rendue, soit ${h1(m.hAmb)} h par personne (${st})</div><div><b>+ ${cap} %</b>de capacité : le même travail tient dans ${fr(100 - (G('ambition') ?? 0))} % du temps, le reste est disponible</div><div class="res3"><b>${euros(m.ambition)}</b>par an : la valeur de ce temps pour ${fr(m.qui)} personnes, soit ${fr(arrondi(m.anAmb))} h</div></div>
-<p class="note">Pourquoi ${a} % : ${lien('https://www.mckinsey.com/mgi/reports/the-economic-potential-of-generative-ai-the-next-productivity-frontier', 'McKinsey')} estimait en 2023 que la technologie pourrait automatiser des activités qui prennent 60 à 70 % du temps de travail. C'est un potentiel technique, pas un résultat constaté. ${lien('https://economics.mit.edu/news/study-finds-chatgpt-boosts-worker-productivity-some-writing-tasks', 'Une expérience du MIT')} a mesuré 40 % de temps en moins sur des tâches de rédaction. Sur une tâche précise, l'effet peut être plus fort : un compte rendu qui passe d'une heure à un quart d'heure, c'est quatre fois plus de comptes rendus dans le même temps.</p>
-<div class="cult"><h4>Ce qui ne se chiffre pas : un système commun que chacun enrichit</h4><p>Toute l'équipe parle à la même IA, reliée aux mêmes données. Ce que l'un ajoute sert aux autres. Le savoir reste dans l'entreprise et un nouvel arrivant trouve ses réponses plus vite.</p></div>`;
+<p class="note">Pourquoi ${a} % : ${lien('https://www.mckinsey.com/mgi/reports/the-economic-potential-of-generative-ai-the-next-productivity-frontier', 'McKinsey')} estimait en 2023 que la technologie pourrait automatiser des activités qui prennent 60 à 70 % du temps de travail. C'est un potentiel technique, pas un résultat constaté. ${lien('https://economics.mit.edu/news/study-finds-chatgpt-boosts-worker-productivity-some-writing-tasks', 'Une expérience du MIT')} a mesuré 40 % de temps en moins sur des tâches de rédaction. Sur une tâche précise, l'effet peut être plus fort : un compte rendu qui passe d'une heure à un quart d'heure, c'est quatre fois plus de comptes rendus dans le même temps.</p>`;
 }
 /* Une heure rendue ne sert qu'une fois : soit de la capacité en plus, soit une dépense évitée.
    Une vente ou une unité de plus demande ce même temps : c'est un usage, jamais un gain ajouté.
@@ -551,7 +557,7 @@ function recalculer() {
   $('#g-depart').hidden = !Object.keys(tapes).length;
 }
 function ecouterGain() {
-  if (!$('#gain')) return;
+  if (!$('#g-corps')) return; // aucun gain chiffrable
   try { tapes = JSON.parse(localStorage.getItem(casier())) || {}; } catch { tapes = {}; }
   const garder = () => { try { localStorage.setItem(casier(), JSON.stringify(tapes)); } catch { /* navigation privée : gardé le temps de la visite */ } };
   dessinerGain();
@@ -681,7 +687,7 @@ function brancher() {
   };
   $('#di-copier').onclick = async e => { try { await navigator.clipboard.writeText($('#di-lien').value); e.target.textContent = 'Copié'; } catch (_) { $('#di-lien').select(); e.target.textContent = 'Lien sélectionné'; } };
   const liens = [...document.querySelectorAll('nav a')];
-  const vue = () => { let ici = liens[0]; for (const l of liens) if ($(l.hash).getBoundingClientRect().top < 160) ici = l; liens.forEach(l => l.classList.toggle('ici', l === ici)); };
+  const vue = () => { let ici = liens[0]; for (const l of liens) if ($(l.hash).getBoundingClientRect().top < 160) ici = l; if (ici.classList.contains('ici')) return; liens.forEach(l => l.classList.toggle('ici', l === ici)); const m = ici.parentElement; m.scrollTo({ left: ici.offsetLeft - m.offsetLeft - (m.clientWidth - ici.offsetWidth) / 2 }); }; // au téléphone, l'entrée du menu en cours reste visible
   addEventListener('scroll', vue, { passive: true }); vue();
   liens.forEach(l => { l.onclick = e => { e.preventDefault(); $(l.hash).scrollIntoView(); }; });
 }
