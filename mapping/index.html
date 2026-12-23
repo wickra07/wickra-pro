@@ -101,6 +101,12 @@ nav a.ici{color:var(--texte);border-color:var(--p-texte)}
 .ia .socle{grid-column:1/-1;background:var(--p-pale);border-color:var(--p-texte);text-align:center}.ia .socle b{color:var(--texte)}
 /* le gain : ce qui se chiffre, ce qui ne se chiffre pas */
 .gt{margin:22px 0 12px}.nc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.nc div{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:15px 17px}.nc h4{margin:0 0 5px;font:700 17px/1.25 var(--ft),system-ui,sans-serif}.nc p{margin:0;color:var(--doux);font-size:15px}@media(max-width:700px){.nc{grid-template-columns:1fr;gap:8px}}
+/* la structure de coûts : chaque poste mène à un gain ou à une façon de l'optimiser */
+.cou{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:18px 20px;margin-bottom:12px}.cou h3{margin:0 0 6px}.co-c>p{margin:0 0 16px}.cou>.note{margin:12px 0 0}.cou a{color:var(--p-texte)}
+.cent{display:flex;gap:3px;height:46px;margin-bottom:14px}.cent span{min-width:4px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:700;white-space:nowrap;overflow:hidden}
+.c-exp{background:var(--p);color:var(--sur-p)}.c-ges{background:var(--s);color:var(--sur-s)}.c-ach{background:var(--p-pale);color:var(--texte);box-shadow:inset 0 0 0 1px var(--p-texte)}.c-aut{background:var(--ligne)}
+.postes{display:grid;grid-template-columns:repeat(var(--l),minmax(0,1fr));gap:12px}.postes>div{border:1px solid var(--ligne);border-radius:var(--r);padding:14px 16px;font-size:15px}.postes h4{margin:0;font:700 17px/1.25 var(--ft),system-ui,sans-serif;display:flex;gap:8px;align-items:baseline}.postes h4 i{flex:none;width:13px;height:13px;border-radius:3px}.postes p{margin:7px 0 0}.postes .pt{color:var(--doux);font-size:14px;margin-top:3px}.postes .eu{font:700 25px/1.15 var(--ft),system-ui,sans-serif;color:var(--p-texte)}.postes .eu small{display:block;font:400 14px/1.35 var(--fx),system-ui,sans-serif;color:var(--doux);margin-top:2px}.postes .bs{font-size:14px;color:var(--doux)}
+@media(max-width:860px){.postes{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.cou{padding:16px 14px}.cent{gap:2px}.cent span{font-size:12px;letter-spacing:-.3px}}
 /* ce que ça peut rapporter */
 .lev{display:grid;grid-template-columns:repeat(var(--l),minmax(0,1fr));gap:12px;align-items:stretch}
 .lev>div{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:17px 18px;display:grid;gap:9px;align-content:start}
@@ -122,7 +128,7 @@ nav a.ici{color:var(--texte);border-color:var(--p-texte)}
 .quatre b,.pas3 b{display:block;font:700 clamp(23px,3vw,30px)/1.15 var(--ft),system-ui,sans-serif;color:var(--p-texte)}
 .pas3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pas3 .res3{background:var(--p);color:var(--sur-p)}.pas3 .res3 b{color:var(--sur-p)}
 .tach{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:4px}.tach th{font-size:13px;font-weight:600;color:var(--doux);text-align:right;padding:6px 0 6px 12px;vertical-align:bottom}.tach td{border-top:1px solid var(--ligne);padding:7px 0 7px 12px;text-align:right;white-space:nowrap}.tach th:first-child,.tach td:first-child{text-align:left;padding-left:0;white-space:normal}.tach .grp td{font-weight:600;color:var(--p-texte);padding-top:12px}
-.mo a{color:var(--p-texte)}.mo summary{cursor:pointer;font-weight:600;font-size:14.5px;padding:10px 0;min-height:44px}.mo .sais{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.mo label{display:grid;grid-template-columns:minmax(0,1fr) 110px;align-items:center;gap:10px;font-size:14.5px;color:var(--doux);margin-bottom:8px}.mo input{text-align:right;padding:9px 10px}
+.mo a{color:var(--p-texte)}:is(.mo,.cou) summary{cursor:pointer;font-weight:600;font-size:14.5px;padding:10px 0;min-height:44px}:is(.mo,.cou) .sais{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}:is(.mo,.cou) label{display:grid;grid-template-columns:minmax(0,1fr) 110px;align-items:center;gap:10px;font-size:14.5px;color:var(--doux);margin-bottom:8px}:is(.mo,.cou) input{text-align:right;padding:9px 10px}
 /* liste */
 .outils{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .leg{font-size:14px;color:var(--doux);margin-bottom:14px}
@@ -170,7 +176,7 @@ pre{white-space:pre-wrap;font:14.5px/1.5 var(--fx),system-ui,sans-serif;backgrou
 .vide{min-height:70vh;display:grid;place-content:center;text-align:center;gap:10px;padding:24px}
 @media(max-width:860px){.carte6{grid-template-columns:repeat(2,minmax(0,1fr))}.deux{grid-template-columns:1fr}}
 @media(max-width:700px){.temps{grid-template-columns:1fr 1fr}.casc li{grid-template-columns:1fr}.casc li:first-child>span:first-child{display:none}}
-@media(max-width:860px){.lev,.total,.mo .sais{grid-template-columns:minmax(0,1fr)}.quatre{grid-template-columns:1fr 1fr}}@media(max-width:560px){.pas3,.deuxniv{grid-template-columns:minmax(0,1fr)}.mo{padding:16px 14px 6px}}
+@media(max-width:860px){.lev,.total,.mo .sais,.cou .sais{grid-template-columns:minmax(0,1fr)}.quatre{grid-template-columns:1fr 1fr}}@media(max-width:560px){.pas3,.deuxniv{grid-template-columns:minmax(0,1fr)}.mo{padding:16px 14px 6px}}
 @media(max-width:560px){.ia{grid-template-columns:1fr}.carte6{grid-template-columns:1fr}.tuile{gap:8px}.zone{grid-template-columns:1fr}.zone button{width:100%}.dabord li{padding:13px 14px}.barre .cpt span{display:none}.barre .w{flex-wrap:wrap}.barre .cpt{flex:1 0 100%}.barre button{flex:1;padding-inline:10px}.crit div{grid-template-columns:26px minmax(0,1fr)}.crit span{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{@page{size:A4;margin:11mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html{font-size:11px}body{font-size:11px;background-image:none}nav,.ecran,.barre,.ac,.outils,.zone,.aj,.avis,.brou,.fl{display:none!important}.carte6{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.deux{grid-template-columns:1.1fr 1fr}.w{padding:0}h1{font-size:27px;margin-top:12px}h2{font-size:18px}h3{font-size:13.5px}.intro,.sous{font-size:12.5px}section{padding:14px 0 4px}.tuile,.enc,.sys,.dabord li,.b{break-inside:avoid}.sys,.ia,.casc li{break-inside:avoid}.temps,.casc,.casc li:first-child,.casc small,.cles,.ia p,.ia .qd{font-size:10.5px}.ia h4{font-size:12px}.casc li{padding:4px 0}.piste i{height:12px}.tuile{font-size:11px;padding:10px 12px;gap:6px}.et,.qui,footer,.puce,.meta,.note,.leg,.lab,.pq,.com,.dabord small,.dabord .j,.sys>button small,.sys>button .q,.jours,.crit{font-size:10.5px}.bes{display:block!important;columns:2;column-gap:18px}.b{padding:5px 0;gap:2px 8px}.sc{width:24px;height:24px;font-size:12px}.dabord li{padding:6px 12px}.lettre{width:16px;height:16px;font-size:9px}.sys>button{padding:9px 14px}.etapes{gap:7px}.etapes li{padding-left:28px}.etapes li::before{width:19px;height:19px;font-size:11px}footer.w{padding-block:12px 0}#methode,#gain,#liste{break-before:page}.lev>div,.total{break-inside:avoid}.lev{grid-template-columns:repeat(var(--l),minmax(0,1fr))}.lev details{display:none}.fac,.fac small,.lev .bs,.lev .res small,.src,.total p{font-size:10.5px}.lev>div{padding:10px 12px;gap:6px}.fac li{padding:4px 0}.total{grid-template-columns:1fr 1fr}.total input{border:0;background:none;padding:0;min-height:0;font-size:12px}.lev .res{font-size:17px}.total .gros{font-size:21px}}
@@ -340,7 +346,7 @@ ${D.figee ? '' : `<div class="enc large"><h3>Le planning : pendant qu'un besoin 
 ${D.figee ? '' : `<section id="gain"><div class="lab"><b>03</b>Le gain</div>${gain ? `<h2>Ce que ces systèmes pourraient rapporter, en première estimation.</h2>
 <p class="sous" id="g-intro"></p>
 <h3 class="gt">Ce qui se chiffre : des euros et du temps</h3>
-<div id="g-corps"><div class="deuxniv" id="niv"></div><div class="mo" id="mo"></div><div class="lev" id="lev"></div>
+<div id="g-corps"><div class="cou" id="couts" hidden></div><div class="deuxniv" id="niv"></div><div class="mo" id="mo"></div><div class="lev" id="lev"></div>
 <div class="total"><div><p>Le premier pas, si ces hypothèses sont justes, sur un an</p><b class="gros" id="g-total"></b><p id="g-part"></p></div><div><label for="g-budget"><span>Budget envisagé</span><span class="val"><input id="g-budget" data-g="budget" inputmode="numeric" autocomplete="off" placeholder="à compléter">€</span></label><p class="note" id="g-retour" aria-live="polite"></p></div></div><div class="mo amb" id="amb"></div></div>
 <p class="note">C'est un ordre de grandeur, pas une promesse. Ces chiffres de départ s'ajustent au fil de la mission, avec ce qu'on mesure chez vous. Vous pouvez déjà les corriger : vos corrections restent dans ce navigateur, je ne les reçois pas. <button type="button" class="ecran" id="g-depart" style="min-height:36px;padding:6px 13px;font-size:14px">Remettre les chiffres de départ</button></p>
 <h3 class="gt">Ce qui ne se chiffre pas, et qui compte autant</h3>` : `<h2>Ce que ces systèmes pourraient vous apporter.</h2>
@@ -418,7 +424,7 @@ function afficher() {
    sait pas chiffrer n'est pas montré. Ce que le visiteur tape reste dans son navigateur. */
 const SUPPOSE = { joursAn: 210, partMissions: 100, joursGagnes: 1, marge: 20, personnes: null, rendu: 50, ambition: 30 };
 const SEMAINES = 45, HEURES_AN = 1607; // semaines travaillées, durée légale annuelle
-const NOMS = { ca: "Chiffre d'affaires annuel, en €", equipe: 'Nombre aujourd\'hui', clients: 'Clients actifs', panier: "Prix moyen d'une vente, en €", coutPersonne: "Coût annuel d'une personne, en €", partMissions: 'Part des ventes en missions, en %', joursAn: 'Jours en mission par an', joursGagnes: 'Jours gagnés par personne', affaires: 'Ventes en plus par an', unites: 'Nombre en plus', margeBrute: 'Marge brute annuelle, en €', marge: 'Marge sur la vente, en %', personnes: 'Personnes concernées', experts: 'Personnes sur les projets et les services managés', rendu: 'Part de ce temps rendue, en %', ambition: 'Ambition : part de la semaine rendue, en %' };
+const NOMS = { personnel: 'Salaires et charges, en € par an', achats: 'Achats et charges externes, en € par an', effectif: 'Effectif total', ca: "Chiffre d'affaires annuel, en €", equipe: 'Nombre aujourd\'hui', clients: 'Clients actifs', panier: "Prix moyen d'une vente, en €", coutPersonne: "Coût annuel d'une personne, en €", partMissions: 'Part des ventes en missions, en %', joursAn: 'Jours en mission par an', joursGagnes: 'Jours gagnés par personne', affaires: 'Ventes en plus par an', unites: 'Nombre en plus', margeBrute: 'Marge brute annuelle, en €', marge: 'Marge sur la vente, en %', personnes: 'Personnes concernées', experts: 'Personnes sur les projets et les services managés', rendu: 'Part de ce temps rendue, en %', ambition: 'Ambition : part de la semaine rendue, en %' };
 const eco = () => D.economie || {};
 /* Le besoin de la liste que chaque gain chiffre. */
 const BESOIN_DE = { jours: [/entre deux missions/i, /compétences des missions/i], unites: [/sous-utilisé/i, /ouvrir un nouveau/i], ventes: [/répondre aux appels d.offres/i, /appels? d.offres/i, /propositions?( |$)/i, /relancer/i] };
@@ -450,7 +456,10 @@ let montres = { jours: 1, unites: 1, ventes: 1, temps: 1 }; // au départ, puis 
 /* Deux hypothèses à l'échelle de l'entreprise : une vente de plus par an, ou par mois
    quand le panier est petit ; et 1 % d'unités (parkings, établissements…) en plus. */
 const ECHELLE = { affaires: () => (eco().panier?.v ?? part(eco().ca?.v, eco().clients?.v)) < 50000 ? 12 : 1, unites: () => Math.max(1, Math.round((eco().equipe?.v || 0) / 100)) };
-const depart = k => (k === 'experts' ? sansMission() : null) ?? eco()[k]?.v ?? ECHELLE[k]?.() ?? SUPPOSE[k] ?? null;
+/* Comptes publiés : le coût d'une personne et le nombre d'experts s'en déduisent. */
+const comptes = () => !!(eco().personnel && eco().achats && eco().charges && eco().effectif);
+const deduit = k => !comptes() ? null : k === 'coutPersonne' ? arrondi(part(G('personnel'), G('effectif')) || 0) || null : k === 'equipe' && eco().missions ? Math.max(0, G('effectif') - (G('personnes') ?? 0)) : null;
+const depart = k => deduit(k) ?? (k === 'experts' ? sansMission() : null) ?? eco()[k]?.v ?? ECHELLE[k]?.() ?? SUPPOSE[k] ?? null;
 const enMission = () => eco().missions && G('equipe') != null && G('partMissions') != null ? Math.round(G('equipe') * Math.min(G('partMissions'), 100) / 100) : null;
 const sansMission = () => enMission() == null ? null : G('equipe') - enMission(); // ceux qui ne sont pas en mission chez un client
 const casier = () => 'gain-' + cle;
@@ -464,13 +473,13 @@ const part = (a, b) => a != null && b ? a / b : null;
 /* Un gain = un besoin de la liste, et les seuls chiffres qui l'expliquent.
    Facteur : [texte, valeur, unité, champ saisi ou null si calculé, comment il est calculé]. */
 function leviers() {
-  const ca = G('ca'), jour = part(fois(ca, G('partMissions') / 100), fois(enMission(), G('joursAn'))), panierDit = !!eco().panier, panier = panierDit ? G('panier') : part(ca, G('clients'));
+  const ca = G('ca'), dehors = comptes() ? G('achats') || 0 : 0, jour = part(ca == null ? null : Math.max(0, ca * G('partMissions') / 100 - dehors), fois(enMission(), G('joursAn'))), panierDit = !!eco().panier, panier = panierDit ? G('panier') : part(ca, G('clients'));
   const gens = eco().gens || 'personnes', parMois = depart('affaires') === 12, offres = !parMois && /appels? d.offres/i.test(besoinDe('ventes')?.n || '');
   const su = k => k in tapes || eco()[k]?.t === 'publié' ? '' : ' (supposé)';
   const an = k => !(k in tapes) && eco()[k]?.a ? ` (${eco()[k].a})` : '';
   const L = [];
   if (eco().missions) L.push({ id: 'jours', t: 'Placer plus vite entre deux missions', gain: fois(G('joursGagnes'), enMission(), jour), dit: 'de missions, salaires déjà versés',
-    f: [['Jours gagnés par personne et par an', G('joursGagnes'), '', 'joursGagnes'], [`${gens[0].toUpperCase() + gens.slice(1)} en mission`, enMission(), '', null, `${fr(G('partMissions'))} %${su('partMissions')} de ${fr(G('equipe') || 0)} ${gens}${eco().equipe?.t === 'publié' && !('equipe' in tapes) ? ' (publié)' : ''}. Les autres sont comptés dans le temps rendu, pas ici.`], ['Valeur d\'une journée en mission', jour, '€', null, ca == null ? '' : `${euros(ca)} × ${fr(G('partMissions'))} % en missions${su('partMissions')}, divisé par ${fr(enMission() || 0)} ${gens} × ${fr(G('joursAn'))} jours${su('joursAn')}`]],
+    f: [['Jours gagnés par personne et par an', G('joursGagnes'), '', 'joursGagnes'], [`${gens[0].toUpperCase() + gens.slice(1)} en mission`, enMission(), '', null, `${fr(G('partMissions'))} %${su('partMissions')} de ${fr(G('equipe') || 0)} ${gens}${eco().equipe?.t === 'publié' && !('equipe' in tapes) ? ' (publié)' : ''}. Les autres sont comptés dans le temps rendu, pas ici.`], ['Valeur d\'une journée en mission', jour, '€', null, ca == null ? '' : `${euros(ca)} × ${fr(G('partMissions'))} % en missions${su('partMissions')}${dehors ? `, moins ${euros(dehors)} d'achats et de sous-traitance` : ''}, divisé par ${fr(enMission() || 0)} ${gens} × ${fr(G('joursAn'))} jours${su('joursAn')}`]],
     champs: ['joursGagnes', 'equipe', 'ca', 'partMissions', 'joursAn'] });
   if (!eco().missions) L.push({ id: 'unites', t: `Gagner quelques ${gens} de plus`, gain: fois(G('unites'), part(G('margeBrute'), G('equipe'))), dit: 'de marge brute en plus par an',
     f: [[`${gens[0].toUpperCase() + gens.slice(1)} en plus`, G('unites'), '', 'unites'], ['Ce que chacun rapporte par an', part(G('margeBrute'), G('equipe')), '€', null, G('margeBrute') == null ? '' : `${euros(G('margeBrute'))} de marge brute${an('margeBrute')}, divisés par ${fr(G('equipe') || 0)} ${gens}${an('equipe')}`]],
@@ -501,6 +510,30 @@ function dessinerGain() {
   $('#g-budget').value = G('budget') == null ? '' : fr(G('budget'));
   recalculer();
 }
+/* Où vont les dépenses, et où le temps rendu agit. Règle : aucun chiffre seul, chaque poste
+   mène à un gain ou à une façon de l'optimiser. Les gains sont ceux du calcul, pas de nouveaux. */
+function dessinerCouts() {
+  const el = $('#couts'), m = mainOeuvre(); el.hidden = !comptes() || !m; if (el.hidden) return;
+  const eq = G('personnel') || 0, ach = G('achats') || 0, tot = Math.max(eco().charges.v - eco().personnel.v - eco().achats.v, 0) + eq + ach, sur = n => Math.round(100 * n / tot);
+  const ges = Math.min(eq, (G('personnes') ?? 0) * (G('coutPersonne') ?? 0)), exp = eq - ges, L = leviers(), jours = L.find(l => l.id === 'jours'), missions = !!eco().missions && jours?.gain != null;
+  const heures = k => { const g = m.gr.find(x => x.k === k); return g ? g.qui * g.sem * SEMAINES * (G('rendu') ?? 0) / 100 * G('coutPersonne') / HEURES_AN : 0; };
+  const e = missions ? [sur(exp), sur(ges), sur(ach)] : [sur(eq), 0, sur(ach)], reste = 100 - e[0] - e[1] - e[2], pro = heures('experts'), tete = sur(eq);
+  const P = missions ? [
+    ['c-exp', 'Le temps de vos experts', e[0], 'estimé', euros(jours.gain + pro), 'par an à aller chercher', `Entre deux missions, leur salaire court déjà. Un jour de mission en plus par expert et par an vaut ${euros(jours.gain)}.${pro ? ` Sur les projets, moins de comptes rendus et de recherches : ${euros(pro)}.` : ''}`, besoinDe('jours')?.n],
+    ['c-ges', 'Commerce, recrutement, gestion', e[1], 'estimé', euros(heures('personnes')), 'par an de temps rendu', 'Une petite part des dépenses, mais c\'est cette équipe qui remplit le planning de toutes les autres. Chaque heure rendue ici sert plusieurs experts.', m.gr[0]?.t[0]?.n],
+    ['c-ach', 'Achats et charges externes', e[2], 'publié', euros(ach / 100), 'pour 1 % d\'achats évités', 'Dans votre métier, une part va sans doute à la sous-traitance. Voir qui est disponible chez vous avant de chercher à l\'extérieur en évite un peu. <b>Pas ajouté au total</b> : ce sont les mêmes jours que ceux de vos experts.', vivants().find(b => /compétences des missions/i.test(b.n))?.n]
+  ] : [
+    ['c-exp', 'Le temps de vos équipes', e[0], 'publié', euros(m.gain), 'par an de temps rendu', 'C\'est ici que les systèmes agissent : moins de saisie, de recherche et de relances à la main.', m.gr[0]?.t[0]?.n],
+    ['c-ach', 'Achats et prestataires', e[2], 'publié', euros(ach / 100), 'pour 1 % d\'achats évités', 'Ce que l\'équipe peut reprendre elle-même, une fois son temps rendu. <b>Pas ajouté au total</b> : ce sont les mêmes heures.', null]
+  ];
+  const ouvert = $('details', el)?.open, actif = el.contains(document.activeElement);
+  const s = eco().personnel, corps = `<h3>Où vont vos dépenses, et où le temps rendu agit</h3><p>${tete >= 50 ? `Sur 100 € dépensés, <b>${tete} € paient le temps de vos équipes</b>. Chez vous, le premier levier n'est donc pas d'acheter moins cher : c'est de mieux employer ce temps.` : `Sur 100 € dépensés, <b>${tete} € paient le temps de vos équipes</b> et ${e[2]} € vont à des achats. Les deux se jouent au même endroit : ce que l'équipe a le temps de faire elle-même.`}</p>
+<div class="cent" aria-hidden="true">${P.map(x => `<span class="${x[0]}" style="flex:${x[2]} 1 0">${x[2] >= 6 ? x[2] + ' €' : ''}</span>`).join('')}${reste > 0 ? `<span class="c-aut" style="flex:${reste} 1 0"></span>` : ''}</div>
+<div class="postes" style="--l:${P.length}">${P.map(x => `<div><h4><i class="${x[0]}"></i>${x[1]}</h4><p class="pt">${x[2]} € sur 100 (${Object.keys(tapes).some(k => ['personnel', 'achats', 'effectif', 'personnes', 'coutPersonne'].includes(k)) ? 'corrigé par vous' : x[3]})</p><p class="eu">${x[4]}<small>${x[5]}</small></p><p>${x[6]}</p>${x[7] ? `<p class="bs">Besoin : <b>${esc(x[7])}</b></p>` : ''}</div>`).join('')}</div>`;
+  const pied = `<p class="note"><b>Publié :</b> les dépenses et l'effectif, <a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.s)}</a>. <b>Estimé par moi :</b> le partage entre experts et équipe de gestion, et tous les gains.${reste > 0 ? ' Les impôts et l\'usure du matériel, en gris, ne sont pas concernés.' : ''}</p>`;
+  if ($('.co-c', el)) { $('.co-c', el).innerHTML = corps; return; } // la saisie en cours garde sa place
+  el.innerHTML = `<div class="co-c">${corps}</div>${pied}<details class="ecran"><summary>Corriger ces chiffres</summary><div class="sais">${['ca', 'personnel', 'achats', 'effectif', 'personnes'].map(k => `<label>${esc(NOMS[k])}<input data-g="${k}" inputmode="decimal" autocomplete="off" value="${G(k) == null ? '' : fr(G(k))}"></label>`).join('')}</div></details>`;
+}
 const h1 = n => (Math.round(n * 10) / 10).toLocaleString('fr-FR');
 function dessinerMain(oui) {
   for (const q of ['#niv', '#mo', '#amb']) $(q).hidden = !oui;
@@ -516,7 +549,7 @@ function recalculerMain() {
   if (!m) { $('#mo-res').innerHTML = '<h4>À compléter : le nombre de personnes et leur coût annuel.</h4>'; return; }
   const deux = m.gr.length > 1, st = (...k) => k.every(x => x in tapes) ? 'corrigé par vous' : 'supposé', corrige = m.gr.some(g => g.t.some(t => t.k in tapes));
   $('#mo-res').innerHTML = `<h4>En temps</h4><div class="quatre"><div><b>${h1(m.sem)} h</b>rendues par personne et par semaine</div><div><b>${fr(m.qui)}</b>personnes concernées</div><div><b>${fr(arrondi(m.an))} h</b>rendues par an, sur ${SEMAINES} semaines</div><div><b>${h1(m.postes)}</b>${m.postes < 2 ? 'équivalent temps plein' : 'équivalents temps plein'}</div></div>
-<h4>En argent</h4><div class="pas3"><div><b>${euros(m.masse)}</b>par an : le coût de ces ${fr(m.qui)} personnes, à ${fr(G('coutPersonne'))}\u00a0€ chacune (${st('coutPersonne')})</div><div><b>${euros(m.coutAvant)}</b>passent dans ces tâches, soit ${fr(Math.round(100 * m.avant / (m.qui * 35 * SEMAINES)))} % de leur semaine</div><div class="res3"><b>${euros(m.gain)}</b>${frais() ? 'de dépenses évitées' : 'de travail en plus possible'} par an, si on rend ${fr(G('rendu') ?? 0)} % de ce temps (${st('rendu')})</div></div>
+<h4>En argent</h4><div class="pas3"><div><b>${euros(m.masse)}</b>par an : le coût de ces ${fr(m.qui)} personnes, à ${fr(G('coutPersonne'))}\u00a0€ chacune (${comptes() && !('coutPersonne' in tapes) ? 'calculé avec vos comptes' : st('coutPersonne')})</div><div><b>${euros(m.coutAvant)}</b>passent dans ces tâches, soit ${fr(Math.round(100 * m.avant / (m.qui * 35 * SEMAINES)))} % de leur semaine</div><div class="res3"><b>${euros(m.gain)}</b>${frais() ? 'de dépenses évitées' : 'de travail en plus possible'} par an, si on rend ${fr(G('rendu') ?? 0)} % de ce temps (${st('rendu')})</div></div>
 <h4>D'où viennent ces heures</h4><table class="tach"><thead><tr><th>Besoin de la liste</th><th>Aujourd'hui, par personne et par semaine</th><th>Rendu par an, à tous</th></tr></thead><tbody>${m.gr.map(g => `<tr class="grp"><td colspan="3">${fr(g.qui)} ${g.k === 'experts' ? `experts sur les projets et les services managés (${'experts' in tapes ? 'corrigé par vous' : `calculé : les ${fr(100 - G('partMissions'))} % qui ne seraient pas en mission chez un client`})` : `personnes${deux ? ' au commerce et à la gestion' : ''} (${st('personnes')})`}</td></tr>${g.t.map(t => `<tr><td>${esc(t.n)}</td><td>${h1(heuresDe(t) || 0)} h</td><td>${fr(arrondi((heuresDe(t) || 0) * g.qui * SEMAINES * (G('rendu') ?? 0) / 100))} h</td></tr>`).join('')}`).join('')}</tbody></table>
 <p class="note">${corrige ? 'Les autres heures par tâche sont supposées' : 'Toutes les heures par tâche sont supposées'}, à remplacer par les vôtres. Repère : une <a href="https://www.adobe.com/content/dam/dx-dc/pdf/fr/the-future-of-time-fr.pdf" target="_blank" rel="noopener noreferrer">enquête Adobe de 2021</a>, menée dans sept pays dont la France, estime qu'un tiers de la semaine part dans des tâches peu importantes. Ce temps devient un gain s'il sert à autre chose, comme vendre ou suivre vos clients, ou s'il évite une embauche. L'un ou l'autre : il ne compte qu'une fois.</p>`;
 }
@@ -554,6 +587,7 @@ function recalculer() {
   const mois = part(fois(b, 12), total);
   $('#g-retour').textContent = total == null ? 'Le retour s\'affiche dès qu\'un des gains est chiffré.' : b ? `Pour 1 € investi, environ ${(Math.round(10 * total / b) / 10).toLocaleString('fr-FR')} € de gain la première année. Remboursé en ${mois < 1 ? 'moins d\'un mois' : Math.ceil(mois) + ' mois'}.` : `À ce niveau de gain, le projet se rembourserait en un an tant qu'il coûte moins de ${euros(total)}, temps de l'équipe compris.`;
   const ex = $('#mo [data-g="experts"]'); if (ex && ex !== document.activeElement && !('experts' in tapes)) ex.value = fr(G('experts') ?? 0);
+  dessinerCouts();
   $('#g-depart').hidden = !Object.keys(tapes).length;
 }
 function ecouterGain() {
@@ -572,7 +606,7 @@ function ecouterGain() {
     garder(); recalculer();
   });
   $('#gain').addEventListener('change', e => { const k = e.target.dataset.g; if (k) { e.target.removeAttribute('aria-invalid'); for (const j of document.querySelectorAll(`#gain [data-g="${k}"]`)) j.value = G(k) == null ? '' : fr(G(k)); } });
-  $('#g-depart').addEventListener('click', () => { tapes = {}; garder(); dessinerGain(); });
+  $('#g-depart').addEventListener('click', () => { tapes = {}; garder(); $('#couts').innerHTML = ''; dessinerGain(); });
 }
 function compteur() {
   const c = changes().length;
