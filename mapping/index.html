@@ -275,7 +275,7 @@ ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas enco
 <div id="systemes"></div>
 <div class="zone"><div><h3>Revenir à la version envoyée par Stéphane</h3><p id="zone-texte"></p></div><button id="origine" type="button">Tout effacer et revenir au départ…</button></div></section>
 </main>
-<footer class="w"><span class="sig"><i></i><span><b>Stéphane Wickra</b> · <a href="https://wickra.pro">wickra.pro</a> · <a href="mailto:${MAIL}">${MAIL}</a></span></span><span>${moi ? '' : `Proposition indépendante, préparée à partir d'informations publiques sur ${E}. `}Cette page n'est pas référencée ; toute personne à qui vous transmettez votre lien peut l'ouvrir.</span></footer>
+<footer class="w"><span class="sig"><i></i><span><b>Stéphane Wickra</b> · <a href="https://wickra.pro">wickra.pro</a> · <a href="mailto:${MAIL}">${MAIL}</a></span></span><span>${moi ? '' : `Proposition indépendante, préparée à partir d'informations publiques sur ${E}. `}Cette page n'est pas référencée ; toute personne à qui vous transmettez votre lien peut l'ouvrir. <span class="ecran">${D.interne ? 'Vos visites depuis ce navigateur ne sont pas comptées.' : 'Stéphane voit si vous avez ouvert et parcouru cette page, sans cookie ni outil tiers.'}</span></span></footer>
 <div class="barre"><div class="w"><div class="cpt" id="cpt" aria-live="polite"></div><button id="inviter" type="button">Inviter un collègue</button><button class="fort" id="envoyer" type="button">Prévenir Stéphane</button></div></div>
 <div class="avis" id="avis" hidden><span></span><button id="annuler" type="button">Annuler</button></div>
 <dialog id="d-origine" aria-labelledby="do-t"><h2 id="do-t">Effacer tout le travail fait sur cette liste ?</h2><p id="do-p"></p><pre id="do-l"></pre><p id="do-err" role="alert"></p><div class="fin"><button id="do-non" class="fort" type="button" autofocus>Garder le travail</button><button id="do-oui" class="danger" type="button">Oui, tout effacer</button></div></dialog>
@@ -443,6 +443,25 @@ function demarrer(d) {
   setInterval(rafraichir, 20000); addEventListener('focus', rafraichir); document.addEventListener('visibilitychange', rafraichir);
   addEventListener('beforeunload', e => { if (attente.size || enEdition) e.preventDefault(); });
 }
+/* Deux faits seulement : la page a été ouverte, puis parcourue. Un navigateur qui a
+   ouvert le lien de Stéphane n'est plus compté nulle part ; rien n'est écrit chez les autres. */
+function suivre() {
+  try {
+    if (D.interne) localStorage.setItem('visites-internes', '1');
+    if (localStorage.getItem('visites-internes')) return;
+  } catch { if (D.interne) return; }
+  // Une ouverture compte au premier geste : les robots d'aperçu (LinkedIn…) n'en font pas.
+  const gestes = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'];
+  let ouverte = false, parcourue = false, devant = false, minuterie;
+  const parcourir = () => { if (parcourue) return; parcourue = true; vue.disconnect(); api('/navigation', {}).catch(() => {}); };
+  const attendre = () => { clearTimeout(minuterie); if (ouverte && devant) minuterie = setTimeout(parcourir, 2000); };
+  const compter = e => { if (!e.isTrusted) return; gestes.forEach(g => removeEventListener(g, compter)); ouverte = true; api('/ouverture', {}).catch(() => {}); attendre(); };
+  gestes.forEach(g => addEventListener(g, compter, { passive: true }));
+  // Parcourue : un onglet touché, un système déplié, la liste modifiée, ou deux secondes sur la liste.
+  addEventListener('click', e => { if (e.isTrusted && e.target.closest('nav a, #carte [data-s], #tout, #systemes button')) parcourir(); }, true);
+  const vue = new IntersectionObserver(l => { devant = l[l.length - 1].isIntersecting; attendre(); }, { rootMargin: '-45% 0px' });
+  vue.observe($('#liste'));
+}
 const absente = (t, p) => { $('#page').innerHTML = `<div class="vide"><h2>${t}</h2><p>${p} <a style="color:inherit" href="mailto:${MAIL}">${MAIL}</a></p></div>`; };
 (async () => {
   if (APERCU) return demarrer(APERCU);
@@ -457,10 +476,7 @@ const absente = (t, p) => { $('#page').innerHTML = `<div class="vide"><h2>${t}</
       await new Promise(f => setTimeout(f, 6000)); continue;
     }
     clearTimeout(lent); demarrer(d);
-    // Une ouverture compte au premier geste : les robots d'aperçu (LinkedIn…) n'en font pas.
-    const gestes = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'];
-    const compter = e => { if (!e.isTrusted) return; gestes.forEach(g => removeEventListener(g, compter)); api('/ouverture', {}).catch(() => {}); };
-    return gestes.forEach(g => addEventListener(g, compter, { passive: true }));
+    return suivre();
   }
   clearTimeout(lent); absente('La présentation ne s\'affiche pas pour le moment', 'Réessayez dans quelques minutes, ou écrivez à Stéphane :');
 })();
