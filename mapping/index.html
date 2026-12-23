@@ -462,12 +462,18 @@ function suivre() {
     if (D.interne) localStorage.setItem('visites-internes', '1');
     if (localStorage.getItem('visites-internes')) return;
   } catch { if (D.interne) return; }
-  // Une ouverture compte au premier geste : les robots d'aperçu (LinkedIn…) n'en font pas.
+  // Une ouverture compte quand quelqu'un est resté : un geste après dix secondes page à l'écran,
+  // ou un clic dans la page. Le robot qui vérifie les liens des messageries bouge aussi la souris,
+  // mais repart en quelques secondes.
+  if (navigator.webdriver || /bot|crawl|spider|headless|preview/i.test(navigator.userAgent)) return;
   const gestes = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'];
-  let ouverte = false, parcourue = false, devant = false, minuterie;
-  const parcourir = () => { if (parcourue) return; parcourue = true; vue.disconnect(); api('/navigation', {}).catch(() => {}); };
+  let ouverte = false, parcourue = false, devant = false, minuterie, vuDepuis = 0, vu = 0;
+  const chrono = () => { if (document.hidden) { if (vuDepuis) vu += Date.now() - vuDepuis; vuDepuis = 0; } else if (!vuDepuis) vuDepuis = Date.now(); };
+  chrono(); addEventListener('visibilitychange', chrono);
+  const ouvrir = () => { if (ouverte) return; ouverte = true; gestes.forEach(g => removeEventListener(g, compter)); api('/ouverture', {}).catch(() => {}); attendre(); };
+  const parcourir = () => { if (parcourue) return; ouvrir(); parcourue = true; vue.disconnect(); api('/navigation', {}).catch(() => {}); };
   const attendre = () => { clearTimeout(minuterie); if (ouverte && devant) minuterie = setTimeout(parcourir, 2000); };
-  const compter = e => { if (!e.isTrusted) return; gestes.forEach(g => removeEventListener(g, compter)); ouverte = true; api('/ouverture', {}).catch(() => {}); attendre(); };
+  const compter = e => { if (e.isTrusted && vu + (vuDepuis ? Date.now() - vuDepuis : 0) >= 10000) ouvrir(); };
   gestes.forEach(g => addEventListener(g, compter, { passive: true }));
   // Parcourue : un onglet touché, un système déplié, la liste modifiée, ou deux secondes sur la liste.
   addEventListener('click', e => { if (e.isTrusted && e.target.closest('nav a, #carte [data-s], #tout, #systemes button')) parcourir(); }, true);
