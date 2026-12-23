@@ -114,11 +114,12 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog h2{font-size:23px}dialog p{color:var(--doux);margin-bottom:12px}
 pre{white-space:pre-wrap;font:14.5px/1.5 var(--fx),system-ui,sans-serif;background:var(--fond);border:1px solid var(--ligne);border-radius:8px;padding:12px;max-height:34vh;overflow:auto;margin:12px 0}
 .fin{display:flex;flex-wrap:wrap;gap:8px}
+.champs{display:grid;gap:12px;margin-bottom:12px}.champs label{display:grid;gap:5px;font-size:14.5px}#di-err:empty{display:none}#di-titre{outline:0}
 .qui{font-size:13px;color:var(--doux);margin-left:7px}
 .brou{background:#ffd54a;color:#241a00;text-align:center;font-size:14.5px;font-weight:600;padding:9px 16px}
 .vide{min-height:70vh;display:grid;place-content:center;text-align:center;gap:10px;padding:24px}
 @media(max-width:860px){.carte6{grid-template-columns:repeat(2,minmax(0,1fr))}.deux{grid-template-columns:1fr}}
-@media(max-width:560px){.carte6{grid-template-columns:1fr}.tuile{gap:8px}.zone{grid-template-columns:1fr}.zone button{width:100%}.dabord li{padding:13px 14px}.barre .cpt span{display:none}.crit div{grid-template-columns:26px minmax(0,1fr)}.crit span{grid-column:2}}
+@media(max-width:560px){.carte6{grid-template-columns:1fr}.tuile{gap:8px}.zone{grid-template-columns:1fr}.zone button{width:100%}.dabord li{padding:13px 14px}.barre .cpt span{display:none}.barre .w{flex-wrap:wrap}.barre .cpt{flex:1 0 100%}.barre button{flex:1;padding-inline:10px}.avis{bottom:118px}.crit div{grid-template-columns:26px minmax(0,1fr)}.crit span{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{@page{size:A4;margin:11mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html{font-size:11px}body{font-size:11px;background-image:none}nav,.ecran,.barre,.ac,.outils,.zone,.aj,.avis,.brou,.fl{display:none!important}.carte6{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.deux{grid-template-columns:1.1fr 1fr}.w{padding:0}h1{font-size:27px;margin-top:12px}h2{font-size:18px}h3{font-size:13.5px}.intro,.sous{font-size:12.5px}section{padding:14px 0 4px}.tuile,.enc,.sys,.dabord li,.b{break-inside:avoid}.sys{break-inside:avoid}.tuile{font-size:11px;padding:10px 12px;gap:6px}.et,.qui,footer,.puce,.meta,.note,.leg,.lab,.pq,.com,.dabord small,.dabord .j,.sys>button small,.sys>button .q,.jours,.crit{font-size:10.5px}.bes{display:block!important;columns:2;column-gap:18px}.b{padding:5px 0;gap:2px 8px}.sc{width:24px;height:24px;font-size:12px}.dabord li{padding:6px 12px}.lettre{width:16px;height:16px;font-size:9px}.sys>button{padding:9px 14px}.etapes{gap:7px}.etapes li{padding-left:28px}.etapes li::before{width:19px;height:19px;font-size:11px}footer{padding:12px 0 0}#methode,#liste{break-before:page}}
 </style>
@@ -188,7 +189,7 @@ function local(chemin, x) {
   if (chemin === '/besoin') { const c = { ...serveur }; if (inutile(x)) delete c[x.id]; else c[x.id] = { ...x, moi: true, par: 'vous' }; return { revision: revision + 1, changements: c }; }
   if (chemin === '/origine') { copie = serveur; return { revision: revision + 1, changements: {} }; }
   if (chemin === '/origine/annuler') return { revision: revision + 1, changements: copie };
-  if (chemin === '/retours') throw Object.assign(new Error('Aperçu'), { apercu: true });
+  if (chemin === '/inviter' || chemin === '/retours') throw Object.assign(new Error('Aperçu'), { apercu: true });
   return { revision, changements: serveur };
 }
 function recevoir(r) { if (r.revision < revision) return; const change = r.revision !== revision; revision = r.revision; serveur = r.changements; if (change && !enEdition) afficher(); }
@@ -268,15 +269,17 @@ ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas enco
 <div><i class="lettre g3" style="font-style:normal">S</i><b>Sortie</b><span>du brouillon validé aux envois en volume</span></div></div>
 <div class="jours"><div><b>2 jours</b>0 à 3 points</div><div><b>4 jours</b>4 à 6 points</div><div><b>8 jours</b>7 points et plus</div></div></div></div></div></section>
 <section id="liste"><div class="lab"><b>03</b>À vous</div><h2>Cette liste est-elle la bonne ?</h2>
-<p class="sous">Validez ce qui compte, corrigez, ajoutez ce qui manque, supprimez ce qui ne sert pas. Vos choix s'enregistrent tout seuls : vos collègues qui ont reçu leur propre lien les voient, et moi aussi.</p>
+<p class="sous">Validez ce qui compte, corrigez, ajoutez ce qui manque, supprimez ce qui ne sert pas. Vos choix s'enregistrent tout seuls : vos collègues qui ont leur propre lien les voient, et moi aussi. Pour en faire venir un, touchez « Inviter un collègue ».</p>
 <div class="outils"><button id="tout" type="button"></button><button id="pdf" type="button">Enregistrer en PDF</button></div>
 <div id="systemes"></div>
 <div class="zone"><div><h3>Revenir à la version envoyée par Stéphane</h3><p id="zone-texte"></p></div><button id="origine" type="button">Tout effacer et revenir au départ…</button></div></section>
 </main>
 <footer class="w"><span class="sig"><i></i><span><b>Stéphane Wickra</b> · <a href="https://wickra.pro">wickra.pro</a> · <a href="mailto:${MAIL}">${MAIL}</a></span></span><span>${moi ? '' : `Proposition indépendante, préparée à partir d'informations publiques sur ${E}. `}Cette page n'est pas référencée ; toute personne à qui vous transmettez votre lien peut l'ouvrir.</span></footer>
-<div class="barre"><div class="w"><div class="cpt" id="cpt" aria-live="polite"></div><button class="fort" id="envoyer" type="button">Prévenir Stéphane</button></div></div>
+<div class="barre"><div class="w"><div class="cpt" id="cpt" aria-live="polite"></div><button id="inviter" type="button">Inviter un collègue</button><button class="fort" id="envoyer" type="button">Prévenir Stéphane</button></div></div>
 <div class="avis" id="avis" hidden><span></span><button id="annuler" type="button">Annuler</button></div>
 <dialog id="d-origine" aria-labelledby="do-t"><h2 id="do-t">Effacer tout le travail fait sur cette liste ?</h2><p id="do-p"></p><pre id="do-l"></pre><p id="do-err" role="alert"></p><div class="fin"><button id="do-non" class="fort" type="button" autofocus>Garder le travail</button><button id="do-oui" class="danger" type="button">Oui, tout effacer</button></div></dialog>
+<dialog id="d-inviter" aria-labelledby="di-t"><form id="di-form" novalidate><h2 id="di-t">Inviter un collègue</h2><p>Votre collègue aura son propre lien vers cette page : ses choix seront signés de son prénom. Stéphane verra son prénom et son poste.</p><div class="champs"><label>Son prénom<input id="di-prenom" maxlength="40" autocomplete="off" required></label><label>Son poste<input id="di-poste" maxlength="80" autocomplete="off" placeholder="Responsable commercial, office manager…" required></label></div><p id="di-err" role="alert"></p><div class="fin"><button id="di-go" class="fort" type="submit">Créer son lien</button><button type="button" data-ferme>Fermer</button></div></form>
+<div id="di-ok" hidden><h2 id="di-titre" tabindex="-1"></h2><p>Copiez-le et envoyez-le à votre collègue : il ouvre la même liste que la vôtre.</p><input id="di-lien" readonly aria-label="Lien de votre collègue"><div class="fin" style="margin-top:12px"><button id="di-copier" class="fort" type="button">Copier le lien</button><button id="di-autre" type="button">Inviter une autre personne</button><button type="button" data-ferme>Fermer</button></div></div></dialog>
 <dialog id="d-envoi" aria-labelledby="de-t"><div id="de-form"><h2 id="de-t">Prévenir Stéphane que vous avez regardé</h2><label for="mot" style="font-size:14.5px;display:block;margin-bottom:5px">Un mot pour accompagner (facultatif)</label><textarea id="mot" placeholder="Ce qui vous parle, ce qui manque, par où vous commenceriez…"></textarea><pre id="resume"></pre><div class="fin"><button id="go" class="fort" type="button">Envoyer</button><button id="copier" type="button">Copier le texte</button><button id="fermer" type="button">Fermer</button></div><p id="de-err" role="alert" style="margin:12px 0 0"></p></div>
 <div id="de-ok" hidden><h2>C'est envoyé, merci.</h2><p>Stéphane revient vers vous avec une liste mise à jour et une proposition de premier besoin.</p><button id="fermer2" type="button">Fermer</button></div></dialog>`;
 }
@@ -404,6 +407,28 @@ function brancher() {
     }
     b.disabled = false; b.textContent = 'Envoyer';
   };
+  // Un collègue : prénom et poste d'abord, son lien ensuite.
+  const dI = $('#d-inviter'), saisir = () => { $('#di-form').hidden = false; $('#di-ok').hidden = true; $('#di-form').reset(); $('#di-err').textContent = ''; };
+  $('#inviter').onclick = () => { saisir(); dI.showModal(); $('#di-prenom').focus(); };
+  $('#di-autre').onclick = () => { saisir(); $('#di-prenom').focus(); };
+  dI.querySelectorAll('[data-ferme]').forEach(b => { b.onclick = () => dI.close(); });
+  $('#di-form').onsubmit = async e => {
+    e.preventDefault();
+    const err = $('#di-err'), b = $('#di-go'), prenom = $('#di-prenom').value.trim(), poste = $('#di-poste').value.trim();
+    const manque = !prenom ? '#di-prenom' : !poste ? '#di-poste' : null;
+    err.textContent = manque ? 'Indiquez son prénom et son poste pour créer son lien.' : '';
+    if (manque) return $(manque).focus();
+    b.disabled = true; b.textContent = 'Création…';
+    try {
+      const r = await api('/inviter', { prenom, poste });
+      $('#di-titre').textContent = `Le lien de ${r.prenom} est prêt`; $('#di-lien').value = r.lien; $('#di-copier').textContent = 'Copier le lien';
+      $('#di-form').hidden = true; $('#di-ok').hidden = false; $('#di-titre').focus();
+    } catch (x) {
+      err.textContent = x.apercu ? 'Ceci est un aperçu : l\'invitation fonctionnera sur la page en ligne.' : x.statut === 400 ? 'Vérifiez le prénom (des lettres) et le poste.' : x.statut === 409 ? `Beaucoup de collègues sont déjà invités : écrivez à Stéphane, ${MAIL}.` : x.statut === 429 ? 'Trop d\'invitations d\'un coup : réessayez dans dix minutes.' : 'Le lien n\'a pas pu être créé. Réessayez dans un instant.';
+    }
+    b.disabled = false; b.textContent = 'Créer son lien';
+  };
+  $('#di-copier').onclick = async e => { try { await navigator.clipboard.writeText($('#di-lien').value); e.target.textContent = 'Copié'; } catch (_) { $('#di-lien').select(); e.target.textContent = 'Lien sélectionné'; } };
   const liens = [...document.querySelectorAll('nav a')];
   const vue = () => { let ici = liens[0]; for (const l of liens) if ($(l.hash).getBoundingClientRect().top < 160) ici = l; liens.forEach(l => l.classList.toggle('ici', l === ici)); };
   addEventListener('scroll', vue, { passive: true }); vue();
@@ -429,7 +454,10 @@ const absente = (t, p) => { $('#page').innerHTML = `<div class="vide"><h2>${t}</
       await new Promise(f => setTimeout(f, 6000)); continue;
     }
     clearTimeout(lent); demarrer(d);
-    return api('/ouverture', {}).catch(() => {});
+    // Une ouverture compte au premier geste : les robots d'aperçu (LinkedIn…) n'en font pas.
+    const gestes = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'];
+    const compter = e => { if (!e.isTrusted) return; gestes.forEach(g => removeEventListener(g, compter)); api('/ouverture', {}).catch(() => {}); };
+    return gestes.forEach(g => addEventListener(g, compter, { passive: true }));
   }
   clearTimeout(lent); absente('La présentation ne s\'affiche pas pour le moment', 'Réessayez dans quelques minutes, ou écrivez à Stéphane :');
 })();
