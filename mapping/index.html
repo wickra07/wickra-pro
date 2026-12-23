@@ -102,11 +102,11 @@ textarea{min-height:76px;resize:vertical}
 .zone button{background:transparent;border:2px solid var(--sur-fond-alerte);color:var(--sur-fond-alerte)}
 .zone button[disabled]{opacity:.45;cursor:default}
 .danger{background:var(--alerte)!important;border-color:var(--alerte)!important;color:#fff!important}
-footer{padding:36px 0 130px;font-size:14px;color:var(--doux);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
+footer.w{padding-block:36px calc(var(--barre,130px) + 28px);font-size:14px;color:var(--doux);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
 footer a{color:inherit}.sig{display:flex;align-items:center;gap:9px}.sig i{width:42px;height:3px;border-radius:9px;background:linear-gradient(90deg,#ff4d8d,#ff9a3c,#8b5cf6)}.sig b{color:var(--texte)}
 .barre{position:fixed;inset:auto 0 0;z-index:9;background:var(--carte);border-top:1px solid var(--ligne);padding-bottom:env(safe-area-inset-bottom)}
 .barre .w{display:flex;align-items:center;gap:8px 16px;padding-block:10px}.barre .cpt{flex:1;font-size:14.5px;color:var(--doux)}.barre b{color:var(--texte)}
-.avis{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:10;background:var(--texte);color:var(--fond);border-radius:99px;padding:9px 10px 9px 18px;display:flex;align-items:center;gap:12px;font-size:15px;max-width:calc(100% - 24px)}
+.avis{position:fixed;left:50%;bottom:calc(var(--barre,68px) + 16px);transform:translateX(-50%);z-index:10;background:var(--texte);color:var(--fond);border-radius:99px;padding:9px 10px 9px 18px;display:flex;align-items:center;gap:12px;font-size:15px;max-width:calc(100% - 24px)}
 .avis button{min-height:36px;padding:6px 14px;background:transparent;color:inherit;border-color:currentColor}
 [hidden]{display:none!important}
 dialog{background:var(--carte);color:var(--texte);border:1px solid var(--ligne);border-radius:calc(var(--r) + 4px);width:min(600px,calc(100% - 24px));padding:22px}
@@ -119,9 +119,9 @@ pre{white-space:pre-wrap;font:14.5px/1.5 var(--fx),system-ui,sans-serif;backgrou
 .brou{background:#ffd54a;color:#241a00;text-align:center;font-size:14.5px;font-weight:600;padding:9px 16px}
 .vide{min-height:70vh;display:grid;place-content:center;text-align:center;gap:10px;padding:24px}
 @media(max-width:860px){.carte6{grid-template-columns:repeat(2,minmax(0,1fr))}.deux{grid-template-columns:1fr}}
-@media(max-width:560px){.carte6{grid-template-columns:1fr}.tuile{gap:8px}.zone{grid-template-columns:1fr}.zone button{width:100%}.dabord li{padding:13px 14px}.barre .cpt span{display:none}.barre .w{flex-wrap:wrap}.barre .cpt{flex:1 0 100%}.barre button{flex:1;padding-inline:10px}.avis{bottom:118px}.crit div{grid-template-columns:26px minmax(0,1fr)}.crit span{grid-column:2}}
+@media(max-width:560px){.carte6{grid-template-columns:1fr}.tuile{gap:8px}.zone{grid-template-columns:1fr}.zone button{width:100%}.dabord li{padding:13px 14px}.barre .cpt span{display:none}.barre .w{flex-wrap:wrap}.barre .cpt{flex:1 0 100%}.barre button{flex:1;padding-inline:10px}.crit div{grid-template-columns:26px minmax(0,1fr)}.crit span{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{@page{size:A4;margin:11mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html{font-size:11px}body{font-size:11px;background-image:none}nav,.ecran,.barre,.ac,.outils,.zone,.aj,.avis,.brou,.fl{display:none!important}.carte6{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.deux{grid-template-columns:1.1fr 1fr}.w{padding:0}h1{font-size:27px;margin-top:12px}h2{font-size:18px}h3{font-size:13.5px}.intro,.sous{font-size:12.5px}section{padding:14px 0 4px}.tuile,.enc,.sys,.dabord li,.b{break-inside:avoid}.sys{break-inside:avoid}.tuile{font-size:11px;padding:10px 12px;gap:6px}.et,.qui,footer,.puce,.meta,.note,.leg,.lab,.pq,.com,.dabord small,.dabord .j,.sys>button small,.sys>button .q,.jours,.crit{font-size:10.5px}.bes{display:block!important;columns:2;column-gap:18px}.b{padding:5px 0;gap:2px 8px}.sc{width:24px;height:24px;font-size:12px}.dabord li{padding:6px 12px}.lettre{width:16px;height:16px;font-size:9px}.sys>button{padding:9px 14px}.etapes{gap:7px}.etapes li{padding-left:28px}.etapes li::before{width:19px;height:19px;font-size:11px}footer{padding:12px 0 0}#methode,#liste{break-before:page}}
+@media print{@page{size:A4;margin:11mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html{font-size:11px}body{font-size:11px;background-image:none}nav,.ecran,.barre,.ac,.outils,.zone,.aj,.avis,.brou,.fl{display:none!important}.carte6{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.deux{grid-template-columns:1.1fr 1fr}.w{padding:0}h1{font-size:27px;margin-top:12px}h2{font-size:18px}h3{font-size:13.5px}.intro,.sous{font-size:12.5px}section{padding:14px 0 4px}.tuile,.enc,.sys,.dabord li,.b{break-inside:avoid}.sys{break-inside:avoid}.tuile{font-size:11px;padding:10px 12px;gap:6px}.et,.qui,footer,.puce,.meta,.note,.leg,.lab,.pq,.com,.dabord small,.dabord .j,.sys>button small,.sys>button .q,.jours,.crit{font-size:10.5px}.bes{display:block!important;columns:2;column-gap:18px}.b{padding:5px 0;gap:2px 8px}.sc{width:24px;height:24px;font-size:12px}.dabord li{padding:6px 12px}.lettre{width:16px;height:16px;font-size:9px}.sys>button{padding:9px 14px}.etapes{gap:7px}.etapes li{padding-left:28px}.etapes li::before{width:19px;height:19px;font-size:11px}footer.w{padding-block:12px 0}#methode,#liste{break-before:page}}
 </style>
 </head>
 <body>
@@ -239,7 +239,7 @@ function squelette() {
   document.title = moi ? 'Stéphane Wickra : systémiser mon activité' : `${D.entreprise} : proposition de Stéphane Wickra`;
   $('#page').innerHTML = `
 ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas encore été envoyée</div>' : ''}
-<header class="w"><div class="haut"><div class="nom">${E}</div><span>2027 · ${moi ? 'Stéphane Wickra' : `Proposition de Stéphane Wickra${D.prenom ? ' pour ' + esc(D.prenom) : ''}`}</span></div>
+<header class="w"><div class="haut"><div class="nom">${E}</div><span>2027 · ${moi ? 'Stéphane Wickra' : `Proposition de Stéphane Wickra${D.destinataire || D.prenom ? ' pour ' + esc(D.destinataire || D.prenom) : ''}`}</span></div>
 <h1>${esc(D.contenu.titre || `Systémiser ${D.entreprise} en 2027, avec toute l'équipe.`)}</h1>
 <p class="intro">${esc(D.contenu.intro || `Une page pour construire ensemble la liste de ce que ${D.entreprise} doit systémiser.`)}</p></header>
 <nav aria-label="Sections"><div class="w"><a href="#ensemble">Vue d'ensemble</a><a href="#methode">La méthode</a><a href="#liste">La liste des besoins</a></div></nav>
@@ -344,6 +344,8 @@ function resume() {
 
 /* ---------- Actions ---------- */
 function brancher() {
+  /* La barre fixe change de hauteur (une ou deux lignes) : le bas de page garde toujours cette place. */
+  new ResizeObserver(() => { const h = $('.barre').offsetHeight; if (h) document.documentElement.style.setProperty('--barre', h + 'px'); }).observe($('.barre'));
   $('#carte').onclick = e => { const b = e.target.closest('[data-s]'); if (b) ouvrir(b.dataset.s); };
   $('#tout').onclick = () => { ouverts = ouverts.size === SYS.length ? new Set() : new Set(SYS.map(s => s.n)); afficher(); };
   $('#pdf').onclick = () => window.print();
