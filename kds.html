@@ -167,7 +167,7 @@ dd ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:7px}
     <div class="sec-head">
       <span class="kicker">Bénévolat · KDS France</span>
       <h2 id="t-proj">Ce que j'ai construit pour Karaté-Do Shotokai France.</h2>
-      <p>Je pratique au sein de ce club associatif. Ma façon de donner du temps à l'association : aider mon professeur à mieux s'organiser et à avoir le moins de tâches possible. J'ai construit ces deux outils récemment avec Claude Code, de la prise de besoin à la mise en production. Ils sont en ligne et utilisés par de vraies personnes.</p>
+      <p>Je pratique au sein de ce club associatif. Ma façon de donner du temps à l'association&nbsp;: aider mon professeur à mieux s'organiser et à avoir le moins de tâches possible. J'ai construit ces deux outils récemment avec Claude Code, de la prise de besoin à la mise en production. Ils sont en ligne et utilisés par de vraies personnes.</p>
     </div>
 
     <article class="project" aria-labelledby="p1">
@@ -187,7 +187,7 @@ dd ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:7px}
         <dl>
           <div><dt>Avant</dt><dd>Un site en cadres sur un hébergement statique, un certificat HTTPS cassé et des centaines de liens externes fragiles vers les photos.</dd></div>
           <div><dt>Construit</dt><dd><ul>
-            <li>12 pages en français et en anglais, dont les stages et les clubs sont lus depuis la base : toujours à jour.</li>
+            <li>12 pages en français et en anglais, dont les stages et les clubs sont lus depuis la base&nbsp;: toujours à jour.</li>
             <li>Un back-office pour les stages, clubs, galeries, annuaire, et des accès par invitation pour les responsables de club.</li>
             <li>Un espace membres protégé côté serveur, avec galeries, vidéos et annuaire PDF généré à la demande.</li>
           </ul></dd></div>
@@ -207,20 +207,20 @@ dd ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:7px}
       <div class="body">
         <div class="p-title">
           <span class="badge">En ligne, utilisé</span>
-          <h3 id="p2">Inscriptions à un stage : formulaire, paiement et suivi</h3>
+          <h3 id="p2">Inscriptions à un stage&nbsp;: formulaire, paiement et suivi</h3>
           <p>Un organisateur gérait un stage international dans des fichiers Excel. Il lui fallait un formulaire gratuit, sans compte tiers, avec le règlement, et surtout très simple à utiliser seul.</p>
           <a class="go" href="https://kds-france.com/stage-paris-2027" target="_blank" rel="noopener">Voir le formulaire</a>
         </div>
         <dl>
           <div><dt>Construit</dt><dd><ul>
             <li>Deux formulaires, France et international, avec les forfaits d'hébergement et de repas de l'organisateur et un récapitulatif du montant en direct.</li>
-            <li>Une confirmation avec RIB, une fiche d'inscription en PDF générée côté serveur, des e-mails automatiques et une page « Retrouver mon inscription ».</li>
-            <li>Un suivi pour l'organisateur : filtres, statuts en attente ou payée, export Excel au format de ses propres feuilles, actualisation automatique.</li>
+            <li>Une confirmation avec RIB, une fiche d'inscription en PDF générée côté serveur, des e-mails automatiques et une page «&nbsp;Retrouver mon inscription&nbsp;».</li>
+            <li>Un suivi pour l'organisateur&nbsp;: filtres, statuts en attente ou payée, export Excel au format de ses propres feuilles, actualisation automatique.</li>
             <li>Une adresse sur le site du club, avec une adresse e-mail publique qui redirige vers lui.</li>
           </ul></dd></div>
           <div><dt>Pile</dt><dd><div class="chips"><span>Cloudflare Workers</span><span>D1 (SQL)</span><span>Génération PDF</span><span>SMTP</span><span>Export XLSX</span><span>FR / EN</span></div></dd></div>
-          <div><dt>Décision produit</dt><dd class="decision">J'ai retiré des fonctions (bouton « virement effectué », état intermédiaire, relances automatiques) quand l'organisateur les trouvait compliquées. Deux états seulement : en attente, payée. Un outil qu'il utilise seul vaut mieux qu'un outil complet.</dd></div>
-          <div><dt>Résultat</dt><dd>En production : les premières inscriptions réelles sont arrivées dès les premiers jours, via les liens diffusés par l'organisateur, et il tient le suivi lui-même.</dd></div>
+          <div><dt>Décision produit</dt><dd class="decision">J'ai retiré des fonctions (bouton «&nbsp;virement effectué&nbsp;», état intermédiaire, relances automatiques) quand l'organisateur les trouvait compliquées. Deux états seulement&nbsp;: en attente, payée. Un outil qu'il utilise seul vaut mieux qu'un outil complet.</dd></div>
+          <div><dt>Résultat</dt><dd>En production&nbsp;: les premières inscriptions réelles sont arrivées dès les premiers jours, via les liens diffusés par l'organisateur, et il tient le suivi lui-même.</dd></div>
         </dl>
       </div>
     </article>
@@ -229,11 +229,11 @@ dd ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:7px}
       <div class="p-title">
         <span class="badge">Cadrage</span>
         <h3 id="p3">Le parcours d'inscription, posé avant de construire</h3>
-        <p>Avant d'écrire une ligne, j'ai dessiné avec Claude qui fait quoi, dans l'ordre : moi, l'organisateur, le participant et l'automatisation. C'est ce schéma qui a fixé les règles du formulaire, des e-mails et du suivi.</p>
+        <p>Avant d'écrire une ligne, j'ai dessiné avec Claude qui fait quoi, dans l'ordre&nbsp;: moi, l'organisateur, le participant et l'automatisation. C'est ce schéma qui a fixé les règles du formulaire, des e-mails et du suivi.</p>
         <a class="go" href="flux-inscriptions.html">Voir le schéma complet, avec les cas à côté du parcours</a>
       </div>
       <a href="flux-inscriptions.html" class="frame" style="display:block;max-width:760px">
-        <img src="img/flux-inscriptions.jpg" alt="Diagramme en couloirs du parcours d'inscription au stage : neuf étapes réparties entre Stéphane, l'organisateur, le participant et l'automatisation" width="1732" height="1910" loading="lazy">
+        <img src="img/flux-inscriptions.jpg" alt="Diagramme en couloirs du parcours d'inscription au stage&nbsp;: neuf étapes réparties entre Stéphane, l'organisateur, le participant et l'automatisation" width="1732" height="1910" loading="lazy">
       </a>
     </article>
   </section>
@@ -243,7 +243,7 @@ dd ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:7px}
 <div class="dark contact" id="contact">
   <div class="inner">
     <div class="rule" aria-hidden="true"></div>
-    <h2>C'est quoi la suite ?</h2>
+    <h2>C'est quoi la suite&nbsp;?</h2>
     <p class="mail">stephane@wickra.pro</p>
     <div class="cta">
       <a class="btn primary" href="mailto:stephane@wickra.pro">Écrire à Stéphane</a>
