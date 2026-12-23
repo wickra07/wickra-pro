@@ -6,12 +6,22 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta property="og:title" content="Proposition de Stéphane Wickra">
-<meta property="og:description" content="Une page pour construire ensemble la liste de ce que votre entreprise doit systémiser.">
+<!-- Aperçu du lien dans une messagerie : le même pour tous, donc sans nom d'entreprise. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="wickra.pro">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Une page préparée pour votre entreprise, par Stéphane Wickra">
+<meta property="og:description" content="Les systèmes dont vous pourriez avoir besoin et les processus qui font tourner chacun. À lire, à corriger et à partager avec vos collègues.">
+<meta property="og:image" content="https://wickra.pro/img/apercu-mapping.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stéphane Wickra : les systèmes dont vous pourriez avoir besoin, processus par processus">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Une seule page pour toutes les entreprises. L'adresse porte la clé d'un contact
-     (wickra.pro/mapping/<clé>, voir 404.html) ; contenu, couleurs et changements viennent
+     (wickra.pro/mapping/?<clé>) ; contenu, couleurs et changements viennent
      de wickra-data. Ce dépôt est public : aucun nom d'entreprise ni aucune clé ici. -->
 <style>
 :root{--fond:#0b1424;--carte:#13203a;--texte:#f4f6f9;--p:#2dd4bf;--s:#8b5cf6;--sur-p:#06201c;--sur-s:#fff;--p-texte:#2dd4bf;--s-texte:#a78bfa;--r:10px;--ft:"Space Grotesk";--fx:"Inter";--alerte:#c62828;--sur-fond-alerte:#c62828;
@@ -131,9 +141,11 @@ pre{white-space:pre-wrap;font:14.5px/1.5 var(--fx),system-ui,sans-serif;backgrou
 const API = 'https://crm-stephane.onrender.com/mapping/';
 const MAIL = 'stephane@wickra.pro';
 const APERCU = window.APERCU || null; // aperçu hors ligne : le contenu est posé dans la page
-// 404.html renvoie wickra.pro/mapping/<clé> vers /mapping/#<clé> ; on remet la belle adresse.
-const cle = APERCU ? 'apercu' : ((location.hash + location.pathname).match(/[#/]([A-Za-z0-9]{20})(?![A-Za-z0-9])/) || [])[1] || '';
-if (!APERCU && location.hash.slice(1) === cle && cle) history.replaceState(null, '', '/mapping/' + cle);
+// Le lien envoyé est /mapping/?<clé> : GitHub Pages y répond 200, donc les messageries
+// montrent l'aperçu. Les premiers liens, /mapping/<clé>, répondent 404 (aucun aperçu) et
+// passent par 404.html, qui renvoie vers /mapping/#<clé> ; ils marchent toujours.
+const cle = APERCU ? 'apercu' : ((location.hash + location.search + location.pathname).match(/[#?/]([A-Za-z0-9]{20})(?![A-Za-z0-9])/) || [])[1] || '';
+if (!APERCU && cle) history.replaceState(null, '', '/mapping/?' + cle);
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
