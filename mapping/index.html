@@ -83,6 +83,22 @@ nav a.ici{color:var(--texte);border-color:var(--p-texte)}
 .lettre{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font-weight:700;font-size:13px}
 .g0{background:var(--ligne);color:var(--doux)}.g1{background:var(--s-pale);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--s) 45%,var(--carte))}.g2{background:color-mix(in srgb,var(--s) 38%,var(--carte))}.g3{background:var(--s);color:var(--sur-s)}
 .jours{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;font-size:14px}.jours div{background:var(--p-pale);border-radius:calc(var(--r)*.7);padding:8px 10px}.jours b{display:block;font-size:17px}
+/* planning en cascade */
+.large{margin-top:16px}
+.temps{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:14.5px;color:var(--doux)}
+.temps li{background:var(--p-pale);border-radius:calc(var(--r)*.7);padding:10px 12px}.temps b{display:block;color:var(--texte)}
+.casc{list-style:none;margin:0;padding:0;font-size:14.5px}
+.casc li{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:5px 16px;align-items:center;padding:8px 0;border-top:1px solid var(--ligne)}
+.casc li:first-child{border:0;padding-top:0;color:var(--doux);font-size:13px}
+.casc b{display:block;font-weight:600;line-height:1.3}.casc small{color:var(--doux);font-size:13.5px}
+.piste{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;text-align:center}
+.piste i{height:22px;border-radius:5px;font-style:normal}
+.fait{background:var(--p)}.rode{background:var(--p-pale);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p-texte) 45%,var(--carte))}.form{background:var(--s);width:50%;min-width:6px}
+.cles{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--doux)}.cles span{display:flex;align-items:center;gap:7px}.cles i{width:20px;height:12px;min-width:0;border-radius:3px}
+/* deux façons de travailler avec l'IA */
+.ia{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ia div{border:1px solid var(--ligne);border-radius:var(--r);padding:15px 16px}
+.ia h4,.ia p{margin:0}.ia h4{font:700 17px/1.25 var(--ft),system-ui,sans-serif}.ia .qd{color:var(--p-texte);font-weight:600;font-size:14.5px;margin:3px 0 8px}.ia p{color:var(--doux);font-size:15px}.ia p+p{margin-top:7px}
+.ia .socle{grid-column:1/-1;background:var(--p-pale);border-color:var(--p-texte);text-align:center}.ia .socle b{color:var(--texte)}
 /* liste */
 .outils{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .leg{font-size:14px;color:var(--doux);margin-bottom:14px}
@@ -129,9 +145,10 @@ pre{white-space:pre-wrap;font:14.5px/1.5 var(--fx),system-ui,sans-serif;backgrou
 .brou{background:#ffd54a;color:#241a00;text-align:center;font-size:14.5px;font-weight:600;padding:9px 16px}
 .vide{min-height:70vh;display:grid;place-content:center;text-align:center;gap:10px;padding:24px}
 @media(max-width:860px){.carte6{grid-template-columns:repeat(2,minmax(0,1fr))}.deux{grid-template-columns:1fr}}
-@media(max-width:560px){.carte6{grid-template-columns:1fr}.tuile{gap:8px}.zone{grid-template-columns:1fr}.zone button{width:100%}.dabord li{padding:13px 14px}.barre .cpt span{display:none}.barre .w{flex-wrap:wrap}.barre .cpt{flex:1 0 100%}.barre button{flex:1;padding-inline:10px}.crit div{grid-template-columns:26px minmax(0,1fr)}.crit span{grid-column:2}}
+@media(max-width:700px){.temps{grid-template-columns:1fr 1fr}.casc li{grid-template-columns:1fr}.casc li:first-child>span:first-child{display:none}}
+@media(max-width:560px){.ia{grid-template-columns:1fr}.carte6{grid-template-columns:1fr}.tuile{gap:8px}.zone{grid-template-columns:1fr}.zone button{width:100%}.dabord li{padding:13px 14px}.barre .cpt span{display:none}.barre .w{flex-wrap:wrap}.barre .cpt{flex:1 0 100%}.barre button{flex:1;padding-inline:10px}.crit div{grid-template-columns:26px minmax(0,1fr)}.crit span{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{@page{size:A4;margin:11mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html{font-size:11px}body{font-size:11px;background-image:none}nav,.ecran,.barre,.ac,.outils,.zone,.aj,.avis,.brou,.fl{display:none!important}.carte6{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.deux{grid-template-columns:1.1fr 1fr}.w{padding:0}h1{font-size:27px;margin-top:12px}h2{font-size:18px}h3{font-size:13.5px}.intro,.sous{font-size:12.5px}section{padding:14px 0 4px}.tuile,.enc,.sys,.dabord li,.b{break-inside:avoid}.sys{break-inside:avoid}.tuile{font-size:11px;padding:10px 12px;gap:6px}.et,.qui,footer,.puce,.meta,.note,.leg,.lab,.pq,.com,.dabord small,.dabord .j,.sys>button small,.sys>button .q,.jours,.crit{font-size:10.5px}.bes{display:block!important;columns:2;column-gap:18px}.b{padding:5px 0;gap:2px 8px}.sc{width:24px;height:24px;font-size:12px}.dabord li{padding:6px 12px}.lettre{width:16px;height:16px;font-size:9px}.sys>button{padding:9px 14px}.etapes{gap:7px}.etapes li{padding-left:28px}.etapes li::before{width:19px;height:19px;font-size:11px}footer.w{padding-block:12px 0}#methode,#liste{break-before:page}}
+@media print{@page{size:A4;margin:11mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html{font-size:11px}body{font-size:11px;background-image:none}nav,.ecran,.barre,.ac,.outils,.zone,.aj,.avis,.brou,.fl{display:none!important}.carte6{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.deux{grid-template-columns:1.1fr 1fr}.w{padding:0}h1{font-size:27px;margin-top:12px}h2{font-size:18px}h3{font-size:13.5px}.intro,.sous{font-size:12.5px}section{padding:14px 0 4px}.tuile,.enc,.sys,.dabord li,.b{break-inside:avoid}.sys,.ia,.casc li{break-inside:avoid}.temps,.casc,.casc li:first-child,.casc small,.cles,.ia p,.ia .qd{font-size:10.5px}.ia h4{font-size:12px}.casc li{padding:4px 0}.piste i{height:12px}.tuile{font-size:11px;padding:10px 12px;gap:6px}.et,.qui,footer,.puce,.meta,.note,.leg,.lab,.pq,.com,.dabord small,.dabord .j,.sys>button small,.sys>button .q,.jours,.crit{font-size:10.5px}.bes{display:block!important;columns:2;column-gap:18px}.b{padding:5px 0;gap:2px 8px}.sc{width:24px;height:24px;font-size:12px}.dabord li{padding:6px 12px}.lettre{width:16px;height:16px;font-size:9px}.sys>button{padding:9px 14px}.etapes{gap:7px}.etapes li{padding-left:28px}.etapes li::before{width:19px;height:19px;font-size:11px}footer.w{padding-block:12px 0}#methode,#liste{break-before:page}}
 </style>
 </head>
 <body>
@@ -280,7 +297,16 @@ ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas enco
 <div><i class="lettre g3" style="font-style:normal">D</i><b>Données</b><span>de quelques champs à plusieurs registres</span></div>
 <div><i class="lettre g3" style="font-style:normal">J</i><b>Jugement IA</b><span>de l'IA qui suggère à l'IA qui décide</span></div>
 <div><i class="lettre g3" style="font-style:normal">S</i><b>Sortie</b><span>du brouillon validé aux envois en volume</span></div></div>
-<div class="jours"><div><b>2 jours</b>0 à 3 points</div><div><b>4 jours</b>4 à 6 points</div><div><b>8 jours</b>7 points et plus</div></div></div></div></div></section>
+<div class="jours"><div><b>2 jours</b>0 à 3 points</div><div><b>4 jours</b>4 à 6 points</div><div><b>8 jours</b>7 points et plus</div></div></div></div></div>
+<div class="enc large"><h3>Le planning : pendant qu'un besoin se rode, on construit le suivant</h3>
+<ol class="temps"><li><b>Début de semaine</b>20 minutes pour comprendre le besoin</li><li><b>Le lendemain</b>une proposition simple, à valider ensemble</li><li><b>Ensuite</b>la construction, avec les personnes concernées</li><li><b>Fin de semaine</b>la passation : chacun sait quoi faire</li></ol>
+<ol class="casc" id="casc"></ol>
+<div class="cles"><span><i class="form"></i>Formation, une demi-journée</span><span><i class="fait"></i>Construction</span><span><i class="rode"></i>Rodage, six semaines</span></div>
+<p class="note">Un exemple avec les premiers besoins de la liste. L'ordre se choisit ensemble, et les plus gros prennent deux semaines.</p></div>
+<div class="enc large"><h3>Deux façons de travailler avec l'IA, un seul système</h3><div class="ia">
+<div><h4>L'IA dans une automatisation</h4><p class="qd">Quand le processus est sûr</p><p>Elle fait toujours la même tâche, au même moment, sans qu'on lui parle. On contrôle le résultat.</p><p>Par exemple : trier les demandes reçues.</p></div>
+<div><h4>L'IA en conversation</h4><p class="qd">Quand il faut rester souple</p><p>On lui parle, elle répond, on corrige en direct. Pas besoin de figer le processus d'abord.</p><p>Par exemple : préparer un rendez-vous important.</p></div>
+<div class="socle"><p><b>La même base de données pour les deux.</b> L'automatisation et l'équipe travaillent sur les mêmes informations, donc tout le monde voit la même chose.</p></div></div></div></section>
 <section id="liste"><div class="lab"><b>03</b>À vous</div><h2>Cette liste est-elle la bonne ?</h2>
 <p class="sous">Validez ce qui compte, corrigez, ajoutez ce qui manque, supprimez ce qui ne sert pas. Vos choix s'enregistrent tout seuls : vos collègues qui ont leur propre lien les voient, et moi aussi. Pour en faire venir un, touchez « Inviter un collègue ».</p>
 <div class="outils"><button id="tout" type="button"></button><button id="pdf" type="button">Enregistrer en PDF</button></div>
@@ -307,6 +333,16 @@ function besoinHTML(it) {
   else h += `<div class="ac"><button type="button" data-a="ok" aria-pressed="${!!it.ok}" class="${it.ok ? 'on' : ''}">✓ ${it.ok ? 'Validé' : 'Valider'}</button><button type="button" data-a="edit">Modifier</button><button type="button" data-a="del">Supprimer</button></div>`;
   return h + '</div>';
 }
+/* Une semaine par besoin, deux au-delà de cinq jours, puis six semaines de rodage pendant qu'on construit le suivant. */
+const RODAGE = 6;
+function cascade(besoins) {
+  let debut = 1;
+  const l = besoins.map(x => { const d = debut, f = d + (jours(x) > 5 ? 2 : 1); debut = f; return { x, d, f }; }), n = debut - 1 + RODAGE;
+  const ligne = (texte, barres) => `<li><span>${texte}</span><span class="piste" style="--n:${n}" aria-hidden="true">${barres}</span></li>`;
+  return ligne('Semaines', Array.from({ length: n }, (_, k) => `<span>${k + 1}</span>`).join(''))
+    + ligne('<b>Formation de l\'équipe</b><small>début de la semaine 1</small>', '<i class="form" style="grid-column:1"></i>')
+    + l.map(({ x, d, f }) => ligne(`<b>${esc(x.n)}</b><small>${f - d > 1 ? `semaines ${d} et ${f - 1}` : `semaine ${d}`}, rodage jusqu'à la semaine ${f - 1 + RODAGE}</small>`, `<i class="fait" style="grid-column:${d}/${f}"></i><i class="rode" style="grid-column:${f}/span ${RODAGE}"></i>`)).join('');
+}
 function afficher() {
   // On redessine tout : garder la saisie en cours et le bouton actif.
   const ed = $('#systemes .ed');
@@ -320,7 +356,9 @@ function afficher() {
     return `<button type="button" class="tuile" data-s="${esc(s.n)}"><span class="t"><h3>${esc(s.n)}</h3><span>${pl(v.length, 'besoin')}</span></span><span class="jauge"><i style="width:${100 * v.length / max}%"></i></span><p>${esc(s.but)}</p><span class="puces">${v.slice(0, 3).map(x => `<span class="puce ${noteDe(x) >= 9 ? 'f' : ''}">${esc(x.n)}</span>`).join('')}</span></button>`;
   }).join('');
   // Les besoins propres à l'entreprise d'abord, puis les mieux notés.
-  $('#dabord').innerHTML = vivants().sort((a, b) => !!b.p - !!a.p || parNote(a, b)).slice(0, 5).map(x => `<li><span class="sc ${classeNote(noteDe(x))}">${noteDe(x) ?? '?'}</span><span><b>${esc(x.n)}</b><small>${esc(x.p || x.s)}</small></span><span class="j">${jours(x) ? jours(x) + ' jours' : ''}</span></li>`).join('');
+  const premiers = vivants().sort((a, b) => !!b.p - !!a.p || parNote(a, b)).slice(0, 5);
+  $('#dabord').innerHTML = premiers.map(x => `<li><span class="sc ${classeNote(noteDe(x))}">${noteDe(x) ?? '?'}</span><span><b>${esc(x.n)}</b><small>${esc(x.p || x.s)}</small></span><span class="j">${jours(x) ? jours(x) + ' jours' : ''}</span></li>`).join('');
+  $('#casc').innerHTML = cascade(premiers);
   $('#systemes').innerHTML = SYS.map((s, i) => {
     const l = items.filter(x => x.s === s.n).sort((a, b) => !!a.sup - !!b.sup || parNote(a, b)), o = ouverts.has(s.n);
     const vus = l.filter(x => x.touche).length;
