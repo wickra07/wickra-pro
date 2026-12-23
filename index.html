@@ -243,6 +243,7 @@ svg.flow .e-resp line{stroke:currentColor;stroke-width:1.3;stroke-dasharray:5 4}
 .ia2 p{color:var(--muted);font-size:.95rem}
 .ia2 .ex{font-size:.9rem}
 .ia-base{margin-top:18px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:18px 24px;color:var(--fg)}
+.eq-illu{display:block;width:100%;max-width:640px;height:auto;margin:28px 0 0}
 .team-sub{font-family:var(--f-display);font-size:1.25rem;margin:34px 0 16px}
 @media (max-width:860px){.ia2{grid-template-columns:1fr;gap:10px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -321,6 +322,39 @@ svg.flow .e-resp line{stroke:currentColor;stroke-width:1.3;stroke-dasharray:5 4}
       <h2 id="t-eq">Une équipe d'astronautes.</h2>
       <p>Dans une capsule, chaque astronaute a sa spécialité, mais tous comprennent le système dans lequel ils agissent. Votre entreprise peut fonctionner pareil&nbsp;: des processus écrits, des données bien rangées, et chacun y a accès, sait s'en servir et peut les faire évoluer.</p>
     </div>
+    <svg class="eq-illu" viewBox="0 0 720 480" role="img" aria-labelledby="eq-illu-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="eq-illu-t">L'équipage dans sa capsule, relié à un système commun, avec une IA qui suit son workflow et une IA avec qui l'équipage discute</title>
+  <defs>
+    <linearGradient id="eqg" x1="0" x2="1"><stop offset="0" stop-color="#ff4d8d"/><stop offset=".5" stop-color="#ff9a3c"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+    <g id="astro">
+      <rect x="-26" y="26" width="52" height="46" rx="18" fill="#eef2f7"/>
+      <circle r="30" fill="#eef2f7"/>
+      <ellipse cx="0" cy="2" rx="19" ry="15" fill="#f5a524"/>
+      <ellipse cx="-6" cy="-3" rx="6" ry="4" fill="#fff" opacity=".55"/>
+    </g>
+  </defs>
+  <rect x="12" y="12" width="696" height="456" rx="140" fill="#0b1424" stroke="url(#eqg)" stroke-width="5"/>
+  <circle cx="110" cy="100" r="4" fill="#a9b6c8" opacity=".5"/><circle cx="620" cy="90" r="3" fill="#a9b6c8" opacity=".5"/>
+  <g stroke="#2dd4bf" stroke-width="3" stroke-dasharray="7 8" fill="none" opacity=".85">
+    <path d="M236 172 L326 212"/><path d="M360 164 L360 202"/><path d="M484 172 L394 212"/>
+    <path d="M214 258 L298 252"/><path d="M422 252 L494 238"/>
+  </g>
+  <use href="#astro" x="230" y="88"/><use href="#astro" x="360" y="80"/><use href="#astro" x="490" y="88"/>
+  <path d="M300 222 v58 a60 16 0 0 0 120 0 v-58" fill="#0f9d8c"/>
+  <ellipse cx="360" cy="222" rx="60" ry="16" fill="#2dd4bf"/>
+  <path d="M300 251 a60 16 0 0 0 120 0" fill="none" stroke="#2dd4bf" stroke-width="3"/>
+  <text x="360" y="340" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="30" font-weight="600" fill="#eef2f7">Système commun</text>
+  <rect x="70" y="226" width="140" height="70" rx="35" fill="none" stroke="#a9b6c8" stroke-width="3" stroke-dasharray="4 7"/>
+  <path d="M196 220 l12 8 -14 6" fill="none" stroke="#a9b6c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="114" y="210" width="52" height="34" rx="9" fill="#13203a" stroke="#2dd4bf" stroke-width="3"/>
+  <text x="140" y="234" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="17" font-weight="700" fill="#2dd4bf">IA</text>
+  <text x="140" y="398" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="27" font-weight="600" fill="#a9b6c8">IA · workflow</text>
+  <path d="M510 208 h74 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-48 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#eef2f7"/>
+  <circle cx="530" cy="231" r="4" fill="#0b1424"/><circle cx="547" cy="231" r="4" fill="#0b1424"/><circle cx="564" cy="231" r="4" fill="#0b1424"/>
+  <path d="M546 276 h80 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-12 v12 l-14 -12 h-54 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#13203a" stroke="#2dd4bf" stroke-width="3"/>
+  <text x="586" y="306" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="17" font-weight="700" fill="#2dd4bf">IA</text>
+  <text x="566" y="398" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="26" font-weight="600" fill="#a9b6c8">IA · conversation</text>
+</svg>
     <h3 class="team-sub">Deux façons de travailler avec l'IA, un seul système.</h3>
     <div class="ia2">
       <article><h3>L'IA dans un workflow</h3><span class="when">Quand le processus est sûr</span><p>Elle fait toujours la même tâche, au même moment, sans qu'on lui parle. On contrôle le résultat.</p><p class="ex">Par exemple&nbsp;: trier les demandes reçues.</p></article>
