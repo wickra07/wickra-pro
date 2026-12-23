@@ -99,6 +99,19 @@ nav a.ici{color:var(--texte);border-color:var(--p-texte)}
 .ia{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ia div{border:1px solid var(--ligne);border-radius:var(--r);padding:15px 16px}
 .ia h4,.ia p{margin:0}.ia h4{font:700 17px/1.25 var(--ft),system-ui,sans-serif}.ia .qd{color:var(--p-texte);font-weight:600;font-size:14.5px;margin:3px 0 8px}.ia p{color:var(--doux);font-size:15px}.ia p+p{margin-top:7px}
 .ia .socle{grid-column:1/-1;background:var(--p-pale);border-color:var(--p-texte);text-align:center}.ia .socle b{color:var(--texte)}
+/* ce que ça peut rapporter */
+.lev{display:grid;grid-template-columns:repeat(var(--l),minmax(0,1fr));gap:12px;align-items:stretch}
+.lev>div{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:17px 18px;display:grid;gap:9px;align-content:start}
+.lev h3{margin:0}.lev h3+.res{margin-top:4px}.lev .bs{font-size:14px;color:var(--doux)}.lev .bs b{color:var(--p-texte)}
+.lev .res{font:700 27px/1.15 var(--ft),system-ui,sans-serif;color:var(--p-texte)}.lev .res small{font:400 14px/1.3 var(--fx),system-ui,sans-serif;color:var(--doux)}
+.fac{list-style:none;margin:0;padding:0;font-size:14.5px}.fac li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:3px 10px;padding:7px 0;border-top:1px solid var(--ligne)}
+.fac small{flex:1 0 100%;font-size:13.5px;line-height:1.35;color:var(--doux)}.fac .val{font-weight:600;white-space:nowrap}.src{font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:99px;color:var(--texte);box-shadow:inset 0 0 0 1px var(--doux);text-decoration:none}
+.src.pub{background:var(--p);color:var(--sur-p);box-shadow:none}.src.cal{background:var(--p-pale);box-shadow:inset 0 0 0 1px var(--p-texte)}
+.lev summary{cursor:pointer;font-weight:600;font-size:14.5px;padding:10px 0;min-height:44px}
+.lev label{display:grid;grid-template-columns:minmax(0,1fr) 122px;align-items:center;gap:10px;font-size:14.5px;color:var(--doux);margin-bottom:8px}.lev input{text-align:right;padding:9px 10px}
+.total{margin-top:12px;background:var(--p-pale);border:1px solid var(--p-texte);border-radius:var(--r);padding:17px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 28px;align-items:center}
+.total .gros{font:700 clamp(28px,4vw,38px)/1.1 var(--ft),system-ui,sans-serif;display:block}.total p{font-size:15px}.total label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-weight:600}.total .val{display:flex;align-items:center;gap:8px}.total input{width:150px;flex:none;text-align:right}
+.un{display:grid;grid-template-columns:1fr 1fr;gap:12px}.un .total{margin:0;grid-template-columns:minmax(0,1fr);align-content:center}
 /* liste */
 .outils{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .leg{font-size:14px;color:var(--doux);margin-bottom:14px}
@@ -146,9 +159,10 @@ pre{white-space:pre-wrap;font:14.5px/1.5 var(--fx),system-ui,sans-serif;backgrou
 .vide{min-height:70vh;display:grid;place-content:center;text-align:center;gap:10px;padding:24px}
 @media(max-width:860px){.carte6{grid-template-columns:repeat(2,minmax(0,1fr))}.deux{grid-template-columns:1fr}}
 @media(max-width:700px){.temps{grid-template-columns:1fr 1fr}.casc li{grid-template-columns:1fr}.casc li:first-child>span:first-child{display:none}}
+@media(max-width:860px){.un,.lev,.total{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.ia{grid-template-columns:1fr}.carte6{grid-template-columns:1fr}.tuile{gap:8px}.zone{grid-template-columns:1fr}.zone button{width:100%}.dabord li{padding:13px 14px}.barre .cpt span{display:none}.barre .w{flex-wrap:wrap}.barre .cpt{flex:1 0 100%}.barre button{flex:1;padding-inline:10px}.crit div{grid-template-columns:26px minmax(0,1fr)}.crit span{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{@page{size:A4;margin:11mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html{font-size:11px}body{font-size:11px;background-image:none}nav,.ecran,.barre,.ac,.outils,.zone,.aj,.avis,.brou,.fl{display:none!important}.carte6{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.deux{grid-template-columns:1.1fr 1fr}.w{padding:0}h1{font-size:27px;margin-top:12px}h2{font-size:18px}h3{font-size:13.5px}.intro,.sous{font-size:12.5px}section{padding:14px 0 4px}.tuile,.enc,.sys,.dabord li,.b{break-inside:avoid}.sys,.ia,.casc li{break-inside:avoid}.temps,.casc,.casc li:first-child,.casc small,.cles,.ia p,.ia .qd{font-size:10.5px}.ia h4{font-size:12px}.casc li{padding:4px 0}.piste i{height:12px}.tuile{font-size:11px;padding:10px 12px;gap:6px}.et,.qui,footer,.puce,.meta,.note,.leg,.lab,.pq,.com,.dabord small,.dabord .j,.sys>button small,.sys>button .q,.jours,.crit{font-size:10.5px}.bes{display:block!important;columns:2;column-gap:18px}.b{padding:5px 0;gap:2px 8px}.sc{width:24px;height:24px;font-size:12px}.dabord li{padding:6px 12px}.lettre{width:16px;height:16px;font-size:9px}.sys>button{padding:9px 14px}.etapes{gap:7px}.etapes li{padding-left:28px}.etapes li::before{width:19px;height:19px;font-size:11px}footer.w{padding-block:12px 0}#methode,#liste{break-before:page}}
+@media print{@page{size:A4;margin:11mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html{font-size:11px}body{font-size:11px;background-image:none}nav,.ecran,.barre,.ac,.outils,.zone,.aj,.avis,.brou,.fl{display:none!important}.carte6{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.deux{grid-template-columns:1.1fr 1fr}.w{padding:0}h1{font-size:27px;margin-top:12px}h2{font-size:18px}h3{font-size:13.5px}.intro,.sous{font-size:12.5px}section{padding:14px 0 4px}.tuile,.enc,.sys,.dabord li,.b{break-inside:avoid}.sys,.ia,.casc li{break-inside:avoid}.temps,.casc,.casc li:first-child,.casc small,.cles,.ia p,.ia .qd{font-size:10.5px}.ia h4{font-size:12px}.casc li{padding:4px 0}.piste i{height:12px}.tuile{font-size:11px;padding:10px 12px;gap:6px}.et,.qui,footer,.puce,.meta,.note,.leg,.lab,.pq,.com,.dabord small,.dabord .j,.sys>button small,.sys>button .q,.jours,.crit{font-size:10.5px}.bes{display:block!important;columns:2;column-gap:18px}.b{padding:5px 0;gap:2px 8px}.sc{width:24px;height:24px;font-size:12px}.dabord li{padding:6px 12px}.lettre{width:16px;height:16px;font-size:9px}.sys>button{padding:9px 14px}.etapes{gap:7px}.etapes li{padding-left:28px}.etapes li::before{width:19px;height:19px;font-size:11px}footer.w{padding-block:12px 0}#methode,#gain,#liste{break-before:page}.lev>div,.total{break-inside:avoid}.lev{grid-template-columns:repeat(var(--l),minmax(0,1fr))}.lev details{display:none}.fac,.fac small,.lev .bs,.lev .res small,.src,.total p{font-size:10.5px}.lev>div{padding:10px 12px;gap:6px}.fac li{padding:4px 0}.total{grid-template-columns:1fr 1fr}.total input{border:0;background:none;padding:0;min-height:0;font-size:12px}.lev .res{font-size:17px}.total .gros{font-size:21px}}
 </style>
 </head>
 <body>
@@ -264,6 +278,8 @@ const auteurs = () => [...new Set(changes().map(auteur).filter(Boolean))].sort((
 /* ---------- Affichage ---------- */
 function squelette() {
   const E = esc(D.entreprise), moi = D.entreprise === 'Wickra'; // la même page, pour ma propre activité
+  montres = Object.fromEntries(leviers().filter(l => D.economie && l.gain != null).map(l => [l.id, 1]));
+  const gain = Object.keys(montres).length > 0; // aucun gain chiffrable : pas de partie « Le gain »
   const v2 = D.contenu.version >= 2; // textes « comprendre d'abord » ; les présentations envoyées avant gardent les leurs
   document.title = moi ? 'Stéphane Wickra : systémiser mon activité' : `${D.entreprise} : proposition de Stéphane Wickra`;
   $('#page').innerHTML = `
@@ -271,7 +287,7 @@ ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas enco
 <header class="w"><div class="haut"><div class="nom">${E}</div><span>2027 · ${moi ? 'Stéphane Wickra' : `Proposition de Stéphane Wickra${D.destinataire || D.prenom ? ' pour ' + esc(D.destinataire || D.prenom) : ''}`}</span></div>
 <h1>${esc(D.contenu.titre || `Systémiser ${D.entreprise} en 2027, avec toute l'équipe.`)}</h1>
 <p class="intro">${esc(D.contenu.intro || `Une page pour construire ensemble la liste de ce que ${D.entreprise} doit systémiser.`)}</p></header>
-<nav aria-label="Sections"><div class="w"><a href="#ensemble">Vue d'ensemble</a><a href="#methode">La méthode</a><a href="#liste">La liste des besoins</a></div></nav>
+<nav aria-label="Sections"><div class="w"><a href="#ensemble">Vue d'ensemble</a><a href="#methode">La méthode</a>${gain ? '<a href="#gain">Le gain</a>' : ''}<a href="#liste">La liste des besoins</a></div></nav>
 <main class="w">
 <section id="ensemble"><div class="lab"><b>01</b>Vue d'ensemble</div><h2 id="titre-carte"></h2>
 <p class="sous ecran">Touchez un système pour voir ses besoins.</p>
@@ -307,7 +323,12 @@ ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas enco
 <div><h4>L'IA dans une automatisation</h4><p class="qd">Quand le processus est sûr</p><p>Elle fait toujours la même tâche, au même moment, sans qu'on lui parle. On contrôle le résultat.</p><p>Par exemple : trier les demandes reçues.</p></div>
 <div><h4>L'IA en conversation</h4><p class="qd">Quand il faut rester souple</p><p>On lui parle, elle répond, on corrige en direct. Pas besoin de figer le processus d'abord.</p><p>Par exemple : préparer un rendez-vous important.</p></div>
 <div class="socle"><p><b>La même base de données pour les deux.</b> L'automatisation et l'équipe travaillent sur les mêmes informations, donc tout le monde voit la même chose.</p></div></div></div></section>
-<section id="liste"><div class="lab"><b>03</b>À vous</div><h2>Cette liste est-elle la bonne ?</h2>
+${gain ? `<section id="gain"><div class="lab"><b>03</b>Le gain</div><h2>Ce que ces systèmes pourraient rapporter, en première estimation.</h2>
+<p class="sous" id="g-intro"></p>
+<div id="g-corps"><div class="lev" id="lev"></div>
+<div class="total"><div><p>Si ces hypothèses sont justes, le gain sur un an serait</p><b class="gros" id="g-total"></b><p id="g-part"></p></div><div><label for="g-budget"><span>Budget envisagé</span><span class="val"><input id="g-budget" data-g="budget" inputmode="numeric" autocomplete="off" placeholder="à compléter">€</span></label><p class="note" id="g-retour" aria-live="polite"></p></div></div></div>
+<p class="note">C'est un ordre de grandeur, pas une promesse. Chaque chiffre se corrige, et vos corrections restent dans ce navigateur : je ne les reçois pas. <button type="button" class="ecran" id="g-depart" style="min-height:36px;padding:6px 13px;font-size:14px">Remettre les chiffres de départ</button></p></section>` : ''}
+<section id="liste"><div class="lab"><b>${gain ? '04' : '03'}</b>À vous</div><h2>Cette liste est-elle la bonne ?</h2>
 <p class="sous">Validez ce qui compte, corrigez, ajoutez ce qui manque, supprimez ce qui ne sert pas. Vos choix s'enregistrent tout seuls : vos collègues qui ont leur propre lien les voient, et moi aussi. Pour en faire venir un, touchez « Inviter un collègue ».</p>
 <div class="outils"><button id="tout" type="button"></button><button id="pdf" type="button">Enregistrer en PDF</button></div>
 <div id="systemes"></div>
@@ -359,6 +380,7 @@ function afficher() {
   const premiers = vivants().sort((a, b) => !!b.p - !!a.p || parNote(a, b)).slice(0, 5);
   $('#dabord').innerHTML = premiers.map(x => `<li><span class="sc ${classeNote(noteDe(x))}">${noteDe(x) ?? '?'}</span><span><b>${esc(x.n)}</b><small>${esc(x.p || x.s)}</small></span><span class="j">${jours(x) ? jours(x) + ' jours' : ''}</span></li>`).join('');
   $('#casc').innerHTML = cascade(premiers);
+  if ($('#lev')?.firstChild) recalculer(); // les besoins cités suivent la liste
   $('#systemes').innerHTML = SYS.map((s, i) => {
     const l = items.filter(x => x.s === s.n).sort((a, b) => !!a.sup - !!b.sup || parNote(a, b)), o = ouverts.has(s.n);
     const vus = l.filter(x => x.touche).length;
@@ -370,6 +392,104 @@ function afficher() {
   $('#zone-texte').textContent = c ? `Attention : cela efface pour toute l'entreprise ${c > 1 ? `les ${c} choix faits` : 'le choix fait'} par ${liste(auteurs()) || 'vous'}.` : 'La liste est exactement celle que Stéphane vous a envoyée.';
   compteur();
   if (focus) (focus.id ? $(`#systemes [data-id="${focus.id}"] [data-a="${focus.a}"]`) : [...document.querySelectorAll('.sys>button')].find(b => b.dataset.s === focus.s))?.focus({ preventScroll: true });
+}
+
+/* ---------- Le gain : ce qu'un besoin de la liste pourrait rapporter ----------
+   `D.economie` : { champ: { v, t: 'publié' | 'calculé' | 'supposé', s: source, u: lien } }.
+   Absente quand l'entreprise n'a aucun chiffre sérieux. Un gain qu'on ne
+   sait pas chiffrer n'est pas montré. Ce que le visiteur tape reste dans son navigateur. */
+const SUPPOSE = { joursAn: 210, partMissions: 100, joursGagnes: 1, marge: 20, personnes: null, heures: 1 };
+const SEMAINES = 45, HEURES_AN = 1607; // semaines travaillées, durée légale annuelle
+const NOMS = { ca: "Chiffre d'affaires annuel, en €", equipe: 'Nombre aujourd\'hui', clients: 'Clients actifs', panier: "Prix moyen d'une vente, en €", coutPersonne: "Coût annuel d'une personne, en €", partMissions: 'Part des ventes en missions, en %', joursAn: 'Jours en mission par an', joursGagnes: 'Jours gagnés par personne', affaires: 'Ventes en plus par an', unites: 'Nombre en plus', margeBrute: 'Marge brute annuelle, en €', marge: 'Marge sur la vente, en %', personnes: 'Personnes concernées', heures: 'Heures gagnées par semaine' };
+const eco = () => D.economie || {};
+/* Le besoin de la liste que chaque gain chiffre. */
+const BESOIN_DE = { jours: [/entre deux missions/i, /compétences des missions/i], unites: [/sous-utilisé/i, /ouvrir un nouveau/i], ventes: [/répondre aux appels d.offres/i, /appels? d.offres/i, /propositions?( |$)/i, /relancer/i], temps: [/transmettre le dossier/i, /bilan/i, /passation|saisi/i, /compte.?rendu/i] };
+const besoinDe = id => { const v = vivants(); for (const m of BESOIN_DE[id]) { const x = v.find(b => m.test(b.n)); if (x) return x; } };
+let montres = { jours: 1, unites: 1, ventes: 1, temps: 1 }; // au départ, puis seulement les gains chiffrés
+/* Deux hypothèses à l'échelle de l'entreprise : une vente de plus par an, ou par mois
+   quand le panier est petit ; et 1 % d'unités (parkings, établissements…) en plus. */
+const ECHELLE = { affaires: () => (eco().panier?.v ?? part(eco().ca?.v, eco().clients?.v)) < 50000 ? 12 : 1, unites: () => Math.max(1, Math.round((eco().equipe?.v || 0) / 100)) };
+const depart = k => eco()[k]?.v ?? ECHELLE[k]?.() ?? SUPPOSE[k] ?? null;
+const casier = () => 'gain-' + cle;
+let tapes = {};
+const G = k => k in tapes ? tapes[k] : depart(k);
+const fr = n => n.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const arrondi = n => { if (n < 100) return Math.round(n); const p = 10 ** (Math.floor(Math.log10(n)) - 1); return Math.round(n / p) * p; };
+const euros = n => n >= 1e6 ? (Math.round(n / 1e5) / 10).toLocaleString('fr-FR') + ' M€' : fr(arrondi(n)) + ' €';
+const fois = (...a) => a.every(x => x != null) ? a.reduce((x, y) => x * y, 1) : null;
+const part = (a, b) => a != null && b ? a / b : null;
+/* Un gain = un besoin de la liste, et les seuls chiffres qui l'expliquent.
+   Facteur : [texte, valeur, unité, champ saisi ou null si calculé, comment il est calculé]. */
+function leviers() {
+  const ca = G('ca'), jour = part(fois(ca, G('partMissions') / 100), fois(G('equipe'), G('joursAn'))), panierDit = !!eco().panier, panier = panierDit ? G('panier') : part(ca, G('clients')), heure = part(G('coutPersonne'), HEURES_AN);
+  const gens = eco().gens || 'personnes', parMois = depart('affaires') === 12, offres = !parMois && /appels? d.offres/i.test(besoinDe('ventes')?.n || '');
+  const su = k => k in tapes || eco()[k]?.t === 'publié' ? '' : ' (supposé)';
+  const an = k => !(k in tapes) && eco()[k]?.a ? ` (${eco()[k].a})` : '';
+  const L = [];
+  if (eco().missions) L.push({ id: 'jours', t: 'Placer plus vite entre deux missions', gain: fois(G('joursGagnes'), G('equipe'), jour), dit: 'de missions, salaires déjà versés',
+    f: [['Jours gagnés par personne et par an', G('joursGagnes'), '', 'joursGagnes'], [gens[0].toUpperCase() + gens.slice(1), G('equipe'), '', 'equipe'], ['Valeur d\'une journée en mission', jour, '€', null, ca == null ? '' : `${euros(ca)} × ${fr(G('partMissions'))} % en missions${su('partMissions')}, divisé par ${fr(G('equipe') || 0)} ${gens} × ${fr(G('joursAn'))} jours${su('joursAn')}`]],
+    champs: ['joursGagnes', 'equipe', 'ca', 'partMissions', 'joursAn'] });
+  if (!eco().missions) L.push({ id: 'unites', t: `Gagner quelques ${gens} de plus`, gain: fois(G('unites'), part(G('margeBrute'), G('equipe'))), dit: 'de marge brute en plus par an',
+    f: [[`${gens[0].toUpperCase() + gens.slice(1)} en plus`, G('unites'), '', 'unites'], ['Ce que chacun rapporte par an', part(G('margeBrute'), G('equipe')), '€', null, G('margeBrute') == null ? '' : `${euros(G('margeBrute'))} de marge brute${an('margeBrute')}, divisés par ${fr(G('equipe') || 0)} ${gens}${an('equipe')}`]],
+    champs: ['unites', 'margeBrute', 'equipe'] });
+  L.push({ id: 'ventes', t: offres ? 'Gagner un appel d\'offres de plus' : parMois ? 'Gagner une vente de plus par mois' : 'Gagner un client de plus', gain: fois(G('affaires'), panier, G('marge') / 100), dit: 'de marge en plus par an',
+    f: [[offres ? 'Appels d\'offres en plus par an' : parMois ? 'Ventes en plus par an' : 'Clients en plus par an', G('affaires'), '', 'affaires'], [parMois ? 'Prix moyen d\'une vente' : 'Panier moyen d\'un client', panier, '€', panierDit ? 'panier' : null, panierDit ? ('panier' in tapes ? '' : eco().panier.s) : panier == null ? 'le chiffre d\'affaires divisé par les clients actifs' : `${euros(ca)} divisés par ${fr(G('clients'))} clients${su('clients')}`], ['Marge sur la vente', G('marge'), '%', 'marge']],
+    champs: panierDit ? ['affaires', 'marge', 'panier'] : ['affaires', 'marge', 'ca', 'clients'] });
+  L.push({ id: 'temps', t: 'Rendre du temps à l\'équipe', gain: fois(G('personnes'), G('heures'), SEMAINES, heure), dit: 'de temps rendu par an',
+    f: [['Personnes concernées', G('personnes'), '', 'personnes'], ['Heures gagnées par semaine', G('heures'), '', 'heures'], ['Coût d\'une heure', heure, '€', null, heure == null ? 'le coût annuel d\'une personne divisé par ses heures' : `${fr(G('coutPersonne'))} € par an${su('coutPersonne')}, divisés par 1 607 heures`]],
+    champs: ['personnes', 'heures', 'coutPersonne'] });
+  return L.filter(l => l.id in montres);
+}
+function provenance([, v, , k]) {
+  if (v == null) return '<span class="src">à compléter</span>';
+  if (!k) return '<span class="src cal">calculé</span>';
+  if (k in tapes) return '<span class="src">corrigé par vous</span>';
+  const e = eco()[k];
+  if (e?.t === 'calculé') return '<span class="src cal">calculé</span>';
+  if (e?.t !== 'publié') return '<span class="src">supposé</span>';
+  return /^https:/.test(e.u || '') ? `<a class="src pub" href="${esc(e.u)}" target="_blank" rel="noopener noreferrer" title="${esc(e.s)}">publié</a>` : `<span class="src pub" title="${esc(e.s)}">publié</span>`;
+}
+function dessinerGain() {
+  const L = leviers();
+  const publics = [...new Set(L.flatMap(l => l.champs).map(k => eco()[k]).filter(x => x?.t === 'publié' && x.s).map(x => x.s))];
+  $('#g-intro').textContent = `Je ne connais pas vos vrais chiffres. Voici une première estimation, à adapter avec les vôtres. ${publics.length ? `Les chiffres publics viennent de ${liste(publics)}. Le reste est supposé.` : 'Tout est supposé, faute de chiffres publics.'}`;
+  $('#lev').style.setProperty('--l', L.length); $('#g-corps').classList.toggle('un', L.length === 1);
+  $('#lev').innerHTML = L.map(l => `<div data-l="${l.id}"><h3>${esc(l.t)}</h3><p class="bs"></p><p class="res"></p><ul class="fac"></ul><details class="ecran"><summary>Corriger ces chiffres</summary>${l.champs.map(k => `<label>${esc(k === 'equipe' && eco().gens ? 'Nombre de ' + eco().gens : k === 'unites' ? eco().gens + ' en plus' : NOMS[k])}<input data-g="${k}" inputmode="decimal" autocomplete="off" value="${G(k) == null ? '' : fr(G(k))}"></label>`).join('')}</details></div>`).join('');
+  $('#g-budget').value = G('budget') == null ? '' : fr(G('budget'));
+  recalculer();
+}
+function recalculer() {
+  const L = leviers(), b = G('budget'), connus = L.filter(l => l.gain != null), total = connus.length ? connus.reduce((a, l) => a + l.gain, 0) : null;
+  for (const l of L) {
+    const el = $(`#lev [data-l="${l.id}"]`), besoin = besoinDe(l.id);
+    $('.bs', el).innerHTML = besoin ? `Besoin : <b>${esc(besoin.n)}</b>` : ''; $('.bs', el).hidden = !besoin;
+    $('.res', el).innerHTML = l.gain == null ? 'À compléter' : `environ ${euros(l.gain)}<br><small>${esc(l.dit)}</small>`;
+    $('.fac', el).innerHTML = l.f.map(x => `<li><span>${esc(x[0])}</span><span class="val">${x[1] == null ? '?' : x[2] === '€' ? euros(x[1]) : fr(x[1]) + (x[2] ? ' ' + x[2] : '')} ${provenance(x)}</span>${x[4] ? `<small>${esc(x[4])}</small>` : ''}</li>`).join('');
+  }
+  $('#g-total').textContent = total == null ? 'À compléter' : 'environ ' + euros(total);
+  const p = part(total, G('ca'));
+  const temps = connus.some(l => l.id === 'temps');
+  $('#g-part').textContent = [p == null ? '' : `Soit ${(Math.round(p * 1000) / 10).toLocaleString('fr-FR')} % du chiffre d'affaires.`, !temps ? '' : connus.length > 1 ? 'Le temps rendu y est compté, mais ce n\'est pas de l\'argent encaissé.' : 'C\'est du temps rendu, pas de l\'argent encaissé.'].filter(Boolean).join(' ');
+  const mois = part(fois(b, 12), total);
+  $('#g-retour').textContent = total == null ? 'Le retour s\'affiche dès qu\'un des gains est chiffré.' : b ? `Pour 1 € investi, environ ${(Math.round(10 * total / b) / 10).toLocaleString('fr-FR')} € de gain la première année. Remboursé en ${mois < 1 ? 'moins d\'un mois' : Math.ceil(mois) + ' mois'}.` : `À ce niveau de gain, le projet se rembourserait en un an tant qu'il coûte moins de ${euros(total)}, temps de l'équipe compris.`;
+  $('#g-depart').hidden = !Object.keys(tapes).length;
+}
+function ecouterGain() {
+  if (!$('#gain')) return;
+  try { tapes = JSON.parse(localStorage.getItem(casier())) || {}; } catch { tapes = {}; }
+  const garder = () => { try { localStorage.setItem(casier(), JSON.stringify(tapes)); } catch { /* navigation privée : gardé le temps de la visite */ } };
+  dessinerGain();
+  $('#gain').addEventListener('input', e => {
+    const k = e.target.dataset.g; if (!k) return;
+    const brut = e.target.value.replace(/[\s€%]/g, '').replace(',', '.'), v = brut === '' ? null : Number(brut);
+    if (v !== null && !(v >= 0 && v < 1e12)) { e.target.setAttribute('aria-invalid', 'true'); return; }
+    e.target.removeAttribute('aria-invalid');
+    if (v === depart(k)) delete tapes[k]; else tapes[k] = v;
+    for (const j of document.querySelectorAll(`#gain [data-g="${k}"]`)) if (j !== e.target) j.value = e.target.value;
+    garder(); recalculer();
+  });
+  $('#gain').addEventListener('change', e => { const k = e.target.dataset.g; if (k) { e.target.removeAttribute('aria-invalid'); for (const j of document.querySelectorAll(`#gain [data-g="${k}"]`)) j.value = G(k) == null ? '' : fr(G(k)); } });
+  $('#g-depart').addEventListener('click', () => { tapes = {}; garder(); dessinerGain(); });
 }
 function compteur() {
   const c = changes().length;
@@ -490,7 +610,7 @@ function brancher() {
 }
 function demarrer(d) {
   D = d; SYS = d.contenu.systemes; revision = d.revision || 0; serveur = d.changements || {};
-  habiller(d.charte || {}); recomposer(); squelette(); brancher(); afficher();
+  habiller(d.charte || {}); recomposer(); squelette(); brancher(); afficher(); ecouterGain();
   setInterval(rafraichir, 20000); addEventListener('focus', rafraichir); document.addEventListener('visibilitychange', rafraichir);
   addEventListener('beforeunload', e => { if (attente.size || enEdition) e.preventDefault(); });
 }
