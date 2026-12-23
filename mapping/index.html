@@ -291,7 +291,7 @@ ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas enco
 <div class="barre"><div class="w"><div class="cpt" id="cpt" aria-live="polite"></div><button id="inviter" type="button">Inviter un collègue</button><button class="fort" id="envoyer" type="button">Prévenir Stéphane</button></div></div>
 <div class="avis" id="avis" hidden><span></span><button id="annuler" type="button">Annuler</button></div>
 <dialog id="d-origine" aria-labelledby="do-t"><h2 id="do-t">Effacer tout le travail fait sur cette liste ?</h2><p id="do-p"></p><pre id="do-l"></pre><p id="do-err" role="alert"></p><div class="fin"><button id="do-non" class="fort" type="button" autofocus>Garder le travail</button><button id="do-oui" class="danger" type="button">Oui, tout effacer</button></div></dialog>
-<dialog id="d-inviter" aria-labelledby="di-t"><form id="di-form" novalidate><h2 id="di-t">Inviter un collègue</h2><p>Votre collègue aura son propre lien vers cette page : ses choix seront signés de son prénom. Stéphane verra son prénom et son poste.</p><div class="champs"><label>Son prénom<input id="di-prenom" maxlength="40" autocomplete="off" required></label><label>Son poste<input id="di-poste" maxlength="80" autocomplete="off" placeholder="Responsable commercial, office manager…" required></label></div><p id="di-err" role="alert"></p><div class="fin"><button id="di-go" class="fort" type="submit">Créer son lien</button><button type="button" data-ferme>Fermer</button></div></form>
+<dialog id="d-inviter" aria-labelledby="di-t"><form id="di-form" novalidate><h2 id="di-t">Inviter un collègue</h2><p>Votre collègue aura son propre lien vers cette page : ses choix seront signés de son prénom. Stéphane verra son nom et son poste.</p><div class="champs"><label>Son prénom<input id="di-prenom" maxlength="40" autocomplete="off" required></label><label>Son nom de famille<input id="di-nom" maxlength="60" autocomplete="off" required></label><label>Son poste<input id="di-poste" maxlength="80" autocomplete="off" placeholder="Responsable commercial, office manager…" required></label></div><p id="di-err" role="alert"></p><div class="fin"><button id="di-go" class="fort" type="submit">Créer son lien</button><button type="button" data-ferme>Fermer</button></div></form>
 <div id="di-ok" hidden><h2 id="di-titre" tabindex="-1"></h2><p>Copiez-le et envoyez-le à votre collègue : il ouvre la même liste que la vôtre.</p><input id="di-lien" readonly aria-label="Lien de votre collègue"><div class="fin" style="margin-top:12px"><button id="di-copier" class="fort" type="button">Copier le lien</button><button id="di-autre" type="button">Inviter une autre personne</button><button type="button" data-ferme>Fermer</button></div></div></dialog>
 <dialog id="d-envoi" aria-labelledby="de-t"><div id="de-form"><h2 id="de-t">Prévenir Stéphane que vous avez regardé</h2><label for="mot" style="font-size:14.5px;display:block;margin-bottom:5px">Un mot pour accompagner (facultatif)</label><textarea id="mot" placeholder="Ce qui vous parle, ce qui manque, par où vous commenceriez…"></textarea><pre id="resume"></pre><div class="fin"><button id="go" class="fort" type="button">Envoyer</button><button id="copier" type="button">Copier le texte</button><button id="fermer" type="button">Fermer</button></div><p id="de-err" role="alert" style="margin:12px 0 0"></p></div>
 <div id="de-ok" hidden><h2>C'est envoyé, merci.</h2><p>Stéphane revient vers vous avec une liste mise à jour et une proposition de premier besoin.</p><button id="fermer2" type="button">Fermer</button></div></dialog>`;
@@ -422,24 +422,24 @@ function brancher() {
     }
     b.disabled = false; b.textContent = 'Envoyer';
   };
-  // Un collègue : prénom et poste d'abord, son lien ensuite.
+  // Un collègue : prénom, nom et poste d'abord, son lien ensuite.
   const dI = $('#d-inviter'), saisir = () => { $('#di-form').hidden = false; $('#di-ok').hidden = true; $('#di-form').reset(); $('#di-err').textContent = ''; };
   $('#inviter').onclick = () => { saisir(); dI.showModal(); $('#di-prenom').focus(); };
   $('#di-autre').onclick = () => { saisir(); $('#di-prenom').focus(); };
   dI.querySelectorAll('[data-ferme]').forEach(b => { b.onclick = () => dI.close(); });
   $('#di-form').onsubmit = async e => {
     e.preventDefault();
-    const err = $('#di-err'), b = $('#di-go'), prenom = $('#di-prenom').value.trim(), poste = $('#di-poste').value.trim();
-    const manque = !prenom ? '#di-prenom' : !poste ? '#di-poste' : null;
-    err.textContent = manque ? 'Indiquez son prénom et son poste pour créer son lien.' : '';
+    const err = $('#di-err'), b = $('#di-go'), prenom = $('#di-prenom').value.trim(), nom = $('#di-nom').value.trim(), poste = $('#di-poste').value.trim();
+    const manque = !prenom ? '#di-prenom' : !nom ? '#di-nom' : !poste ? '#di-poste' : null;
+    err.textContent = manque ? 'Indiquez son prénom, son nom et son poste pour créer son lien.' : '';
     if (manque) return $(manque).focus();
     b.disabled = true; b.textContent = 'Création…';
     try {
-      const r = await api('/inviter', { prenom, poste });
+      const r = await api('/inviter', { prenom, nom, poste });
       $('#di-titre').textContent = `Le lien de ${r.prenom} est prêt`; $('#di-lien').value = r.lien; $('#di-copier').textContent = 'Copier le lien';
       $('#di-form').hidden = true; $('#di-ok').hidden = false; $('#di-titre').focus();
     } catch (x) {
-      err.textContent = x.apercu ? 'Ceci est un aperçu : l\'invitation fonctionnera sur la page en ligne.' : x.statut === 400 ? 'Vérifiez le prénom (des lettres) et le poste.' : x.statut === 409 ? `Beaucoup de collègues sont déjà invités : écrivez à Stéphane, ${MAIL}.` : x.statut === 429 ? 'Trop d\'invitations d\'un coup : réessayez dans dix minutes.' : 'Le lien n\'a pas pu être créé. Réessayez dans un instant.';
+      err.textContent = x.apercu ? 'Ceci est un aperçu : l\'invitation fonctionnera sur la page en ligne.' : x.statut === 400 ? 'Vérifiez le prénom et le nom (des lettres), et le poste.' : x.statut === 409 ? `Beaucoup de collègues sont déjà invités : écrivez à Stéphane, ${MAIL}.` : x.statut === 429 ? 'Trop d\'invitations d\'un coup : réessayez dans dix minutes.' : 'Le lien n\'a pas pu être créé. Réessayez dans un instant.';
     }
     b.disabled = false; b.textContent = 'Créer son lien';
   };
