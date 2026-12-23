@@ -288,7 +288,9 @@ const auteurs = () => [...new Set(changes().map(auteur).filter(Boolean))].sort((
 function squelette() {
   const E = esc(D.entreprise), moi = D.entreprise === 'Wickra'; // la même page, pour ma propre activité
   montres = Object.fromEntries(leviers().filter(l => D.economie && l.gain != null).map(l => [l.id, 1]));
-  const gain = Object.keys(montres).length > 0; // aucun gain chiffrable : pas de partie « Le gain »
+  /* D.figee : le prospect a répondu ou partagé sa page, elle reste comme il l'a reçue.
+     Toute partie ajoutée plus tard doit être masquée ici aussi. */
+  const gain = !D.figee && Object.keys(montres).length > 0; // aucun gain chiffrable : pas de partie « Le gain »
   const v2 = D.contenu.version >= 2; // textes « comprendre d'abord » ; les présentations envoyées avant gardent les leurs
   document.title = moi ? 'Stéphane Wickra : systémiser mon activité' : `${D.entreprise} : proposition de Stéphane Wickra`;
   $('#page').innerHTML = `
@@ -323,7 +325,7 @@ ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas enco
 <div><i class="lettre g3" style="font-style:normal">J</i><b>Jugement IA</b><span>de l'IA qui suggère à l'IA qui décide</span></div>
 <div><i class="lettre g3" style="font-style:normal">S</i><b>Sortie</b><span>du brouillon validé aux envois en volume</span></div></div>
 <div class="jours"><div><b>2 jours</b>0 à 3 points</div><div><b>4 jours</b>4 à 6 points</div><div><b>8 jours</b>7 points et plus</div></div></div></div></div>
-<div class="enc large"><h3>Le planning : pendant qu'un besoin se rode, on construit le suivant</h3>
+${D.figee ? '' : `<div class="enc large"><h3>Le planning : pendant qu'un besoin se rode, on construit le suivant</h3>
 <ol class="temps"><li><b>Début de semaine</b>20 minutes pour comprendre le besoin</li><li><b>Le lendemain</b>une proposition simple, à valider ensemble</li><li><b>Ensuite</b>la construction, avec les personnes concernées</li><li><b>Fin de semaine</b>la passation : chacun sait quoi faire</li></ol>
 <ol class="casc" id="casc"></ol>
 <div class="cles"><span><i class="form"></i>Formation, une demi-journée</span><span><i class="fait"></i>Construction</span><span><i class="rode"></i>Rodage, six semaines</span></div>
@@ -331,7 +333,7 @@ ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas enco
 <div class="enc large"><h3>Deux façons de travailler avec l'IA, un seul système</h3><div class="ia">
 <div><h4>L'IA dans une automatisation</h4><p class="qd">Quand le processus est sûr</p><p>Elle fait toujours la même tâche, au même moment, sans qu'on lui parle. On contrôle le résultat.</p><p>Par exemple : trier les demandes reçues.</p></div>
 <div><h4>L'IA en conversation</h4><p class="qd">Quand il faut rester souple</p><p>On lui parle, elle répond, on corrige en direct. Pas besoin de figer le processus d'abord.</p><p>Par exemple : préparer un rendez-vous important.</p></div>
-<div class="socle"><p><b>La même base de données pour les deux.</b> L'automatisation et l'équipe travaillent sur les mêmes informations, donc tout le monde voit la même chose.</p></div></div></div></section>
+<div class="socle"><p><b>La même base de données pour les deux.</b> L'automatisation et l'équipe travaillent sur les mêmes informations, donc tout le monde voit la même chose.</p></div></div></div>`}</section>
 ${gain ? `<section id="gain"><div class="lab"><b>03</b>Le gain</div><h2>Ce que ces systèmes pourraient rapporter, en première estimation.</h2>
 <p class="sous" id="g-intro"></p>
 <div id="g-corps"><div class="deuxniv" id="niv"></div><div class="mo" id="mo"></div><div class="lev" id="lev"></div>
@@ -388,7 +390,7 @@ function afficher() {
   // Les besoins propres à l'entreprise d'abord, puis les mieux notés.
   const premiers = vivants().sort((a, b) => !!b.p - !!a.p || parNote(a, b)).slice(0, 5);
   $('#dabord').innerHTML = premiers.map(x => `<li><span class="sc ${classeNote(noteDe(x))}">${noteDe(x) ?? '?'}</span><span><b>${esc(x.n)}</b><small>${esc(x.p || x.s)}</small></span><span class="j">${jours(x) ? jours(x) + ' jours' : ''}</span></li>`).join('');
-  $('#casc').innerHTML = cascade(premiers);
+  if ($('#casc')) $('#casc').innerHTML = cascade(premiers);
   if ($('#lev')?.firstChild) recalculer(); // les besoins cités suivent la liste
   $('#systemes').innerHTML = SYS.map((s, i) => {
     const l = items.filter(x => x.s === s.n).sort((a, b) => !!a.sup - !!b.sup || parNote(a, b)), o = ouverts.has(s.n);
