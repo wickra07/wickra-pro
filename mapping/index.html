@@ -235,6 +235,7 @@ const auteurs = () => [...new Set(changes().map(auteur).filter(Boolean))].sort((
 /* ---------- Affichage ---------- */
 function squelette() {
   const E = esc(D.entreprise), moi = D.entreprise === 'Wickra'; // la même page, pour ma propre activité
+  const v2 = D.contenu.version >= 2; // textes « comprendre d'abord » ; les présentations envoyées avant gardent les leurs
   document.title = moi ? 'Stéphane Wickra : systémiser mon activité' : `${D.entreprise} : proposition de Stéphane Wickra`;
   $('#page').innerHTML = `
 ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas encore été envoyée</div>' : ''}
@@ -250,7 +251,7 @@ ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas enco
 <ol class="dabord" id="dabord"></ol>
 <p class="note">Note sur 9 : la valeur du besoin multipliée par la facilité à le construire. C'est une première estimation${moi ? '' : ', faite de l\'extérieur, à revoir ensemble'}.</p></section>
 <section id="methode"><div class="lab"><b>02</b>La méthode</div><h2>Une demi-journée de formation pour toute l'équipe, puis un besoin à la fois.</h2>
-<p class="sous">Chaque besoin est construit, rodé six semaines, puis gardé ou coupé selon ses chiffres.</p>
+<p class="sous">${v2 ? 'Chaque besoin est un processus. On le comprend, on le simplifie, on le valide avec ceux qui le vivent. On l\'automatise seulement ensuite, puis on le rode six semaines.' : 'Chaque besoin est construit, rodé six semaines, puis gardé ou coupé selon ses chiffres.'}</p>
 <div class="deux"><div class="enc"><h3>La demi-journée de formation</h3><ol class="etapes">
 <li><b>Données, processus, interface</b> avant les outils. Un CRM, c'est d'abord des contacts, des entreprises, des affaires.</li>
 <li><b>Modéliser la donnée</b> : quels registres, quels champs, quels liens.</li>
@@ -259,7 +260,7 @@ ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas enco
 <li><b>Une bonne automatisation</b> : donnée propre, journal lisible, deux indicateurs, une personne qui surveille.</li></ol>
 <p class="note">Comme un équipage d'astronautes : chacun sa spécialité, tous comprennent la capsule.</p></div>
 <div class="pile"><div class="enc role"><h3>Mon rôle</h3><ol class="etapes">
-<li><b>Cadrer et créer chaque besoin</b> : données, flux, interface, jusqu'au rodage.</li>
+<li>${v2 ? '<b>Comprendre et simplifier chaque processus</b>, le valider avec l\'équipe, puis le construire.' : '<b>Cadrer et créer chaque besoin</b> : données, flux, interface, jusqu\'au rodage.'}</li>
 <li><b>M'assurer que l'équipe comprend</b> son fonctionnement et sait le faire vivre.</li>
 <li><b>Sortir de la boucle</b> une fois l'équipe autonome.</li></ol></div>
 <div class="enc"><h3>L'effort : quatre critères, de 0 à 3</h3><div class="crit">
