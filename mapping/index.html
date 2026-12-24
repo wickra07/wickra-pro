@@ -501,7 +501,7 @@ function provenance([, v, , k]) {
 }
 function dessinerGain() {
   const L = leviers();
-  const publics = [...new Set(L.flatMap(l => l.champs).map(k => eco()[k]).filter(x => x?.t === 'publié' && x.s).map(x => x.s))];
+  const publics = [...new Set([...L.flatMap(l => l.champs), 'ca'].map(k => eco()[k]).filter(x => x?.t === 'publié' && x.s).map(x => x.s))];
   $('#g-intro').textContent = `Je ne connais pas vos vrais chiffres. Voici une première estimation, à adapter avec les vôtres. ${publics.length ? `Les chiffres publics viennent de ${liste(publics)}. Le reste est supposé.` : 'Tout est supposé, faute de chiffres publics.'}`;
   const V = L.filter(l => l.id !== 'temps');
   dessinerMain(!!montres.temps);
