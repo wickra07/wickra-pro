@@ -53,6 +53,12 @@ nav{position:sticky;top:0;z-index:8;background:color-mix(in srgb,var(--fond) 94%
 nav .w{display:flex;gap:4px;overflow-x:auto}
 nav a{flex:none;color:var(--doux);text-decoration:none;font-weight:600;font-size:15px;padding:14px 12px;border-bottom:3px solid transparent}
 nav a.ici{color:var(--texte);border-color:var(--p-texte)}
+.noyau>b.long{font-size:14px}.papier .noyau>b.long{font-size:10px}
+/* pourquoi : le fil que suit la page */
+.pourquoi blockquote{margin:0 0 6px;font:700 clamp(23px,3.2vw,32px)/1.2 var(--ft),system-ui,sans-serif;max-width:760px;text-wrap:balance}
+.pourquoi cite{display:block;font-style:normal;font-size:14.5px;color:var(--doux);margin-bottom:14px}
+.pourquoi p{max-width:720px}.pourquoi p+p{margin-top:8px}
+.fil{font-weight:600;margin-bottom:6px;max-width:720px}.fil:has(+:not(.sous)){margin-bottom:18px}
 /* vue d'ensemble */
 .carte6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tuile{display:grid;grid-template-rows:auto auto auto 1fr;gap:10px;text-align:left;align-items:start;justify-content:stretch;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:17px 18px;font-weight:400;font-size:15px;line-height:1.4}
@@ -228,6 +234,7 @@ pre{white-space:pre-wrap;font:14.5px/1.5 var(--fx),system-ui,sans-serif;backgrou
 @media(max-width:560px){.ia{grid-template-columns:1fr}.carte6{grid-template-columns:1fr}.tuile{gap:8px}.zone{grid-template-columns:1fr}.zone button{width:100%}.dabord li{padding:13px 14px}.barre .cpt span{display:none}.barre .w{flex-wrap:wrap}.barre .cpt{flex:1 0 100%}.barre button{flex:1;padding-inline:10px}.crit div{grid-template-columns:26px minmax(0,1fr)}.crit span{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{@page{size:A4;margin:11mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html{font-size:11px}body{font-size:11px;background-image:none}nav,.ecran,.barre,.ac,.outils,.zone,.aj,.avis,.brou,.fl{display:none!important}.carte6{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.deux{grid-template-columns:1.1fr 1fr}.w{padding:0}h1{font-size:27px;margin-top:12px}h2{font-size:18px}h3{font-size:13.5px}.intro,.sous{font-size:12.5px}section{padding:14px 0 4px}.tuile,.enc,.sys,.dabord li,.b{break-inside:avoid}.sys,.ia,.casc li{break-inside:avoid}.temps,.casc,.casc li:first-child,.casc small,.cles,.ia p,.ia .qd{font-size:10.5px}.ia h4{font-size:12px}.casc li{padding:4px 0}.piste i{height:12px}.tuile{font-size:11px;padding:10px 12px;gap:6px}.et,.qui,footer,.puce,.meta,.note,.leg,.lab,.pq,.com,.dabord small,.dabord .j,.sys>button small,.sys>button .q,.jours,.crit{font-size:10.5px}.bes{display:block!important;columns:2;column-gap:18px}.b{padding:5px 0;gap:2px 8px}.sc{width:24px;height:24px;font-size:12px}.dabord li{padding:6px 12px}.lettre{width:16px;height:16px;font-size:9px}.sys>button{padding:9px 14px}.etapes{gap:7px}.etapes li{padding-left:28px}.etapes li::before{width:19px;height:19px;font-size:11px}footer.w{padding-block:12px 0}#methode,#gain,#liste{break-before:page}.lev>div,.total{break-inside:avoid}.lev{grid-template-columns:repeat(var(--l),minmax(0,1fr))}.lev details{display:none}.fac,.fac small,.lev .bs,.lev .res small,.src,.total p{font-size:10.5px}.lev>div{padding:10px 12px;gap:6px}.fac li{padding:4px 0}.total{grid-template-columns:1fr 1fr}.total input{border:0;background:none;padding:0;min-height:0;font-size:12px}.lev .res{font-size:17px}.total .gros{font-size:21px}.mmz{display:none}.papier{display:block!important;position:static!important;visibility:visible!important}}
+@media print{.pourquoi{display:grid;grid-template-columns:1fr 1.25fr;gap:0 16px;break-inside:avoid;padding-top:8px}.pourquoi .lab{grid-column:1/3;margin-bottom:4px}.pourquoi blockquote{font-size:14.5px;margin:0}.pourquoi cite{font-size:10px;margin:2px 0 0;grid-row:3}.pourquoi p{font-size:11px;line-height:1.4;grid-column:2;margin:0!important}.pourquoi blockquote,.pourquoi p:nth-of-type(1){grid-row:2}.fil{font-size:11.5px;margin-bottom:4px}.pourquoi~#ensemble h3{break-after:avoid}.pourquoi~#ensemble .dabord{break-inside:avoid}.pourquoi~#methode{break-before:auto}.pourquoi~#methode :is(.lab,h2,.fil,.sous){break-after:avoid}}
 /* la carte du PDF : tout déplié, aux dimensions exactes d'une page A4, sur écran comme sur papier */
 .papier.pret{display:block;position:absolute;left:-9999px;top:0;width:710px}
 .papier .mm{display:grid;padding:12px 6px;gap:0 20px;border:0;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);break-inside:avoid;break-after:page;margin:0}
@@ -369,21 +376,30 @@ function squelette() {
   const gain = !D.figee && Object.keys(montres).length > 0; // aucun gain chiffrable : « Le gain » dit seulement ce qui ne se chiffre pas
   const v2 = D.contenu.version >= 2; // textes « comprendre d'abord » ; les présentations envoyées avant gardent les leurs
   enCarte = !D.figee;
+  /* Le fil de la page : pourquoi, puis une phrase par partie. Une page figée garde l'ancien titre et n'a pas ce fil. */
+  const ancienTitre = `Systémiser ${D.entreprise} en 2027, avec toute l'équipe.`;
+  const titre = moi ? 'Mon activité en 2027 : du temps rendu, pour ce que je suis seul à pouvoir faire.' : D.figee ? D.contenu.titre || ancienTitre : D.contenu.titre && D.contenu.titre !== ancienTitre ? D.contenu.titre : `${D.entreprise} en 2027 : du temps rendu à l'équipe, pour ce qu'elle seule sait faire.`;
+  const fil = t => D.figee ? '' : `\n<p class="fil">${t}</p>`;
   document.title = moi ? 'Stéphane Wickra : systémiser mon activité' : `${D.entreprise} : proposition de Stéphane Wickra`;
   $('#page').innerHTML = `
 ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas encore été envoyée</div>' : ''}
 <header class="w"><div class="haut${D.figee ? '' : ' empile'}"><div class="nom">${E}</div><span>2027 · ${moi ? 'Stéphane Wickra' : `Proposition de Stéphane Wickra${D.destinataire || D.prenom ? ' pour ' + esc(D.destinataire || D.prenom) : ''}`}</span></div>
-<h1>${esc(D.contenu.titre || `Systémiser ${D.entreprise} en 2027, avec toute l'équipe.`)}</h1>
+<h1>${esc(titre)}</h1>
 <p class="intro">${esc(D.contenu.intro || `Une page pour construire ensemble la liste de ce que ${D.entreprise} doit systémiser.`)}</p></header>
-<nav aria-label="Sections"><div class="w"><a href="#ensemble">Vue d'ensemble</a><a href="#methode">La méthode</a>${D.figee ? '' : '<a href="#gain">Le gain</a>'}<a href="#liste">${enCarte ? 'La carte des besoins' : 'La liste des besoins'}</a></div></nav>
-<main class="w">
-<section id="ensemble"><div class="lab"><b>01</b>Vue d'ensemble</div><h2 id="titre-carte"></h2>
+<nav aria-label="Sections"><div class="w">${D.figee ? '' : '<a href="#pourquoi">Pourquoi</a>'}<a href="#ensemble">Vue d'ensemble</a><a href="#methode">La méthode</a>${D.figee ? '' : '<a href="#gain">Le gain</a>'}<a href="#liste">${enCarte ? 'La carte des besoins' : 'La liste des besoins'}</a></div></nav>
+<main class="w">${D.figee ? '' : `
+<section id="pourquoi" class="pourquoi"><div class="lab">Pourquoi</div>
+<blockquote>« Le système fait tourner l'entreprise. Les gens font tourner le système. »</blockquote>
+<cite>Michael E. Gerber, <span lang="en">The E-Myth Revisited</span>, traduit de l'anglais</cite>
+<p>Longtemps, c'est resté un idéal : il fallait bâtir le système tout en faisant tourner l'entreprise. Avec l'IA, quelques personnes peuvent le construire, et toute l'équipe le fait vivre.</p>
+<p>Le temps rendu peut alors aller là où l'humain est indispensable : porter une vision, organiser, parler avec les clients et les collègues.</p></section>`}
+<section id="ensemble"><div class="lab"><b>01</b>Vue d'ensemble</div><h2 id="titre-carte"></h2>${fil('D\'abord, voir le système en entier.')}
 <p class="sous ecran">Touchez un système pour voir ses besoins.</p>
 <div class="carte6" id="carte"></div>
 <h3 style="margin-top:28px">Par quoi je commencerais</h3>
 <ol class="dabord" id="dabord"></ol>
 <p class="note">Note sur 9 : la valeur du besoin multipliée par la facilité à le construire. C'est une première estimation${moi ? '' : ', faite de l\'extérieur, à revoir ensemble'}.</p></section>
-<section id="methode"><div class="lab"><b>02</b>La méthode</div><h2>Une demi-journée de formation pour toute l'équipe, puis un besoin à la fois.</h2>
+<section id="methode"><div class="lab"><b>02</b>La méthode</div><h2>Une demi-journée de formation pour toute l'équipe, puis un besoin à la fois.</h2>${fil('Ensuite, le construire avec ceux qui le feront vivre.')}
 <p class="sous">${v2 ? 'Chaque besoin est un processus. On le comprend, on le simplifie, on le valide avec ceux qui le vivent. On l\'automatise seulement ensuite, puis on le rode six semaines.' : 'Chaque besoin est construit, rodé six semaines, puis gardé ou coupé selon ses chiffres.'}</p>
 <div class="deux"><div class="enc"><h3>La demi-journée de formation</h3><ol class="etapes">
 <li><b>Données, processus, interface</b> avant les outils. Un CRM, c'est d'abord des contacts, des entreprises, des affaires.</li>
@@ -413,16 +429,16 @@ ${D.figee ? '' : `<div class="enc large"><h3>Le planning : pendant qu'un besoin 
 <div><h4>On travaille avec l'IA</h4><p class="qd">À l'écrit ou à l'oral, comme avec un assistant</p><p>Elle fait, votre équipe supervise et corrige en direct. On reste souple.</p><p>Par exemple : préparer un rendez-vous important.</p></div>
 <div><h4>Puis on cristallise</h4><p class="qd">Quand le processus est clair</p><p>Il devient une automatisation, qui fait toujours la même tâche. Parfois sans IA : une simple suite d'instructions suffit.</p><p>Par exemple : trier les demandes reçues.</p></div></div>
 <p class="note">Comme un équipage d'astronautes : chacun a sa spécialité, et tous maîtrisent le système dans lequel ils agissent.</p></div>`}</section>
-${D.figee ? '' : `<section id="gain"><div class="lab"><b>03</b>Le gain</div>${gain ? `<h2>Ce que ces systèmes pourraient rapporter, en première estimation.</h2>
+${D.figee ? '' : `<section id="gain"><div class="lab"><b>03</b>Le gain</div>${gain ? `<h2>Ce que ces systèmes pourraient rapporter, en première estimation.</h2>${fil('Le but : rendre du temps à l\'équipe.')}
 <p class="sous" id="g-intro"></p>
 <h3 class="gt">Ce qui se chiffre : des euros et du temps</h3>
 <div id="g-corps"><div class="cou" id="couts" hidden></div><div class="deuxniv" id="niv"></div><div class="mo" id="mo"></div><div class="lev" id="lev"></div>
 <div class="total"><div><p>Le premier pas, si ces hypothèses sont justes, sur un an</p><b class="gros" id="g-total"></b><p id="g-part"></p></div><div><label for="g-budget"><span>Budget envisagé</span><span class="val"><input id="g-budget" data-g="budget" inputmode="numeric" autocomplete="off" placeholder="à compléter">€</span></label><p class="note" id="g-retour" aria-live="polite"></p></div></div><div class="mo amb" id="amb"></div></div>
 <p class="note">C'est un ordre de grandeur, pas une promesse. Ces chiffres de départ s'ajustent au fil de la mission, avec ce qu'on mesure chez vous. Vous pouvez déjà les corriger : vos corrections restent dans ce navigateur, je ne les reçois pas. <button type="button" class="ecran" id="g-depart" style="min-height:36px;padding:6px 13px;font-size:14px">Remettre les chiffres de départ</button></p>
-<h3 class="gt">Ce qui ne se chiffre pas, et qui compte autant</h3>` : `<h2>Ce que ces systèmes pourraient vous apporter.</h2>
+<h3 class="gt">Ce qui ne se chiffre pas, et qui compte autant</h3>` : `<h2>Ce que ces systèmes pourraient vous apporter.</h2>${fil('Le but : rendre du temps à l\'équipe.')}
 <p class="sous">Sans vos chiffres, je préfère ne pas inventer de montant : on l'estimera ensemble. Voici ce qui ne se chiffre pas, et qui compte autant.</p>`}
 <div class="nc"><div><h4>Une autre façon de travailler</h4><p>L'équipe travaille avec l'IA et supervise, au lieu de saisir, copier et relancer.</p></div><div><h4>Un savoir qui reste et se partage</h4><p>Ce que l'un ajoute au système sert aux autres. Le savoir reste dans l'entreprise, et un nouvel arrivant trouve ses réponses plus vite.</p></div><div><h4>Une équipe plus autonome</h4><p>Chacun comprend le système dans lequel il agit, et peut le faire évoluer.</p></div></div></section>`}
-<section id="liste"><div class="lab"><b>${D.figee ? '03' : '04'}</b>À vous</div><h2>Cette ${enCarte ? 'carte' : 'liste'} est-elle la bonne ?</h2>
+<section id="liste"><div class="lab"><b>${D.figee ? '03' : '04'}</b>À vous</div><h2>Cette ${enCarte ? 'carte' : 'liste'} est-elle la bonne ?</h2>${fil('Un système ne vaut que s\'il colle à la réalité du terrain.')}
 <p class="sous">${enCarte ? 'Touchez une branche pour l\'ouvrir. Validez ce qui compte, corrigez, ajoutez des branches, supprimez ce qui ne sert pas.' : 'Validez ce qui compte, corrigez, ajoutez ce qui manque, supprimez ce qui ne sert pas.'} Vos choix s'enregistrent tout seuls : vos collègues qui ont leur propre lien les voient, et moi aussi. Pour en faire venir un, touchez « Inviter un collègue ».</p>
 <div class="outils"><button id="tout" type="button"></button><button id="pdf" type="button">Enregistrer en PDF</button></div>
 ${enCarte ? `<div class="mmz" id="mmz"><div class="mm" id="mm"></div><div class="fiche" id="fiche" role="dialog" tabindex="-1" hidden></div></div>
@@ -474,7 +490,7 @@ function cotes() {
 function carteHTML(tout) {
   const [g, d] = cotes();
   if (zoom && !tout) { const s = systemes().find(x => x.k === zoom); return `<svg class="fils" aria-hidden="true"></svg><button type="button" class="retour" data-retour>‹ ${esc(D.entreprise)}</button><div class="cote d">${systemeHTML(s)}</div><button type="button" class="plus suite" data-aj="${esc(zoom)}">＋ Ajouter un besoin</button>`; }
-  return `<svg class="fils" aria-hidden="true"></svg><div class="cote g">${g.map(s => systemeHTML(s, tout)).join('')}</div><div class="noyau"><b>${esc(D.entreprise)}</b><button type="button" class="plus" data-ajs>＋ système</button></div><div class="cote d">${d.map(s => systemeHTML(s, tout)).join('')}</div>`;
+  return `<svg class="fils" aria-hidden="true"></svg><div class="cote g">${g.map(s => systemeHTML(s, tout)).join('')}</div><div class="noyau"><b${/\S{11}/.test(D.entreprise) ? ' class="long"' : ''}>${esc(D.entreprise)}</b><button type="button" class="plus" data-ajs>＋ système</button></div><div class="cote d">${d.map(s => systemeHTML(s, tout)).join('')}</div>`;
 }
 /* Les traits, d'après la place réelle de chaque étiquette. */
 function tracer(mm) {
