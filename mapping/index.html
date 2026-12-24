@@ -39,6 +39,7 @@ p{margin:0}
 .haut{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:24px}
 .haut .nom{font-weight:700;font-size:23px;color:var(--p-texte)}
 .haut span{font-size:14px;color:var(--doux);text-align:right}
+@media(max-width:560px){.haut.pile{flex-direction:column;align-items:flex-start;gap:2px}.haut.pile span{text-align:left}}
 .lab{font-size:14px;font-weight:600;color:var(--doux);display:flex;align-items:center;gap:9px;margin:0 0 8px}
 .lab::before{content:"";width:22px;height:3px;border-radius:9px;background:var(--s)}
 .lab b{color:var(--p-texte)}
@@ -303,7 +304,7 @@ function squelette() {
   document.title = moi ? 'Stéphane Wickra : systémiser mon activité' : `${D.entreprise} : proposition de Stéphane Wickra`;
   $('#page').innerHTML = `
 ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas encore été envoyée</div>' : ''}
-<header class="w"><div class="haut"><div class="nom">${E}</div><span>2027 · ${moi ? 'Stéphane Wickra' : `Proposition de Stéphane Wickra${D.destinataire || D.prenom ? ' pour ' + esc(D.destinataire || D.prenom) : ''}`}</span></div>
+<header class="w"><div class="haut${D.figee ? '' : ' pile'}"><div class="nom">${E}</div><span>2027 · ${moi ? 'Stéphane Wickra' : `Proposition de Stéphane Wickra${D.destinataire || D.prenom ? ' pour ' + esc(D.destinataire || D.prenom) : ''}`}</span></div>
 <h1>${esc(D.contenu.titre || `Systémiser ${D.entreprise} en 2027, avec toute l'équipe.`)}</h1>
 <p class="intro">${esc(D.contenu.intro || `Une page pour construire ensemble la liste de ce que ${D.entreprise} doit systémiser.`)}</p></header>
 <nav aria-label="Sections"><div class="w"><a href="#ensemble">Vue d'ensemble</a><a href="#methode">La méthode</a>${D.figee ? '' : '<a href="#gain">Le gain</a>'}<a href="#liste">La liste des besoins</a></div></nav>
