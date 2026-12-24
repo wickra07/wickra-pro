@@ -359,7 +359,7 @@ ${D.figee ? '' : `<section id="gain"><div class="lab"><b>03</b>Le gain</div>${ga
 <div id="systemes"></div>
 <div class="zone"><div><h3>Revenir à la version envoyée par Stéphane</h3><p id="zone-texte"></p></div><button id="origine" type="button">Tout effacer et revenir au départ…</button></div></section>
 </main>
-<footer class="w"><span class="sig"><i></i><span><b>Stéphane Wickra</b> · <a href="https://wickra.pro">wickra.pro</a> · <a href="mailto:${MAIL}">${MAIL}</a></span></span><span>${moi ? '' : `Proposition indépendante, préparée à partir d'informations publiques sur ${E}. `}Cette page n'est pas référencée ; toute personne à qui vous transmettez votre lien peut l'ouvrir. <span class="ecran">${D.interne ? 'Vos visites depuis ce navigateur ne sont pas comptées.' : D.figee ? 'Stéphane voit si vous avez ouvert et parcouru cette page, sans cookie ni outil tiers.' : 'Stéphane voit si vous avez ouvert et parcouru cette page, et combien de temps, sans cookie ni outil tiers.'}</span></span></footer>
+<footer class="w"><span class="sig"><i></i><span><b>Stéphane Wickra</b> · <a href="https://wickra.pro">wickra.pro</a> · <a href="mailto:${MAIL}">${MAIL}</a></span></span><span>${moi ? '' : `Proposition indépendante, préparée à partir d'informations publiques sur ${E}. `}Cette page n'est pas référencée ; toute personne à qui vous transmettez votre lien peut l'ouvrir. <span class="ecran">${D.interne ? 'Vos visites depuis ce navigateur ne sont pas comptées.' : 'Stéphane voit si vous avez ouvert et parcouru cette page, et combien de temps, sans cookie ni outil tiers.'}</span></span></footer>
 <div class="barre"><div class="w"><div class="cpt" id="cpt" aria-live="polite"></div><button id="inviter" type="button">Inviter un collègue</button><button class="fort" id="envoyer" type="button">Prévenir Stéphane</button></div></div>
 <div class="avis" id="avis" hidden><span></span><button id="annuler" type="button">Annuler</button></div>
 <dialog id="d-origine" aria-labelledby="do-t"><h2 id="do-t">Effacer tout le travail fait sur cette liste ?</h2><p id="do-p"></p><pre id="do-l"></pre><p id="do-err" role="alert"></p><div class="fin"><button id="do-non" class="fort" type="button" autofocus>Garder le travail</button><button id="do-oui" class="danger" type="button">Oui, tout effacer</button></div></dialog>
@@ -759,8 +759,7 @@ function suivre() {
   const vue = new IntersectionObserver(l => { devant = l[l.length - 1].isIntersecting; attendre(); }, { rootMargin: '-45% 0px' });
   vue.observe($('#liste'));
   // Temps actif : page à l'écran et un geste dans la dernière minute. Le numéro de visite
-  // est tiré au hasard et reste en mémoire. Une page figée n'annonce pas cette mesure : rien.
-  if (D.figee) return;
+  // est tiré au hasard et reste en mémoire.
   let actif = 0, envoye = 0, avant = Date.now(), geste = avant;
   const visite = [...crypto.getRandomValues(new Uint8Array(8))].map(o => o.toString(16).padStart(2, '0')).join('');
   [...gestes, 'scroll'].forEach(g => addEventListener(g, () => { geste = Date.now(); }, { passive: true, capture: true }));
@@ -771,7 +770,7 @@ function suivre() {
     envoye = secondes;
     fetch(API + cle + '/temps', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ visite, secondes }) }).catch(() => {});
   };
-  function mesurer() { if (D.figee) return; envoyer(); setInterval(envoyer, 30000); }
+  function mesurer() { envoyer(); setInterval(envoyer, 30000); }
   addEventListener('visibilitychange', () => { if (document.hidden) envoyer(); });
   addEventListener('pagehide', envoyer);
 }
