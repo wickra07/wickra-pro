@@ -95,6 +95,13 @@ nav a.ici{color:var(--texte);border-color:var(--p-texte)}
 .piste{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;text-align:center}
 .piste i{height:22px;border-radius:5px;font-style:normal}
 .fait{background:var(--p)}.rode{background:var(--p-pale);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p-texte) 45%,var(--carte))}.form{background:var(--s);width:50%;min-width:6px}
+.arret{background:repeating-linear-gradient(135deg,var(--ligne) 0 3px,var(--carte) 3px 7px);z-index:1}.piste i,.piste span{grid-row:1}
+.mois{font-size:13px;color:var(--doux)}.mois span{border-left:1px solid var(--ligne);padding-left:6px;text-align:left;overflow:hidden;text-overflow:ellipsis}
+#plan-intro{margin-bottom:14px;background:var(--p-pale);border-radius:calc(var(--r)*.7);padding:14px 16px;font-size:14.5px}#plan-intro b{display:block;font-size:24px;line-height:1.25}#plan-intro span{display:block;color:var(--doux)}#plan details{border:1px solid var(--ligne);border-radius:calc(var(--r)*.7);margin-top:8px}
+#plan summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:2px 12px;align-items:center;padding:12px 16px}#plan summary::-webkit-details-marker{display:none}
+#plan summary::after{content:'›';font-size:20px;line-height:1;color:var(--doux);transform:rotate(90deg);grid-column:3;grid-row:1}#plan [open]>summary::after{transform:rotate(-90deg)}
+#plan summary span{font-size:14.5px;color:var(--doux)}#plan summary small{grid-column:1/-1;font-size:13.5px;color:var(--doux)}
+#plan .casc{padding:0 16px 8px}#plan .encore{padding:0 16px 14px;font-size:13.5px;color:var(--doux)}
 .cles{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--doux)}.cles span{display:flex;align-items:center;gap:7px}.cles i{width:20px;height:12px;min-width:0;border-radius:3px}
 /* une façon de travailler avec l'IA */
 .ia{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ia div{border:1px solid var(--ligne);border-radius:var(--r);padding:15px 16px}
@@ -397,9 +404,10 @@ ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas enco
 <div class="jours"><div><b>2 jours</b>0 à 3 points</div><div><b>4 jours</b>4 à 6 points</div><div><b>8 jours</b>7 points et plus</div></div></div></div></div>
 ${D.figee ? '' : `<div class="enc large"><h3>Le planning : pendant qu'un besoin se rode, on construit le suivant</h3>
 <ol class="temps"><li><b>Début de semaine</b>20 minutes pour comprendre le besoin</li><li><b>Le lendemain</b>une proposition simple, à valider ensemble</li><li><b>Ensuite</b>la construction, avec les personnes concernées</li><li><b>Fin de semaine</b>la passation : chacun sait quoi faire</li></ol>
-<ol class="casc" id="casc"></ol>
-<div class="cles"><span><i class="form"></i>Formation, une demi-journée</span><span><i class="fait"></i>Construction</span><span><i class="rode"></i>Rodage, six semaines</span></div>
-<p class="note">Un exemple avec les premiers besoins de la carte. L'ordre se choisit ensemble, et les plus gros prennent deux semaines.</p></div>
+<p id="plan-intro"></p>
+<div id="plan"></div>
+<div class="cles"><span><i class="form"></i>Formation, une demi-journée</span><span><i class="fait"></i>Construction</span><span><i class="rode"></i>Rodage, six semaines</span><span><i class="arret"></i>Pause</span></div>
+<p class="note" id="plan-note"></p></div>
 <div class="enc large"><h3>Une façon de travailler : avec l'IA, sur un système commun</h3><div class="ia">
 <div class="socle"><h4>D'abord, le système</h4><p>Les mêmes données et les mêmes règles pour tous. Sans lui, on ne peut pas coordonner une équipe, ni une IA.</p></div>
 <div><h4>On travaille avec l'IA</h4><p class="qd">À l'écrit ou à l'oral, comme avec un assistant</p><p>Elle fait, votre équipe supervise et corrige en direct. On reste souple.</p><p>Par exemple : préparer un rendez-vous important.</p></div>
@@ -564,15 +572,64 @@ function brancherCarte() {
   });
   addEventListener('afterprint', () => { $('#papier').className = 'papier'; $('#papier').innerHTML = ''; });
 }
-/* Une semaine par besoin, deux au-delà de cinq jours, puis six semaines de rodage pendant qu'on construit le suivant. */
+/* ---------- Le planning : tous les besoins, placés semaine par semaine ----------
+   Une semaine par besoin, deux au-delà de cinq jours, puis six semaines de rodage pendant
+   qu'on construit le suivant. Recalculé à chaque changement dans la carte. */
 const RODAGE = 6;
-function cascade(besoins) {
-  let debut = 1;
-  const l = besoins.map(x => { const d = debut, f = d + (jours(x) > 5 ? 2 : 1); debut = f; return { x, d, f }; }), n = debut - 1 + RODAGE;
-  const ligne = (texte, barres) => `<li><span>${texte}</span><span class="piste" style="--n:${n}" aria-hidden="true">${barres}</span></li>`;
-  return ligne('Semaines', Array.from({ length: n }, (_, k) => `<span>${k + 1}</span>`).join(''))
-    + ligne('<b>Formation de l\'équipe</b><small>début de la semaine 1</small>', '<i class="form" style="grid-column:1"></i>')
-    + l.map(({ x, d, f }) => ligne(`<b>${esc(x.n)}</b><small>${f - d > 1 ? `semaines ${d} et ${f - 1}` : `semaine ${d}`}, rodage jusqu'à la semaine ${f - 1 + RODAGE}</small>`, `<i class="fait" style="grid-column:${d}/${f}"></i><i class="rode" style="grid-column:${f}/span ${RODAGE}"></i>`)).join('');
+/* Ce qui doit exister avant : [besoin, besoin dont il dépend]. */
+const AVANT = [[/noter les comptes|constituer la liste/i, /client idéal/i], [/séquences/i, /interlocuteurs|rgpd/i], [/qualifier les réponses/i, /séquences/i], [/récapitulatif|proposition/i, /compte rendu de rendez-vous/i], [/gagnées et perdues|prévoir le chiffre/i, /opportunité à jour/i]];
+const dependDe = (x, y) => x !== y && ((x.g?.[1] >= 2 && /règles de saisie/i.test(y.n)) || (x.g?.[0] >= 3 && /relier les outils/i.test(y.n)) || AVANT.some(([a, b]) => a.test(x.n) && b.test(y.n)));
+/* D'abord ce que l'entreprise a validé, puis ses besoins propres, puis les mieux notés ;
+   un besoin dont un autre dépend passe juste avant lui. */
+function ordonner() {
+  const file = vivants().filter(x => x.g || x.ajout).sort((a, b) => !!b.ok - !!a.ok || !!b.p - !!a.p || parNote(a, b)), vus = new Set(), l = [];
+  const placer = (x, pour) => { if (vus.has(x)) return; vus.add(x); file.forEach(y => { if (dependDe(x, y)) placer(y, x); }); l.push({ x, pour }); };
+  file.forEach(x => placer(x));
+  return l;
+}
+const plusJours = (d, n) => { const r = new Date(d); r.setDate(r.getDate() + n); return r; };
+const leJour = d => `${d.getDate() === 1 ? '1er' : d.getDate()} ${d.toLocaleDateString('fr-FR', { month: 'long' })}`;
+/* Départ supposé : le premier lundi d'un mois, au moins deux semaines après aujourd'hui. */
+function premierLundi() {
+  const tot = plusJours(new Date().setHours(12, 0, 0, 0), 14);
+  for (let m = 0; ; m++) { const d = new Date(tot.getFullYear(), tot.getMonth() + m, 1, 12); d.setDate(1 + (8 - d.getDay()) % 7); if (d >= tot) return d; }
+}
+/* Deux semaines de pause en août, deux autour de Noël. */
+const enPause = d => (d.getMonth() === 7 && d.getDate() <= 14) || (d.getMonth() === 11 && d.getDate() >= 20) || (d.getMonth() === 0 && d.getDate() <= 2);
+let trimOuverts = null, imprime = false;
+function planifier() {
+  const l = ordonner(), semaines = [], debut = premierLundi();
+  if (!l.length) { $('#plan-intro').textContent = 'Le planning se remplit avec les besoins de la carte.'; $('#plan').innerHTML = $('#plan-note').textContent = ''; return; }
+  const semaine = i => { while (semaines.length <= i) { let d = semaines.length ? plusJours(semaines.at(-1), 7) : debut; while (enPause(d)) d = plusJours(d, 7); semaines.push(d); } return semaines[i]; };
+  let i = 0;
+  for (const b of l) { b.du = semaine(i); i += jours(b.x) > 5 ? 2 : 1; b.au = semaine(i - 1); b.fin = semaine(i - 1 + RODAGE); b.rode = semaine(i); }
+  const cleTrim = d => `${d.getFullYear()}-${Math.floor(d.getMonth() / 3)}`, trims = new Map();
+  for (const b of l) { const k = cleTrim(b.du); trims.has(k) ? trims.get(k).push(b) : trims.set(k, [b]); }
+  const cles = [...trims.keys()], dernier = l.at(-1).au;
+  trimOuverts ??= new Set(cles.slice(0, 1));
+  const continus = vivants().filter(x => !x.g && !x.ajout).map(x => `« ${esc(x.n)} »`);
+  const bout = plusJours(l.at(-1).fin, 4), mois = Math.round((bout - debut) / 2629800000), ans = Math.floor(mois / 12), reste = mois % 12;
+  const duree = [ans && pl(ans, 'an'), reste && `${reste} mois`].filter(Boolean).join(' et ');
+  $('#plan-intro').innerHTML = `<span>Si on faisait tout ce qu'il y a dans la carte</span><b>environ ${duree || '1 mois'}</b><span>${pl(l.length, 'besoin')} à construire${continus.length ? ` et ${continus.length} au fil de l'eau` : ''}, soit ${pl(i, 'semaine')} de construction, plus six semaines de rodage du dernier. Du ${leJour(debut)} ${debut.getFullYear()} au ${leJour(bout)} ${bout.getFullYear()}, pauses comprises. Chaque besoin retiré raccourcit d'autant.</span>`;
+  $('#plan').innerHTML = cles.map((k, n) => trimestre(k, trims.get(k), l, n === 0 ? debut : null, n === cles.length - 1 ? dernier : null)).join('');
+  $('#plan-note').innerHTML = `Le départ est supposé : s'il bouge, tout le planning se décale avec lui. Une pause de deux semaines est prévue en août et à Noël. ${continus.length ? `${liste(continus)} ${continus.length > 1 ? 'se font' : 'se fait'} au fil de l'eau, avec chaque besoin. ` : ''}Dans l'ordre : ce que vous validez, puis ce qui est propre à votre activité, puis les besoins les mieux notés. Validez, ajoutez ou supprimez un besoin dans la carte, le planning se recalcule.`;
+}
+function trimestre(cle, l, tous, debut, dernier) {
+  const [an, t] = cle.split('-').map(Number), m1 = debut ? debut.getMonth() : t * 3, m2 = dernier && dernier.getFullYear() === an && Math.floor(dernier.getMonth() / 3) === t ? dernier.getMonth() : t * 3 + 2;
+  const mois = m => new Date(an, m, 1, 12).toLocaleDateString('fr-FR', { month: 'long' }), titre = m1 === m2 ? mois(m1) : `${mois(m1)} ${m2 - m1 > 1 ? 'à' : 'et'} ${mois(m2)}`;
+  const lundis = []; for (let d = new Date(an, t * 3, 1, 12); d.getMonth() < t * 3 + 3 && d.getFullYear() === an; d = plusJours(d, 1)) if (d.getDay() === 1 && d.getMonth() >= m1) lundis.push(d);
+  const col = d => { const c = lundis.findIndex(x => x >= d); return c < 0 ? lundis.length + 1 : c + 1; }, fin = d => col(plusJours(d, 1));
+  const barre = (c, a, b) => b > a ? `<i class="${c}" style="grid-column:${a}/${b}"></i>` : '';
+  const pauses = lundis.map((d, i) => enPause(d) ? `<i class="arret" style="grid-column:${i + 1}"></i>` : '').join('');
+  const piste = b => `<span class="piste" style="--n:${lundis.length}" aria-hidden="true">${b}${pauses}</span>`;
+  const parSys = systemes().map(s => [s.n, l.filter(b => b.x.s === s.k).length]).filter(x => x[1]).map(([n, q]) => `${esc(n)} ${q}`).join(' · ');
+  const encore = tous.filter(b => b.du < l[0].du && b.fin > l[0].du && !l.includes(b)).map(b => esc(b.x.n));
+  const entete = Array.from({ length: m2 - m1 + 1 }, (_, i) => { const q = lundis.filter(d => d.getMonth() === m1 + i); return q.length ? `<span style="grid-column:${col(q[0])}/span ${q.length}">${mois(m1 + i)}</span>` : ''; }).join('');
+  return `<details data-t="${cle}" ${trimOuverts.has(cle) ? 'open' : ''}><summary><b>${titre[0].toUpperCase() + titre.slice(1)} ${an}</b><span>${pl(l.length, 'besoin')}</span><small>${parSys}</small></summary><ol class="casc">
+<li><span></span><span class="piste mois" style="--n:${lundis.length}" aria-hidden="true">${entete}</span></li>
+${debut ? `<li><span><b>Formation de l'équipe</b><small>une demi-journée, la semaine du ${leJour(debut)}</small></span>${piste('<i class="form" style="grid-column:1"></i>')}</li>` : ''}
+${l.map(({ x, pour, du, au, fin: f, rode }) => `<li><span><b>${esc(x.n)}</b><small>${esc(nomSys(x.s))} · ${du < au ? `semaines du ${leJour(du)} et du ${leJour(au)}` : `semaine du ${leJour(du)}`}, rodé le ${leJour(plusJours(f, 4))}${pour ? `<br>À faire avant « ${esc(pour.n)} »` : ''}${x.ajout && !x.g ? '<br>Durée à préciser ensemble' : ''}</small></span>${piste(barre('fait', col(du), fin(au)) + barre('rode', col(rode), fin(f)))}</li>`).join('')}</ol>
+${encore.length ? `<p class="encore">Toujours en rodage au début : ${encore.join(', ')}.</p>` : ''}</details>`;
 }
 function afficher() {
   // On redessine tout : garder la saisie en cours et le bouton actif.
@@ -589,7 +646,7 @@ function afficher() {
   // Les besoins propres à l'entreprise d'abord, puis les mieux notés.
   const premiers = vivants().sort((a, b) => !!b.p - !!a.p || parNote(a, b)).slice(0, 5);
   $('#dabord').innerHTML = premiers.map(x => `<li><span class="sc ${classeNote(noteDe(x))}">${noteDe(x) ?? '?'}</span><span><b>${esc(x.n)}</b><small>${esc(x.p || nomSys(x.s))}</small></span><span class="j">${jours(x) ? jours(x) + ' jours' : ''}</span></li>`).join('');
-  if ($('#casc')) $('#casc').innerHTML = cascade(premiers);
+  if ($('#plan')) planifier();
   if ($('#lev')?.firstChild) recalculer(); // les besoins cités suivent la liste
   if (enCarte) dessinerCarte();
   else $('#systemes').innerHTML = SYS.map((s, i) => {
@@ -930,6 +987,11 @@ function brancher() {
 function demarrer(d) {
   D = d; SYS = d.contenu.systemes; revision = d.revision || 0; serveur = d.changements || {};
   habiller(d.charte || {}); recomposer(); squelette(); brancher(); afficher(); ecouterGain();
+  if ($('#plan')) {
+    $('#plan').addEventListener('toggle', e => { const t = e.target; if (imprime) return; t.open ? trimOuverts.add(t.dataset.t) : trimOuverts.delete(t.dataset.t); }, true);
+    addEventListener('beforeprint', () => { imprime = true; document.querySelectorAll('#plan details').forEach(t => { t.open = true; }); });
+    addEventListener('afterprint', () => { document.querySelectorAll('#plan details').forEach(t => { t.open = trimOuverts.has(t.dataset.t); }); setTimeout(() => { imprime = false; }, 50); });
+  }
   setInterval(rafraichir, 20000); addEventListener('focus', rafraichir); document.addEventListener('visibilitychange', rafraichir);
   addEventListener('beforeunload', e => { if (attente.size || enEdition) e.preventDefault(); });
 }
