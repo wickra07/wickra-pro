@@ -63,10 +63,9 @@ nav a.ici{color:var(--texte);border-color:var(--p-texte)}
 .attente{position:fixed;inset:0;background:#faf8f5;color:#151c2c;justify-items:center;font-family:system-ui,sans-serif}.attente img{border-radius:50%}.attente p{color:#565a63}
 .attente i{width:120px;height:3px;border-radius:9px;background:linear-gradient(90deg,#e2dcd4 0 35%,#151c2c 50%,#e2dcd4 65%) 0/300% 100%;animation:va 1.4s linear infinite}@keyframes va{from{background-position:100%}to{background-position:0}}
 /* pourquoi : le but de la page, puis les idées derrière */
-.but{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px 40px;align-items:start}.but>.lab,.but>h2{grid-column:1/-1}.but h2{margin:0}.but p{max-width:720px}.but p+p{margin-top:8px}
 .qui-suis{display:flex;gap:14px;align-items:center;font-size:14.5px;line-height:1.4;color:var(--doux)}.qui-suis img{flex:none;border-radius:50%}.qui-suis b{display:block;color:var(--texte);font-size:16px}
 .gestes{grid-column:1/-1;list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.gestes a{display:block;height:100%;color:inherit;text-decoration:none;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:16px 18px;font-size:15px}.gestes a:hover{border-color:var(--p-texte)}
+.gestes :is(a,div){display:block;height:100%;color:inherit;text-decoration:none;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:16px 18px;font-size:15px}.gestes :is(a,div):hover{border-color:var(--p-texte)}
 .gestes b{display:flex;align-items:center;gap:10px;font:700 18px/1.25 var(--ft),system-ui,sans-serif;margin-bottom:6px}.gestes span{color:var(--doux)}
 .gestes b i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--fx),sans-serif;background:var(--p);color:var(--sur-p)}
 .gestes .v a{border:2px solid var(--vert-trait);padding:15px 17px}.gestes .v b i{background:var(--vert);color:#fff}
@@ -87,7 +86,7 @@ nav a.ici{color:var(--texte);border-color:var(--p-texte)}
 .cap .prix{grid-column:1/-1}.prix .fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px;margin:8px 0 10px}.prix .fx b{display:block;font:700 23px/1.2 var(--ft),system-ui,sans-serif;color:var(--texte)}.prix .tenu{border-left:4px solid var(--vert);padding-left:12px;color:var(--texte);max-width:820px}.prix .bs{margin-top:8px}
 .autres{display:grid;grid-template-columns:1fr 1fr;gap:12px}.autres>div{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:16px 18px;font-size:15px}
 @media screen and (max-width:899px){.but,.livre-tete{grid-template-columns:minmax(0,1fr)}.qui-suis{order:3}.gestes{order:4}}
-@media screen and (max-width:760px){.gestes,.pensees,.autres{grid-template-columns:minmax(0,1fr);gap:8px}.gestes a{padding:13px 15px}.gestes .v a{padding:12px 14px}.trois li{padding:8px 10px;font-size:13.5px;line-height:1.35}.rang{grid-template-columns:minmax(0,1fr);padding:14px}.rang .ici{grid-column:1}.rang ol.trois{grid-template-columns:minmax(0,1fr);gap:6px}.rang ul.trois{grid-template-columns:minmax(0,1fr);gap:6px}.rang ul.trois li{display:flex;gap:7px;flex-wrap:wrap}.cap .prix{order:1}.cap>div:nth-child(2){order:2}.monte li:nth-child(n){margin-top:0;border-bottom:0;border-left:4px solid var(--p)}.monte li:nth-child(2){margin-left:12px}.monte li:nth-child(3){margin-left:24px}.prix .fx{grid-template-columns:minmax(0,1fr)}}
+@media screen and (max-width:760px){.gestes,.pensees,.autres{grid-template-columns:minmax(0,1fr);gap:8px}.gestes :is(a,div){padding:13px 15px}.gestes .v a{padding:12px 14px}.trois li{padding:8px 10px;font-size:13.5px;line-height:1.35}.rang{grid-template-columns:minmax(0,1fr);padding:14px}.rang .ici{grid-column:1}.rang ol.trois{grid-template-columns:minmax(0,1fr);gap:6px}.rang ul.trois{grid-template-columns:minmax(0,1fr);gap:6px}.rang ul.trois li{display:flex;gap:7px;flex-wrap:wrap}.cap .prix{order:1}.cap>div:nth-child(2){order:2}.monte li:nth-child(n){margin-top:0;border-bottom:0;border-left:4px solid var(--p)}.monte li:nth-child(2){margin-left:12px}.monte li:nth-child(3){margin-left:24px}.prix .fx{grid-template-columns:minmax(0,1fr)}}
 /* la méthode en cinq étapes */
 .cinq{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:c}
 .cinq li{counter-increment:c;background:var(--carte);border:1px solid var(--ligne);border-top:4px solid var(--p);border-radius:var(--r);padding:13px 14px;font-size:14.5px;line-height:1.4;color:var(--doux)}.cinq b{display:block;color:var(--texte);font:700 17px/1.25 var(--ft),system-ui,sans-serif;margin-bottom:4px}.cinq b::before{content:counter(c) ". "}
@@ -283,7 +282,20 @@ pre{white-space:pre-wrap;font:14.5px/1.5 var(--fx),system-ui,sans-serif;backgrou
 @media(max-width:560px){.ia{grid-template-columns:1fr}.carte6{grid-template-columns:1fr}.tuile{gap:8px}.zone{grid-template-columns:1fr}.zone button{width:100%}.dabord li{padding:13px 14px}.barre .cpt span{display:none}.barre .w{flex-wrap:wrap}.barre .cpt{flex:1 0 100%}.barre button{flex:1;padding-inline:10px}.crit div{grid-template-columns:26px minmax(0,1fr)}.crit span{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{@page{size:A4;margin:11mm}#plan summary::after{display:none}#plan .casc,#plan .casc small,#plan summary small,#plan summary span,#plan .encore,.mois{font-size:10px}.casc li{padding:3px 0!important;break-inside:avoid}.piste i{height:11px}#plan summary{break-after:avoid;padding:6px 12px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html{font-size:11px}body{font-size:11px;background-image:none}nav,.ecran,.barre,.ac,.outils,.zone,.aj,.avis,.brou,.fl{display:none!important}.carte6{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.deux{grid-template-columns:1.1fr 1fr}.w{padding:0}h1{font-size:27px;margin-top:12px}h2{font-size:18px}h3{font-size:13.5px}.intro,.sous{font-size:12.5px}section{padding:14px 0 4px}.tuile,.enc,.sys,.dabord li,.b{break-inside:avoid}.sys,.ia,.casc li{break-inside:avoid}.temps,.casc,.casc li:first-child,.casc small,.cles,.ia p,.ia .qd{font-size:10.5px}.ia h4{font-size:12px}.casc li{padding:4px 0}.piste i{height:12px}.tuile{font-size:11px;padding:10px 12px;gap:6px}.et,.qui,footer,.puce,.meta,.note,.leg,.lab,.pq,.com,.dabord small,.dabord .j,.sys>button small,.sys>button .q,.jours,.crit{font-size:10.5px}.bes{display:block!important;columns:2;column-gap:18px}.b{padding:5px 0;gap:2px 8px}.sc{width:24px;height:24px;font-size:12px}.dabord li{padding:6px 12px}.lettre{width:16px;height:16px;font-size:9px}.sys>button{padding:9px 14px}.etapes{gap:7px}.etapes li{padding-left:28px}.etapes li::before{width:19px;height:19px;font-size:11px}footer.w{padding-block:12px 0}#methode,#gain,#liste{break-before:page}.lev>div,.total{break-inside:avoid}.lev{grid-template-columns:repeat(var(--l),minmax(0,1fr))}.lev details{display:none}.fac,.fac small,.lev .bs,.lev .res small,.src,.total p{font-size:10.5px}.lev>div{padding:10px 12px;gap:6px}.fac li{padding:4px 0}.total{grid-template-columns:1fr 1fr}.total input{border:0;background:none;padding:0;min-height:0;font-size:12px}.lev .res{font-size:17px}.total .gros{font-size:21px}.mmz{display:none}.papier{display:block!important;position:static!important;visibility:visible!important}}
-@media print{.but,.idees{padding-top:8px}.but,.livre-tete{gap:6px 18px}.but{grid-template-columns:minmax(0,1fr) 200px}.but p,.idees p,.gestes a,.gestes span,.pensees>div,.autres>div,.rang,.rang .ici,.trois li,.cinq li,.qui-suis,.cap>div,.suivant>p{font-size:10.5px;line-height:1.4}.gestes,.pensees,.autres,.cinq,.trois{gap:6px}.mythe{gap:6px}.rang h3{font-size:12.5px}.rang{grid-template-columns:150px minmax(0,1fr);gap:4px 14px}.prix .fx{margin:4px 0}.prix .fx b{font-size:14px}.gestes a,.pensees>div,.autres>div,.rang,.cinq li,.cap>div,.suivant{padding:8px 10px!important;break-inside:avoid}.gestes b,.pensees h3,.autres h4,.cinq b{font-size:12px;margin-bottom:2px}.gestes b i{width:18px;height:18px;font-size:10px}.qui-suis img{width:42px;height:42px}.idees blockquote{font-size:14.5px;margin:4px 0 2px}.idees cite,.auteur figcaption{font-size:8.5px}.livre-tete{grid-template-columns:minmax(0,1fr) 150px;margin-bottom:8px}.auteur{grid-template-columns:64px 58px;gap:4px 8px}.auteur img{width:64px;height:80px}.livre{height:76px;padding:7px 4px 6px 9px;font-size:9px;background:linear-gradient(90deg,color-mix(in srgb,#000 24%,var(--p)) 0 4px,var(--p) 4px);box-shadow:none}.livre small{font-size:6.5px}.fil{font-size:11.5px;margin-bottom:4px}.gt{margin:10px 0 6px}.cap .fin,.suivant .fin,.lgd{display:none}.cap b.nm{font-size:14px}.idees~#ensemble h3{break-after:avoid}.idees~#ensemble .dabord{break-inside:avoid}.idees~:is(#methode,#gain,#liste){break-before:auto}.idees~:is(#gain,#liste) :is(.lab,h2,.fil,.sous){break-after:avoid}.idees~#methode .pile{gap:8px}.idees~#methode .pile .enc{padding:10px 14px}.idees~#methode .crit{gap:3px 8px;font-size:10px}.idees~#methode .jours{font-size:10px;margin-top:6px}.idees~#methode .jours div{padding:5px 8px}.papier .tg{display:none!important}.suivant{margin-top:8px}.suivant .temps{margin:6px 0 0}.idees~#liste~footer,.neuf footer{padding-block:6px 0;font-size:9.5px}.idees~#methode :is(.lab,h2,.fil,.sous){break-after:avoid}}
+/* l'accueil et les pages */
+.neuf nav{margin-top:16px}.neuf header .nom{font-size:21px}
+.pg>section:first-child{padding-top:30px}.pg>section>h2:first-of-type{font-size:clamp(27px,4.2vw,40px);max-width:24ch}.pg :is(h1,h2):focus{outline:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px 48px;align-items:center;padding-bottom:26px}.hero h1{margin:0 0 14px}.promesse{font-size:clamp(19px,2.2vw,23px);line-height:1.35;font-weight:600;max-width:34em;margin-bottom:10px}.hero .intro{font-size:17px}.hero .fin{margin-top:20px}
+.hero .qui-suis{flex-direction:column;align-items:flex-start;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:20px}
+.volet{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px 44px;align-items:center;border-top:1px solid var(--ligne);padding:34px 0}.volet.un{grid-template-columns:minmax(0,1fr)}.volet h2{max-width:26ch}.volet>div>p{color:var(--doux);max-width:680px}.volet p.ecran{margin-top:14px}.volet.un>p.ecran{margin:0}
+.volet>blockquote{margin:0;background:var(--p-pale);border-radius:var(--r);padding:22px 24px}.volet>blockquote b{display:block;font:700 clamp(20px,2.2vw,24px)/1.28 var(--ft),system-ui,sans-serif}.volet>blockquote>span{display:block;margin-top:10px;font-size:14.5px;color:var(--doux)}
+.chemin{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:c}.chemin li{counter-increment:c;border-top:4px solid var(--p);padding-top:10px;font:700 17px/1.25 var(--ft),system-ui,sans-serif}.chemin li::before{content:counter(c) ". "}
+.portes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.portes a{display:block;height:100%;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:18px;color:inherit;text-decoration:none}.portes a:hover{border-color:var(--p-texte)}.portes b{display:flex;justify-content:space-between;font:700 20px/1.25 var(--ft),system-ui,sans-serif;margin-bottom:6px}.portes b::after{content:"→";color:var(--p-texte)}.portes span{color:var(--doux);font-size:15px}
+.neuf .cap .local{grid-column:1/-1}.volet .cap{margin:0}.autre a,.w-suite a:not(.bt),#methode .note a{color:var(--p-texte)}.volet .suivant{margin:0}.gestes{margin-bottom:14px}.note-effort{margin-top:14px}#liste .lgd+.sous{margin-top:14px}#cap-carte+.outils{margin-top:14px}
+.w-suite{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:26px;padding-top:22px;border-top:1px solid var(--ligne)}.w-suite .bt{border-radius:var(--r);padding:13px 20px;font-size:17px;gap:10px}.w-suite .bt small{color:var(--doux);font-weight:400;font-size:14px}.w-suite .bt::after{content:"→"}.w-suite a:not(.bt){min-height:44px;display:inline-flex;align-items:center}
+@media screen and (max-width:760px){.hero,.volet,.portes{grid-template-columns:minmax(0,1fr)}.hero{padding-bottom:20px}.hero .fin .bt{flex:1 1 100%}.hero .qui-suis{flex-direction:row;align-items:center;padding:12px 14px}.hero .qui-suis img{width:56px;height:56px}.volet{padding:26px 0;gap:14px}.volet>blockquote{padding:16px 18px}.portes{gap:8px}.portes a{padding:14px 16px}.chemin{grid-template-columns:minmax(0,1fr);gap:0}.chemin li{border-top:0;border-left:4px solid var(--p);padding:6px 0 6px 14px}}
+@media print{.hero,.volet{padding:8px 0;gap:8px 20px}.hero{grid-template-columns:minmax(0,1fr) 190px}.hero h1{font-size:25px;margin:0 0 6px}.hero .qui-suis{padding:10px}.promesse{font-size:14px}.hero .intro,.volet p,.portes span,.volet>blockquote>span{font-size:10.5px}.volet>blockquote{padding:10px 12px}.volet>blockquote b{font-size:13px}.chemin li,.portes b{font-size:12px}.portes a{padding:8px 10px}.pg>section>h2:first-of-type{font-size:18px}.pg>section:first-child{padding-top:10px}.portes b::after{content:none}.neuf #roadmap{break-before:page}.neuf #roadmap .enc.large{break-inside:auto}.neuf .gt{break-after:avoid}}
+@media print{.but,.idees{padding-top:8px}.but,.livre-tete{gap:6px 18px}.but{grid-template-columns:minmax(0,1fr) 200px}.but p,.idees p,.gestes :is(a,div),.gestes span,.pensees>div,.autres>div,.rang,.rang .ici,.trois li,.cinq li,.qui-suis,.cap>div,.suivant>p{font-size:10.5px;line-height:1.4}.gestes,.pensees,.autres,.cinq,.trois{gap:6px}.mythe{gap:6px}.rang h3{font-size:12.5px}.rang{grid-template-columns:150px minmax(0,1fr);gap:4px 14px}.prix .fx{margin:4px 0}.prix .fx b{font-size:14px}.gestes :is(a,div),.pensees>div,.autres>div,.rang,.cinq li,.cap>div,.suivant{padding:8px 10px!important;break-inside:avoid}.gestes b,.pensees h3,.autres h4,.cinq b{font-size:12px;margin-bottom:2px}.gestes b i{width:18px;height:18px;font-size:10px}.qui-suis img{width:42px;height:42px}.idees blockquote{font-size:14.5px;margin:4px 0 2px}.idees cite,.auteur figcaption{font-size:8.5px}.livre-tete{grid-template-columns:minmax(0,1fr) 150px;margin-bottom:8px}.auteur{grid-template-columns:64px 58px;gap:4px 8px}.auteur img{width:64px;height:80px}.livre{height:76px;padding:7px 4px 6px 9px;font-size:9px;background:linear-gradient(90deg,color-mix(in srgb,#000 24%,var(--p)) 0 4px,var(--p) 4px);box-shadow:none}.livre small{font-size:6.5px}.fil{font-size:11.5px;margin-bottom:4px}.gt{margin:10px 0 6px}.cap .fin,.suivant .fin,.lgd{display:none}.cap b.nm{font-size:14px}.neuf #ensemble h3{break-after:avoid}.neuf #ensemble .dabord{break-inside:avoid}.neuf :is(#methode,#gain,#liste){break-before:auto}.neuf :is(#gain,#liste) :is(.lab,h2,.fil,.sous){break-after:avoid}.neuf #methode .pile{gap:8px}.neuf #methode .pile .enc{padding:10px 14px}.neuf #methode .crit{gap:3px 8px;font-size:10px}.neuf #methode .jours{font-size:10px;margin-top:6px}.neuf #methode .jours div{padding:5px 8px}.papier .tg{display:none!important}.suivant{margin-top:8px}.suivant .temps{margin:6px 0 0}.neuf #liste~footer,.neuf footer{padding-block:6px 0;font-size:9.5px}.neuf #methode :is(.lab,h2,.fil,.sous){break-after:avoid}}
 /* la carte du PDF : tout déplié, aux dimensions exactes d'une page A4, sur écran comme sur papier */
 .papier.pret{display:block;position:absolute;left:-9999px;top:0;width:710px}
 .papier .mm{display:grid;padding:12px 6px;gap:0 20px;border:0;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);break-inside:avoid;break-after:page;margin:0}
@@ -302,7 +314,14 @@ const APERCU = window.APERCU || null; // aperçu hors ligne : le contenu est pos
 // montrent l'aperçu. Les premiers liens, /mapping/<clé>, répondent 404 (aucun aperçu) et
 // passent par 404.html, qui renvoie vers /mapping/#<clé> ; ils marchent toujours.
 const cle = APERCU ? 'apercu' : ((location.hash + location.search + location.pathname).match(/[#?/]([A-Za-z0-9]{20})(?![A-Za-z0-9])/) || [])[1] || '';
-if (!APERCU && cle) history.replaceState(null, '', '/mapping/?' + cle);
+/* Les pages : une adresse chacune, /mapping/?<clé>&page=carte, le même contenu chargé une fois.
+   Le bouton « retour », un nouvel onglet ou un rechargement ouvrent donc la bonne page. */
+const PAGES = { accueil: 'Accueil', idees: 'Les idées', methode: 'La méthode', carte: 'La carte', roadmap: 'La roadmap', gain: 'Le gain' };
+const adresse = p => '?' + cle + (p === 'accueil' ? '' : '&page=' + p);
+const lirePage = () => { const p = new URLSearchParams(location.search).get('page'); return Object.hasOwn(PAGES, p || '') ? p : 'accueil'; };
+const lien = (p, html, classe, vers) => `<a href="${adresse(p)}" data-p="${p}"${classe ? ` class="${classe}"` : ''}${vers ? ` data-vers="${vers}"` : ''}>${html}</a>`;
+let page = lirePage(), titrePage = '';
+if (!APERCU && cle) history.replaceState(history.state, '', '/mapping/' + adresse(page));
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
@@ -446,29 +465,88 @@ function squelette() {
      Toute partie ajoutée plus tard doit être masquée ici aussi. */
   const gain = !D.figee && Object.keys(montres).length > 0; // aucun gain chiffrable : « Le gain » dit seulement ce qui ne se chiffre pas
   const v2 = D.contenu.version >= 2; // textes « comprendre d'abord » ; les présentations envoyées avant gardent les leurs
-  /* Le fil de la page : pourquoi, puis une phrase par partie. Une page figée garde l'ancien titre et n'a pas ce fil. */
+  /* Le fil : une phrase par page. Une page figée garde l'ancien titre et n'a pas ce fil. */
   const ancienTitre = `Systémiser ${D.entreprise} en 2027, avec toute l'équipe.`;
   const titre = moi ? 'Mon activité en 2027 : du temps rendu, pour ce que je suis seul à pouvoir faire.' : D.figee ? D.contenu.titre || ancienTitre : D.contenu.titre && D.contenu.titre !== ancienTitre ? D.contenu.titre : `${D.entreprise} en 2027 : du temps rendu à l'équipe, pour ce qu'elle seule sait faire.`;
-  const fil = t => D.figee ? '' : `\n<p class="fil">${t}</p>`;
-  document.title = moi ? 'Stéphane Wickra : systémiser mon activité' : `${D.entreprise} : proposition de Stéphane Wickra`;
+  const fil = t => `\n<p class="fil">${t}</p>`;
+  document.title = titrePage = moi ? 'Stéphane Wickra : systémiser mon activité' : `${D.entreprise} : proposition de Stéphane Wickra`;
+  const intro = esc(D.contenu.intro || `Une page pour construire ensemble la liste de ce que ${D.entreprise} doit systémiser.`);
+  /* Les morceaux communs aux deux formes : la page figée, et l'accueil avec ses pages. */
+  const formation = `<ol class="etapes">
+<li><b>Données, processus, interface</b> avant les outils. Un CRM, c'est d'abord des contacts, des entreprises, des affaires.</li>
+<li><b>Modéliser la donnée</b> : quels registres, quels champs, quels liens.</li>
+<li><b>Créer, lire, mettre à jour, archiver</b> : les quatre gestes sur une donnée.</li>
+<li><b>Les diagrammes de flux</b> : déclencheur, qui fait quoi, ce qui en sort.</li>
+<li><b>Une bonne automatisation</b> : donnée propre, journal lisible, deux indicateurs, une personne qui surveille.</li></ol>`;
+  const role = `<div class="enc role"><h3>Mon rôle</h3><ol class="etapes">
+${v2 ? `<li><b>Comprendre et simplifier chaque processus</b>, le valider avec l'équipe, puis le construire.</li>` : `<li><b>Cadrer et créer chaque besoin</b> : données, flux, interface, jusqu'au rodage.</li>`}
+<li><b>M'assurer que l'équipe comprend</b> son fonctionnement et sait le faire vivre.</li>
+<li><b>Sortir de la boucle</b> une fois l'équipe autonome.</li></ol></div>`;
+  const effort = `<div class="enc"><h3>L'effort : quatre critères, de 0 à 3</h3><div class="crit">
+<div><i class="lettre g3" style="font-style:normal">O</i><b>Outils</b><span>de deux outils reliés à plus de trois</span></div>
+<div><i class="lettre g3" style="font-style:normal">D</i><b>Données</b><span>de quelques champs à plusieurs registres</span></div>
+<div><i class="lettre g3" style="font-style:normal">J</i><b>Jugement IA</b><span>de l'IA qui suggère à l'IA qui décide</span></div>
+<div><i class="lettre g3" style="font-style:normal">S</i><b>Sortie</b><span>du brouillon validé aux envois en volume</span></div></div>
+<div class="jours"><div><b>2 jours</b>0 à 3 points</div><div><b>4 jours</b>4 à 6 points</div><div><b>8 jours</b>7 points et plus</div></div></div>`;
+  const note9 = `<p class="note">Note sur 9 : la valeur du besoin multipliée par la facilité à le construire. C'est une première estimation${moi ? '' : ', faite de l\'extérieur, à revoir ensemble'}.</p>`;
+  const partage = 'Vos choix s\'enregistrent tout seuls : vos collègues qui ont leur propre lien les voient, et moi aussi. Pour en faire venir un, touchez « Inviter un collègue ».';
+  const zone = `<div class="zone"><div><h3>Revenir à la version envoyée par Stéphane</h3><p id="zone-texte"></p></div><button id="origine" type="button">Tout effacer et revenir au départ…</button></div>`;
+  const suite = (p, n, vers) => `<div class="w-suite ecran">${lien(p, `<small>Ensuite</small>${n}`, 'bt', vers)}${p === 'accueil' ? '' : lien('accueil', 'Retour à l\'accueil')}</div>`;
   $('#page').innerHTML = `
 ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas encore été envoyée</div>' : ''}
-<header class="w"><div class="haut${D.figee ? '' : ' empile'}"><div class="nom">${E}</div><span>2027 · ${moi ? 'Stéphane Wickra' : `Proposition de Stéphane Wickra${D.destinataire || D.prenom ? ' pour ' + esc(D.destinataire || D.prenom) : ''}`}</span></div>
+${D.figee ? `<header class="w"><div class="haut"><div class="nom">${E}</div><span>2027 · ${moi ? 'Stéphane Wickra' : `Proposition de Stéphane Wickra${D.destinataire || D.prenom ? ' pour ' + esc(D.destinataire || D.prenom) : ''}`}</span></div>
 <h1>${esc(titre)}</h1>
-<p class="intro">${esc(D.contenu.intro || `Une page pour construire ensemble la liste de ce que ${D.entreprise} doit systémiser.`)}</p></header>
-<nav aria-label="Sections"><div class="w">${D.figee ? '' : '<a href="#pourquoi">Pourquoi</a><a href="#idees">Les idées</a>'}<a href="#ensemble">Vue d'ensemble</a><a href="#methode">La méthode</a>${D.figee ? '' : '<a href="#roadmap">La roadmap</a><a href="#gain">Le gain</a>'}<a href="#liste">${enCarte ? 'La carte des besoins' : 'La liste des besoins'}</a></div></nav>
-<main class="w">${D.figee ? '' : `
-<section id="pourquoi" class="but"><div class="lab">Pourquoi cette page</div>
-<h2>${moi ? 'Le but : choisir le prochain chantier.' : 'Le but : choisir ensemble le premier chantier.'}</h2>
-<div>${moi ? `<p>Ce que je propose aux entreprises, je l'applique d'abord à ma propre activité. Voici mes systèmes, les processus qui font tourner chacun, et l'ordre dans lequel je les construis.</p><p>C'est un état des lieux qui bouge avec mon activité : à chaque changement dans la carte, la roadmap se recalcule.</p>`
-: `<p>J'ai regardé l'activité de ${E} de l'extérieur, avec des informations publiques. J'en ai tiré une carte : les systèmes qui pourraient la faire tourner, et les processus de chacun. J'ai aussi préparé une roadmap, c'est-à-dire l'ordre dans lequel je les construirais.</p><p>Vu de l'extérieur, je me trompe forcément par endroits. Corrigez, et la roadmap se recalcule. Cette page devient notre référence commune : vos collègues et moi voyons la même carte, à jour.</p>`}</div>
-<div class="qui-suis"><img src="/img/stephane-168.jpg" width="72" height="72" alt="Stéphane Wickra, souriant"><span><b>Stéphane Wickra</b>Je construis avec les équipes les systèmes qui font tourner leur entreprise, avec l'IA.</span></div>
-<ol class="gestes"><li><a href="#ensemble"><b><i>1</i>Regarder</b><span>Les systèmes, et la roadmap que je recommande.</span></a></li>
-<li><a href="#liste"><b><i>2</i>Corriger la carte</b><span>Ajouter, modifier ou supprimer une branche, ${moi ? 'jusqu\'à ce qu\'elle ressemble à la réalité' : 'seul ou avec vos collègues, jusqu\'à ce qu\'elle vous ressemble'}.</span></a></li>
-<li class="v"><a href="#liste"><b><i>3</i>Mettre en vert</b><span>Le besoin, ou le système entier, par lequel commencer. Il passe en tête de la roadmap.</span></a></li></ol></section>
-<section id="idees" class="idees"><div class="lab">Les idées derrière</div>
+<p class="intro">${intro}</p></header>
+<nav aria-label="Sections"><div class="w"><a href="#ensemble">Vue d'ensemble</a><a href="#methode">La méthode</a><a href="#liste">La liste des besoins</a></div></nav>
+<main class="w">
+<section id="ensemble"><div class="lab"><b>01</b>Vue d'ensemble</div><h2 id="titre-carte"></h2>
+<p class="sous ecran">Touchez un système pour voir ses besoins.</p>
+<div class="carte6" id="carte"></div>
+<h3 style="margin-top:28px" id="dabord-t">Par quoi je commencerais</h3>
+<ol class="dabord" id="dabord"></ol>
+${note9}</section>
+<section id="methode"><div class="lab"><b>02</b>La méthode</div><h2>Une demi-journée de formation pour toute l'équipe, puis un besoin à la fois.</h2>
+<p class="sous">${v2 ? 'Chaque besoin est un processus. On le comprend, on le simplifie, on le valide avec ceux qui le vivent. On l\'automatise seulement ensuite, puis on le rode six semaines.' : 'Chaque besoin est construit, rodé six semaines, puis gardé ou coupé selon ses chiffres.'}</p>
+<div class="deux"><div class="enc"><h3>La demi-journée de formation</h3>${formation}
+<p class="note">Comme un équipage d'astronautes : chacun sa spécialité, tous comprennent la capsule.</p></div>
+<div class="pile">${role}
+${effort}</div></div>
+</section>
+<section id="liste"><div class="lab"><b>03</b>À vous</div><h2>Cette liste est-elle la bonne ?</h2>
+<p class="sous">Validez ce qui compte, corrigez, ajoutez ce qui manque, supprimez ce qui ne sert pas. ${partage}</p>
+<div class="outils"><button id="tout" type="button"></button><button id="pdf" type="button">Enregistrer en PDF</button></div>
+<div id="systemes"></div>
+${zone}</section>
+</main>` : `<header class="w"><div class="haut empile"><div class="nom">${E}</div><span>2027 · ${moi ? 'Stéphane Wickra' : `Proposition de Stéphane Wickra${D.destinataire || D.prenom ? ' pour ' + esc(D.destinataire || D.prenom) : ''}`}</span></div></header>
+<nav aria-label="Pages"><div class="w">${Object.entries(PAGES).map(([p, n]) => lien(p, n)).join('')}</div></nav>
+<main class="w">
+<div class="pg" data-pg="accueil">
+<section class="hero" id="accueil"><div><h1 tabindex="-1">${esc(titre)}</h1>
+<p class="promesse">${moi ? 'Je construis pour ma propre activité les systèmes que je propose aux entreprises.' : 'Je construis avec votre équipe les systèmes qui font tourner l\'entreprise, pour lui rendre du temps.'}</p>
+<p class="intro">${intro}</p>
+<div class="fin ecran">${lien('carte', 'Voir la carte des systèmes', 'bt fort')}${lien('methode', 'Comment ça se passe', 'bt')}</div></div>
+<div class="qui-suis"><img src="/img/stephane-168.jpg" width="96" height="96" alt="Stéphane Wickra, souriant"><span><b>Stéphane Wickra</b>L'IA et l'automatisation, au service de toute l'entreprise.</span></div></section>
+<section class="volet" id="pourquoi"><div><div class="lab">Pourquoi</div>
+<h2>Pour que l'entreprise ne repose plus sur la mémoire ou l'énergie de quelques personnes.</h2>
+<p>Construire ce système a longtemps demandé trop de temps. Avec l'IA, quelques personnes peuvent le bâtir, et toute l'équipe le fait vivre.</p>
+<p class="ecran">${lien('idees', 'Les idées derrière', 'bt')}</p></div>
+<blockquote><b>« Le système fait tourner l'entreprise. Les gens font tourner le système. »</b><span>Michael E. Gerber, <span lang="en">The E-Myth Revisited</span>, traduit de l'anglais</span></blockquote></section>
+<section class="volet un" id="comment"><div><div class="lab">Comment</div>
+<h2>Un besoin à la fois, avec ceux qui le vivent.</h2></div>
+<ol class="chemin"><li>Comprendre</li><li>Simplifier</li><li>Valider avec l'équipe</li><li>Automatiser</li><li>Roder six semaines</li></ol>
+<p class="ecran">${lien('methode', 'La méthode en détail', 'bt')}</p></section>
+<section class="volet un" id="quoi"><div><div class="lab">Quoi</div>
+<h2>Une carte, une roadmap, et un premier chantier.</h2>
+<p>${moi ? 'Un état des lieux qui bouge avec mon activité : à chaque changement dans la carte, la roadmap se recalcule.' : `J'ai regardé l'activité de ${E} de l'extérieur, avec des informations publiques. Je me trompe forcément par endroits : corrigez, et la roadmap se recalcule. Vos collègues et moi voyons la même version, à jour.`}</p></div>
+<ul class="portes"><li>${lien('carte', '<b>La carte</b><span id="p-carte"></span>')}</li><li>${lien('roadmap', '<b>La roadmap</b><span id="p-roadmap"></span>')}</li><li>${lien('gain', `<b>Le gain</b><span>${gain ? 'Une première estimation, en temps et en euros, à corriger avec vos chiffres' : 'Du temps rendu, un savoir qui se partage, une équipe plus autonome'}</span>`)}</li></ul></section>
+<section class="volet un" id="decision"><div><div class="lab">À vous</div>
+<h2>${moi ? 'Le but : choisir le prochain chantier.' : 'Le but : choisir ensemble le premier chantier.'}</h2></div>
+<div class="cap" id="cap" aria-live="polite"></div>
+<p class="ecran autre">${moi ? 'Un autre besoin est plus urgent ?' : 'Un autre besoin vous paraît plus urgent ?'} ${lien('carte', 'Le choisir sur la carte')}</p>
+<div class="suivant" id="suivant"></div></section></div>
+<div class="pg" data-pg="idees" hidden><section id="idees" class="idees"><div class="lab">Pourquoi</div>
 <h2>Une idée de 1986, que l'IA met à portée de main.</h2>
-<div class="livre-tete"><div><p>Cette page s'appuie sur l'idée d'un livre : <span lang="en" style="white-space:nowrap">E-Myth</span>, « le mythe de l'entrepreneur ».</p>
+<div class="livre-tete"><div><p>Cette proposition s'appuie sur l'idée d'un livre : <span lang="en" style="white-space:nowrap">E-Myth</span>, « le mythe de l'entrepreneur ».</p>
 <blockquote>« Le système fait tourner l'entreprise. Les gens font tourner le système. »</blockquote>
 <cite>Michael E. Gerber, <span lang="en">The E-Myth Revisited</span>, traduit de l'anglais</cite>
 <p style="margin-top:14px">Le mythe, c'est de croire que bien connaître un métier suffit pour faire tourner une entreprise. Le livre l'explique avec trois rôles, trois étapes et trois gestes.</p></div>
@@ -477,57 +555,56 @@ ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas enco
 <div class="mythe">
 <div class="rang"><div><h3>Trois rôles</h3><p>Chaque dirigeant porte les trois. Le troisième prend souvent toute la place.</p></div>
 <ul class="trois"><li><b>L'entrepreneur</b>voit loin</li><li><b>Le manager</b>met de l'ordre</li><li><b>Le technicien</b>fait le travail</li></ul>
-<p class="ici">Sur cette page : ${gain ? '<a href="#gain">le temps rendu</a>' : 'le temps rendu'} sert à redonner de la place aux deux premiers.</p></div>
+<p class="ici">Ici : ${gain ? lien('gain', 'le temps rendu') : 'le temps rendu'} sert à redonner de la place aux deux premiers.</p></div>
 <div class="rang"><div><h3>Trois étapes</h3><p>Une entreprise grandit, puis sa façon de fonctionner doit grandir aussi.</p></div>
 <ol class="trois monte"><li><b>L'enfance</b>Tout repose sur une personne. Si elle s'arrête, tout s'arrête.</li><li><b>L'adolescence</b>On se fait aider, mais sans système pour transmettre. Le travail revient souvent au dirigeant.</li><li><b>La maturité</b>On sait où l'on va, et le système permet à l'équipe d'y aller.</li></ol>
-<p class="ici">Sur cette page : <a href="#liste">la carte</a> aide à voir quels systèmes manquent pour avancer. À chacun de se situer.</p></div>
+<p class="ici">Ici : ${lien('carte', 'la carte')} aide à voir quels systèmes manquent pour avancer. À chacun de se situer.</p></div>
 <div class="rang"><div><h3>Trois gestes</h3><p>Pour améliorer un système, dans cet ordre, puis recommencer.</p></div>
 <ol class="trois"><li><b>Innover</b>essayer une meilleure façon de faire</li><li><b>Quantifier</b>mesurer si c'est vraiment mieux</li><li><b>Orchestrer</b>en faire la façon normale de travailler, la même à chaque fois</li></ol>
-<p class="ici">Sur cette page : c'est le chemin de <a href="#methode">la méthode</a>. On simplifie, on vérifie avec les chiffres, puis l'automatisation fait toujours la même chose.</p></div></div>
-<p class="note">Rôles, étapes et gestes viennent du livre, résumés avec mes mots. Le lien avec cette page, c'est moi qui le fais.</p>
+<p class="ici">Ici : c'est le chemin de ${lien('methode', 'la méthode')}. On simplifie, on vérifie avec les chiffres, puis l'automatisation fait toujours la même chose.</p></div></div>
+<p class="note">Rôles, étapes et gestes viennent du livre, résumés avec mes mots. Le lien avec cette proposition, c'est moi qui le fais.</p>
 <div class="pensees"><div><h3>Ce que j'en retiens</h3><p>Il faut du temps pour travailler <b>sur</b> l'entreprise, et pas seulement <b>dans</b> l'entreprise. Le résultat ne dépend alors plus de la mémoire ou de l'énergie de quelques personnes.</p></div>
 <div><h3>Ce que l'IA change</h3><p>Longtemps, c'est resté un idéal : il fallait bâtir le système tout en faisant tourner l'entreprise. Avec l'IA, quelques personnes peuvent le construire, et toute l'équipe le fait vivre.</p></div></div>
 <h3 class="gt">Deux autres idées qui me guident</h3>
 <div class="autres"><div><h4>L'équipage d'astronautes</h4><p>Dans une capsule spatiale, chacun a sa spécialité, mais tous connaissent la capsule. Pour moi, la capsule, c'est l'entreprise : des processus clairs, des données bien rangées, et une équipe où chacun peut agir sur le système dans lequel il travaille.</p></div>
-<div><h4>Le temps rendu va vers l'humain</h4><p>Chez IKEA, un assistant IA a traité près de la moitié des demandes arrivées aux centres d'appels. Le groupe dit avoir formé, depuis 2021, 8 500 conseillers à la décoration d'intérieur : le temps rendu est allé vers le conseil. <a href="https://www.rte.ie/news/business/2023/0613/1388839-ikea-to-hand-more-customers-queries-to-ai-bot-billie" target="_blank" rel="noopener noreferrer">Source : RTÉ, juin 2023</a>. IKEA n'a aucun lien avec cette page.</p></div></div></section>`}
-<section id="ensemble"><div class="lab"><b>01</b>Vue d'ensemble</div><h2 id="titre-carte"></h2>${fil('D\'abord, voir le système en entier.')}
-${D.figee ? '' : `<blockquote class="vrai"><b>« Le vrai produit d'une entreprise, c'est l'entreprise elle-même. »</b><span>Michael E. Gerber, <span lang="en">The E-Myth Revisited</span>, traduit de l'anglais. Pour un entrepreneur, ce qu'on construit, c'est l'ensemble. ${moi ? 'Voici le mien, système par système.' : 'Voici le vôtre, système par système.'}</span></blockquote>`}
-<p class="sous ecran">Touchez un système pour voir ses besoins.</p>
-<div class="carte6" id="carte"></div>
-<h3 style="margin-top:28px" id="dabord-t">Par quoi je commencerais</h3>
-<ol class="dabord" id="dabord"></ol>
-<p class="note">Note sur 9 : la valeur du besoin multipliée par la facilité à le construire. C'est une première estimation${moi ? '' : ', faite de l\'extérieur, à revoir ensemble'}.</p></section>
-<section id="methode"><div class="lab"><b>02</b>La méthode</div><h2>${D.figee ? 'Une demi-journée de formation pour toute l\'équipe, puis un besoin à la fois.' : 'Comprendre d\'abord. Automatiser ensuite.'}</h2>${fil('Ensuite, le construire avec ceux qui le feront vivre.')}
-${D.figee ? `<p class="sous">${v2 ? 'Chaque besoin est un processus. On le comprend, on le simplifie, on le valide avec ceux qui le vivent. On l\'automatise seulement ensuite, puis on le rode six semaines.' : 'Chaque besoin est construit, rodé six semaines, puis gardé ou coupé selon ses chiffres.'}</p>` : `<p class="sous">Un besoin, c'est un processus : une chose que l'équipe fait déjà, ou devrait faire. Chacun passe par les cinq mêmes étapes, dans cet ordre.</p>
+<div><h4>Le temps rendu va vers l'humain</h4><p>Chez IKEA, un assistant IA a traité près de la moitié des demandes arrivées aux centres d'appels. Le groupe dit avoir formé, depuis 2021, 8 500 conseillers à la décoration d'intérieur : le temps rendu est allé vers le conseil. <a href="https://www.rte.ie/news/business/2023/0613/1388839-ikea-to-hand-more-customers-queries-to-ai-bot-billie" target="_blank" rel="noopener noreferrer">Source : RTÉ, juin 2023</a>. IKEA n'a aucun lien avec cette page.</p></div></div></section>${suite('methode', 'La méthode')}</div>
+<div class="pg" data-pg="methode" hidden><section id="methode"><div class="lab">Comment</div><h2>Comprendre d'abord. Automatiser ensuite.</h2>${fil('Construire le système avec ceux qui le feront vivre.')}
+<p class="sous">Un besoin, c'est un processus : une chose que l'équipe fait déjà, ou devrait faire. Chacun passe par les cinq mêmes étapes, dans cet ordre.</p>
 <ol class="cinq"><li><b>Comprendre</b>Qui le fait aujourd'hui, avec quoi, et où ça bloque.</li><li><b>Simplifier</b>On enlève ce qui ne sert plus, avant de choisir un outil.</li><li><b>Valider</b>Ceux qui le vivent confirment que c'est bien la réalité.</li><li class="plus-tard"><b>Automatiser</b>Au maximum, mais seulement maintenant.</li><li class="plus-tard"><b>Roder</b>Six semaines d'usage réel, puis on garde ou on coupe, chiffres à l'appui.</li></ol>
-<p class="note">Corriger la carte de cette page, c'est déjà commencer : comprendre, puis valider avec la réalité.</p>`}
-<div class="deux"><div class="enc"><h3>${D.figee ? 'La demi-journée de formation' : 'Avant de commencer : une demi-journée de formation, pour toute l\'équipe'}</h3><ol class="etapes">
-<li><b>Données, processus, interface</b> avant les outils. Un CRM, c'est d'abord des contacts, des entreprises, des affaires.</li>
-<li><b>Modéliser la donnée</b> : quels registres, quels champs, quels liens.</li>
-<li><b>Créer, lire, mettre à jour, archiver</b> : les quatre gestes sur une donnée.</li>
-<li><b>Les diagrammes de flux</b> : déclencheur, qui fait quoi, ce qui en sort.</li>
-<li><b>Une bonne automatisation</b> : donnée propre, journal lisible, deux indicateurs, une personne qui surveille.</li></ol>${D.figee ? '\n<p class="note">Comme un équipage d\'astronautes : chacun sa spécialité, tous comprennent la capsule.</p>' : ''}</div>
-<div class="pile"><div class="enc role"><h3>Mon rôle</h3><ol class="etapes">
-<li>${v2 ? '<b>Comprendre et simplifier chaque processus</b>, le valider avec l\'équipe, puis le construire.' : '<b>Cadrer et créer chaque besoin</b> : données, flux, interface, jusqu\'au rodage.'}</li>
-<li><b>M'assurer que l'équipe comprend</b> son fonctionnement et sait le faire vivre.</li>
-<li><b>Sortir de la boucle</b> une fois l'équipe autonome.</li></ol></div>
-<div class="enc"><h3>L'effort : quatre critères, de 0 à 3</h3><div class="crit">
-<div><i class="lettre g3" style="font-style:normal">O</i><b>Outils</b><span>de deux outils reliés à plus de trois</span></div>
-<div><i class="lettre g3" style="font-style:normal">D</i><b>Données</b><span>de quelques champs à plusieurs registres</span></div>
-<div><i class="lettre g3" style="font-style:normal">J</i><b>Jugement IA</b><span>de l'IA qui suggère à l'IA qui décide</span></div>
-<div><i class="lettre g3" style="font-style:normal">S</i><b>Sortie</b><span>du brouillon validé aux envois en volume</span></div></div>
-<div class="jours"><div><b>2 jours</b>0 à 3 points</div><div><b>4 jours</b>4 à 6 points</div><div><b>8 jours</b>7 points et plus</div></div></div></div></div>
-${D.figee ? '' : `<div class="enc large" id="roadmap"><h3>La roadmap : pendant qu'un besoin se rode, on construit le suivant</h3>
-<div class="ia vivante"><div><h4>Avant : une roadmap figée</h4><p>Décidée une fois, suivie jusqu'au bout, même quand la réalité a changé.</p></div><div class="v"><h4>Maintenant : une roadmap vivante</h4><p>À chaque pas, on vérifie que le suivant est le bon. Une meilleure idée arrive trois jours plus tard ? Elle entre dans la carte et l'ordre se recalcule. Rien ne se perd, le système garde tout.</p></div></div>
+<p class="note">Corriger ${lien('carte', 'la carte')}, c'est déjà commencer : comprendre, puis valider avec la réalité.</p>
+<div class="deux"><div class="enc"><h3>Avant de commencer : une demi-journée de formation, pour toute l'équipe</h3>${formation}</div>
+<div class="pile">${role}</div></div>
+<div class="enc large"><h3>Une façon de travailler : avec l'IA, sur un système commun</h3><div class="ia">
+<div class="socle"><h4>D'abord, le système</h4><p>Les mêmes données et les mêmes règles pour tous. Sans lui, on ne peut pas coordonner une équipe, ni une IA.</p></div>
+<div><h4>On travaille avec l'IA</h4><p class="qd">À l'écrit ou à l'oral, comme avec un assistant</p><p>Elle fait, votre équipe supervise et corrige en direct. On reste souple.</p><p>Par exemple : préparer un rendez-vous important.</p></div>
+<div><h4>Puis on cristallise</h4><p class="qd">Quand le processus est clair</p><p>Il devient une automatisation, qui fait toujours la même tâche. Parfois sans IA : une simple suite d'instructions suffit.</p><p>Par exemple : trier les demandes reçues.</p></div></div></div></section>${suite('carte', 'La carte')}</div>
+<div class="pg" data-pg="carte" hidden><section id="liste"><div class="lab">Quoi</div><h2 id="titre-carte"></h2>${fil('Un système ne vaut que s\'il colle à la réalité du terrain.')}
+<blockquote class="vrai"><b>« Le vrai produit d'une entreprise, c'est l'entreprise elle-même. »</b><span>Michael E. Gerber, <span lang="en">The E-Myth Revisited</span>, traduit de l'anglais. Pour un entrepreneur, ce qu'on construit, c'est l'ensemble. ${moi ? 'Voici le mien, système par système.' : 'Voici le vôtre, système par système.'}</span></blockquote>
+<ol class="gestes ecran"><li><div><b><i>1</i>Regarder</b><span>Touchez une branche pour l'ouvrir.</span></div></li>
+<li><div><b><i>2</i>Corriger</b><span>Ajoutez ce qui manque, changez ou supprimez le reste${moi ? '' : ', seul ou avec vos collègues'}.</span></div></li>
+<li class="v"><div><b><i>3</i>Mettre en vert</b><span>Le besoin, ou le système entier, par lequel commencer.</span></div></li></ol>
+<div class="cap ecran" id="cap-carte"></div>
+<div class="outils"><button id="tout" type="button"></button><button id="pdf" type="button">Tout enregistrer en PDF</button></div>
+<div class="mmz" id="mmz"><div class="mm" id="mm"></div><div class="fiche" id="fiche" role="dialog" tabindex="-1" hidden></div></div>
+<p class="lgd"><span><i class="lv"></i>choisi en premier</span><span><i class="lr"></i>recommandé en premier</span><span><i class="n9">9</i>par où commencer</span><span><i class="n6">6</i>ensuite</span><span><i class="g0">3</i>plus tard</span><span>Note sur 9 : valeur × facilité</span></p>
+<p class="sous ecran">${partage}</p>
+<div class="papier" id="papier" aria-hidden="true"></div>
+<h3 class="gt">Le but de chaque système</h3>
+<div class="carte6" id="carte"></div>
+<div class="note-effort">${effort}</div>
+${zone}</section>${suite('roadmap', 'La roadmap')}</div>
+<div class="pg" data-pg="roadmap" hidden><section id="roadmap"><div class="lab">Quoi</div><h2>Pendant qu'un besoin se rode, on construit le suivant.</h2>
+<h3 class="gt" id="dabord-t"></h3>
+<ol class="dabord" id="dabord"></ol>
+${note9}
+<div class="enc large"><div class="ia vivante"><div><h4>Avant : une roadmap figée</h4><p>Décidée une fois, suivie jusqu'au bout, même quand la réalité a changé.</p></div><div class="v"><h4>Maintenant : une roadmap vivante</h4><p>À chaque pas, on vérifie que le suivant est le bon. Une meilleure idée arrive trois jours plus tard ? Elle entre dans la carte et l'ordre se recalcule. Rien ne se perd, le système garde tout.</p></div></div>
 <p id="plan-intro"></p>
 <div id="plan"></div>
 <div class="cles"><span><i class="form"></i>Formation, une demi-journée</span><span><i class="fait"></i>Construction</span><span><i class="rode"></i>Rodage, six semaines</span><span><i class="arret"></i>Pause</span></div>
 <p class="note" id="plan-note"></p></div>
-<div class="enc large"><h3>Une façon de travailler : avec l'IA, sur un système commun</h3><div class="ia">
-<div class="socle"><h4>D'abord, le système</h4><p>Les mêmes données et les mêmes règles pour tous. Sans lui, on ne peut pas coordonner une équipe, ni une IA.</p></div>
-<div><h4>On travaille avec l'IA</h4><p class="qd">À l'écrit ou à l'oral, comme avec un assistant</p><p>Elle fait, votre équipe supervise et corrige en direct. On reste souple.</p><p>Par exemple : préparer un rendez-vous important.</p></div>
-<div><h4>Puis on cristallise</h4><p class="qd">Quand le processus est clair</p><p>Il devient une automatisation, qui fait toujours la même tâche. Parfois sans IA : une simple suite d'instructions suffit.</p><p>Par exemple : trier les demandes reçues.</p></div></div></div>`}</section>
-${D.figee ? '' : `<section id="gain"><div class="lab"><b>03</b>Le gain</div>${gain ? `<h2>Ce que ces systèmes pourraient rapporter, en première estimation.</h2>${fil('Le but : rendre du temps à l\'équipe.')}
+<p class="note" id="plan-ecart"></p>
+</section>${suite('gain', 'Le gain')}</div>
+<div class="pg" data-pg="gain" hidden><section id="gain"><div class="lab">Quoi</div>${gain ? `<h2>Ce que ces systèmes pourraient rapporter, en première estimation.</h2>${fil('Le but : rendre du temps à l\'équipe.')}
 <p class="sous" id="g-intro"></p>
 <h3 class="gt">Ce qui se chiffre : des euros et du temps</h3>
 <div id="g-corps"><div class="cou" id="couts" hidden></div><div class="deuxniv" id="niv"></div><div class="mo" id="mo"></div><div class="lev" id="lev"></div>
@@ -535,17 +612,8 @@ ${D.figee ? '' : `<section id="gain"><div class="lab"><b>03</b>Le gain</div>${ga
 <p class="note">C'est un ordre de grandeur, pas une promesse. Ces chiffres de départ s'ajustent au fil de la mission, avec ce qu'on mesure chez vous. Vous pouvez déjà les corriger : vos corrections restent dans ce navigateur, je ne les reçois pas. <button type="button" class="ecran" id="g-depart" style="min-height:36px;padding:6px 13px;font-size:14px">Remettre les chiffres de départ</button></p>
 <h3 class="gt">Ce qui ne se chiffre pas, et qui compte autant</h3>` : `<h2>Ce que ces systèmes pourraient vous apporter.</h2>${fil('Le but : rendre du temps à l\'équipe.')}
 <p class="sous">Sans vos chiffres, je préfère ne pas inventer de montant : on l'estimera ensemble. Voici ce qui ne se chiffre pas, et qui compte autant.</p>`}
-<div class="nc"><div><h4>Une autre façon de travailler</h4><p>L'équipe travaille avec l'IA et supervise, au lieu de saisir, copier et relancer.</p></div><div><h4>Un savoir qui reste et se partage</h4><p>Ce que l'un ajoute au système sert aux autres. Le savoir reste dans l'entreprise, et un nouvel arrivant trouve ses réponses plus vite.</p></div><div><h4>Une équipe plus autonome</h4><p>Chacun comprend le système dans lequel il agit, et peut le faire évoluer.</p></div></div></section>`}
-<section id="liste"><div class="lab"><b>${D.figee ? '03' : '04'}</b>À vous</div><h2>${enCarte ? 'Par quelle branche commencer ?' : 'Cette liste est-elle la bonne ?'}</h2>${fil('Un système ne vaut que s\'il colle à la réalité du terrain.')}
-<p class="sous">${enCarte ? 'Voici l\'état des lieux, en direct. Touchez une branche pour l\'ouvrir : corrigez, ajoutez ce qui manque, supprimez ce qui ne sert pas. Puis <b>mettez en vert</b> le besoin ou le système à traiter en premier.' : 'Validez ce qui compte, corrigez, ajoutez ce qui manque, supprimez ce qui ne sert pas.'} Vos choix s'enregistrent tout seuls : vos collègues qui ont leur propre lien les voient, et moi aussi. Pour en faire venir un, touchez « Inviter un collègue ».</p>
-${enCarte ? '<div class="cap" id="cap" aria-live="polite"></div>' : ''}
-<div class="outils"><button id="tout" type="button"></button><button id="pdf" type="button">Enregistrer en PDF</button></div>
-${enCarte ? `<div class="mmz" id="mmz"><div class="mm" id="mm"></div><div class="fiche" id="fiche" role="dialog" tabindex="-1" hidden></div></div>
-<p class="lgd"><span><i class="lv"></i>choisi en premier</span><span><i class="lr"></i>recommandé en premier</span><span><i class="n9">9</i>par où commencer</span><span><i class="n6">6</i>ensuite</span><span><i class="g0">3</i>plus tard</span><span>Note sur 9 : valeur × facilité</span></p>
-<div class="papier" id="papier" aria-hidden="true"></div>
-<div class="suivant" id="suivant"></div>` : '<div id="systemes"></div>'}
-<div class="zone"><div><h3>Revenir à la version envoyée par Stéphane</h3><p id="zone-texte"></p></div><button id="origine" type="button">Tout effacer et revenir au départ…</button></div></section>
-</main>
+<div class="nc"><div><h4>Une autre façon de travailler</h4><p>L'équipe travaille avec l'IA et supervise, au lieu de saisir, copier et relancer.</p></div><div><h4>Un savoir qui reste et se partage</h4><p>Ce que l'un ajoute au système sert aux autres. Le savoir reste dans l'entreprise, et un nouvel arrivant trouve ses réponses plus vite.</p></div><div><h4>Une équipe plus autonome</h4><p>Chacun comprend le système dans lequel il agit, et peut le faire évoluer.</p></div></div></section>${suite('accueil', 'Choisir le premier chantier', 'decision')}</div>
+</main>`}
 <footer class="w"><span class="sig"><i></i><span><b>Stéphane Wickra</b> · <a href="https://wickra.pro">wickra.pro</a> · <a href="mailto:${MAIL}">${MAIL}</a></span></span><span>${moi ? '' : `Proposition indépendante, préparée à partir d'informations publiques sur ${E}. `}Cette page n'est pas référencée ; toute personne à qui vous transmettez votre lien peut l'ouvrir. <span class="ecran">${D.interne ? 'Vos visites depuis ce navigateur ne sont pas comptées.' : 'Stéphane voit si vous avez ouvert et parcouru cette page, et combien de temps, sans cookie ni outil tiers.'}</span></span></footer>
 <div class="barre"><div class="w"><div class="cpt" id="cpt" aria-live="polite"></div><button id="inviter" type="button">Inviter un collègue</button><button class="fort" id="envoyer" type="button">Prévenir Stéphane</button></div></div>
 <div class="avis" id="avis" hidden><span></span><button id="annuler" type="button">Annuler</button></div>
@@ -665,6 +733,24 @@ function creer(lettre, plus) {
   if (plus.s) plies.delete(plus.s);
   afficher(); montrerFiche(); $('#fiche .e-n').focus({ preventScroll: true });
 }
+const enHaut = y => scrollTo({ top: y, behavior: 'instant' });
+function montrerPage(p) {
+  page = p;
+  document.querySelectorAll('.pg').forEach(x => { x.hidden = x.dataset.pg !== p; });
+  document.querySelectorAll('nav a').forEach(l => { const ici = l.dataset.p === p, m = l.parentElement; l.classList.toggle('ici', ici); if (ici) { l.setAttribute('aria-current', 'page'); m.scrollTo({ left: l.offsetLeft - m.offsetLeft - (m.clientWidth - l.offsetWidth) / 2 }); } else l.removeAttribute('aria-current'); });
+  document.title = p === 'accueil' ? titrePage : `${PAGES[p]} · ${titrePage}`;
+  majBouton();
+}
+function aller(p, vers) {
+  if (choisi) refermer();
+  if (p !== page) {
+    try { history.replaceState({ ...history.state, y: scrollY }, ''); history.pushState({}, '', adresse(p)); } catch { /* aperçu */ }
+    const etait = zoom; zoom = null; montrerPage(p); if (etait) afficher();
+  }
+  enHaut(0);
+  if (vers) return $('#' + vers).scrollIntoView({ behavior: 'instant' });
+  const t = $(`[data-pg="${p}"] :is(h1,h2)`); t.tabIndex = -1; t.focus({ preventScroll: true }); // le lecteur d'écran annonce la nouvelle page
+}
 /* Au téléphone, ouvrir un système compte comme une page : le geste « retour » ramène à la carte entière. */
 function zoomer(k) { try { history[zoom ? 'replaceState' : 'pushState']({ z: k }, ''); } catch { /* aperçu */ } zoom = k; choisi = null; afficher(); $('#mmz').scrollIntoView(); }
 function dezoomer() { if (choisi) refermer(); zoom = null; afficher(); try { if (history.state?.z) history.back(); } catch { /* aperçu */ } $('#mmz').scrollIntoView(); }
@@ -684,25 +770,31 @@ function brancherCarte() {
     agir(b);
   };
   $('#mm').onclick = clic; $('#fiche').onclick = clic;
-  $('#cap').onclick = e => { const b = e.target.closest('[data-vert]'); if (b) mettreEnVert(b.dataset.vert); };
+  $('#cap').onclick = $('#cap-carte').onclick = e => { const b = e.target.closest('[data-vert]'); if (b) mettreEnVert(b.dataset.vert); };
   $('#suivant').onclick = e => { if (e.target.closest('[data-prevenir]')) prevenir(); };
-  document.addEventListener('click', e => { const l = e.target.closest('main a[href^="#"]'); if (l) { e.preventDefault(); $(l.hash).scrollIntoView(); } });
+  document.addEventListener('click', e => { const l = e.target.closest('a[data-p]'); if (!l || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); aller(l.dataset.p, l.dataset.vers); });
   $('#fiche').onkeydown = e => {
     if (e.key === 'Escape') { const k = choisi; e.stopPropagation(); refermer(false); $(`#mm [data-k="${k}"]`)?.focus({ preventScroll: true }); }
     if (e.key === 'Enter' && e.target.matches('.e-n') && !e.isComposing) { e.preventDefault(); $('#fiche [data-a="save"]').click(); }
   };
   document.addEventListener('pointerdown', e => { if (choisi && !e.target.closest('#fiche,#mm button,.avis,dialog')) refermer(); });
-  addEventListener('popstate', e => { zoom = e.state?.z || null; if (choisi) refermer(); else afficher(); });
+  history.scrollRestoration = 'manual'; // chaque page retrouve sa hauteur ci-dessous
+  addEventListener('popstate', e => {
+    const p = lirePage(), change = p !== page;
+    zoom = e.state?.z || null; if (change) montrerPage(p); if (choisi) refermer(); else afficher();
+    if (change) enHaut(e.state?.y || 0); else if (page === 'carte') $('#mmz').scrollIntoView();
+  });
   petit.addEventListener('change', () => afficher());
   new ResizeObserver(() => { tracer($('#mm')); placer(); }).observe($('#mm'));
   document.fonts?.ready.then(() => { tracer($('#mm')); placer(); });
   /* PDF : la carte entière sur une page, puis le détail de chaque besoin. */
   addEventListener('beforeprint', () => {
+    document.querySelectorAll('.pg').forEach(x => { x.hidden = false; }); // le PDF réunit toutes les pages
     const p = $('#papier'); p.className = 'papier pret';
     p.innerHTML = `<div class="mm">${carteHTML(true)}</div>${systemes().map(s => `<div class="sys o"><button type="button"><h3>${esc(s.n)}</h3><span class="q">${pl(vivants(s.k).length, 'besoin')}</span><small>${esc(s.but)}</small></button><div class="bes">${items.filter(x => estBesoin(x) && x.s === s.k).sort(trier).map(x => besoinHTML(x, true)).join('')}</div></div>`).join('')}`;
     espaces(p); tracer($('.mm', p));
   });
-  addEventListener('afterprint', () => { $('#papier').className = 'papier'; $('#papier').innerHTML = ''; });
+  addEventListener('afterprint', () => { $('#papier').className = 'papier'; $('#papier').innerHTML = ''; montrerPage(page); });
 }
 /* ---------- Le planning : tous les besoins, placés semaine par semaine ----------
    Une semaine par besoin, deux au-delà de cinq jours, puis six semaines de rodage pendant
@@ -733,7 +825,7 @@ const semainesDe = x => jours(x) > 5 ? 2 : 1;
 function planifier() {
   const l = ordonner(), semaines = [], debut = premierLundi();
   conseil = l[0]?.x.id || null;
-  if (!l.length) { $('#plan-intro').textContent = 'La roadmap se remplit avec les besoins de la carte.'; $('#plan').innerHTML = $('#plan-note').textContent = ''; $('#cap').innerHTML = ''; $('#suivant').hidden = true; return; }
+  if (!l.length) { $('#plan-intro').textContent = 'La roadmap se remplit avec les besoins de la carte.'; $('#plan').innerHTML = $('#plan-note').textContent = ''; $('#cap').innerHTML = $('#cap-carte').innerHTML = $('#plan-ecart').textContent = ''; $('#p-roadmap').textContent = 'À remplir avec les besoins de la carte'; $('#suivant').hidden = true; return; }
   const semaine = i => { while (semaines.length <= i) { let d = semaines.length ? plusJours(semaines.at(-1), 7) : debut; while (enPause(d)) d = plusJours(d, 7); semaines.push(d); } return semaines[i]; };
   let i = 0;
   for (const b of l) { b.du = semaine(i); i += semainesDe(b.x); b.au = semaine(i - 1); b.fin = semaine(i - 1 + RODAGE); b.rode = semaine(i); }
@@ -747,7 +839,7 @@ function planifier() {
   $('#plan-intro').innerHTML = `<span>Si on faisait tout ce qu'il y a dans la carte</span><b>environ ${duree || '1 mois'}</b><span>${pl(l.length, 'besoin')} à construire${continus.length ? ` et ${continus.length} au fil de l'eau` : ''}, soit ${pl(i, 'semaine')} de construction, plus six semaines de rodage du dernier. Du ${leJour(debut)} ${debut.getFullYear()} au ${leJour(bout)} ${bout.getFullYear()}, pauses comprises. Chaque besoin retiré raccourcit d'autant.</span>`;
   $('#plan').innerHTML = cles.map((k, n) => trimestre(k, trims.get(k), l, n === 0 ? debut : null, n === cles.length - 1 ? dernier : null)).join('');
   $('#plan-note').innerHTML = `Le départ est supposé : s'il bouge, toute la roadmap se décale avec lui. Une pause de deux semaines est prévue en août et à Noël. ${continus.length ? `${liste(continus)} ${continus.length > 1 ? 'se font' : 'se fait'} au fil de l'eau, avec chaque besoin. ` : ''}Dans l'ordre : la branche que vous mettez en vert, puis ce que vous validez, puis ce qui est propre à votre activité, puis les besoins les mieux notés. Changez la carte, la roadmap se recalcule.`;
-  dessinerCap(l, i, duree || '1 mois', debut, bout);
+  dessinerCap(l, i, duree || '1 mois');
 }
 /* Les deux vues, à côté de la carte : la branche par où commencer, et toute la roadmap. */
 /* Le budget du seul chantier choisi, à côté de son gain. Jamais le total de la carte.
@@ -763,10 +855,10 @@ function gainDuBesoin(it) {
 function budgetHTML(x, avant) {
   if (!D.prix_semaine || !x) return '';
   const j = jours(x), n = semainesDe(x), g = gainDuBesoin(x), de = `« ${esc(x.n)} »`;
-  return `<div class="prix"><span class="et2">${premier?.sys ? `Un système se construit besoin par besoin. Pour le premier, ${de} :` : premier ? 'Ce que ce chantier représente' : `Ce que représenterait ce chantier, ${de}`}</span><div class="fx"><div><b>${j ? pl(n, 'semaine') : 'À préciser'}</b>${j ? `de l'échange à la prise en main par l'équipe, dont ${pl(j, 'jour')} de construction` : 'la durée se décide ensemble'}</div><div><b>${j ? fr(D.prix_semaine * n) + ' €' : 'À estimer'}</b>${j ? 'de budget estimé, à affiner après nos 30 minutes d\'échange' : 'le budget dépend de la durée, on en parle 30 minutes'}</div><div><b>${g ? 'environ ' + euros(g.v) : 'Gain à chiffrer'}</b>${g ? `${esc(g.dit)}. Estimation, <a href="#gain">à corriger ici</a>` : 'avec vos chiffres, pendant l\'échange'}</div></div>
+  return `<div class="prix"><span class="et2">${premier?.sys ? `Un système se construit besoin par besoin. Pour le premier, ${de} :` : premier ? 'Ce que ce chantier représente' : `Ce que représenterait ce chantier, ${de}`}</span><div class="fx"><div><b>${j ? pl(n, 'semaine') : 'À préciser'}</b>${j ? `de l'échange à la prise en main par l'équipe, dont ${pl(j, 'jour')} de construction` : 'la durée se décide ensemble'}</div><div><b>${j ? fr(D.prix_semaine * n) + ' €' : 'À estimer'}</b>${j ? 'de budget estimé, à affiner après nos 30 minutes d\'échange' : 'le budget dépend de la durée, on en parle 30 minutes'}</div><div><b>${g ? 'environ ' + euros(g.v) : 'Gain à chiffrer'}</b>${g ? `${esc(g.dit)}. Estimation, ${lien('gain', 'à corriger ici')}` : 'avec vos chiffres, pendant l\'échange'}</div></div>
 <p class="tenu">Le budget est calculé sur le nombre de jours estimé. Si ça prend plus longtemps, le prix ne change pas : je vais au bout du plan validé ensemble, jusqu'à ce que tout tourne.</p>${avant ? `<p class="bs">Ce budget ne comprend pas ${avant}, à faire juste avant.</p>` : ''}</div>`;
 }
-function dessinerCap(l, semaines, duree, debut, bout) {
+function dessinerCap(l, semaines, duree) {
   const moi = D.entreprise === 'Wickra';
   const envoyees = D.contenu.besoins.filter(b => b.g).reduce((a, b) => a + semainesDe(b), 0), ecart = semaines - envoyees;
   const vise = premier && !premier.sys ? l.find(b => b.x.id === premier.k) : premier ? l.find(b => b.x.s === premier.k) : l[0], x = vise?.x, avantLui = vise && l.slice(0, l.indexOf(vise)).map(b => `« ${esc(b.x.n)} »`);
@@ -774,8 +866,12 @@ function dessinerCap(l, semaines, duree, debut, bout) {
   const duBesoin = b => `${esc(nomSys(b.x.s))}, ${jours(b.x) ? pl(jours(b.x), 'jour') + ' de construction' : 'durée à préciser ensemble'}`;
   const detail = premier?.sys ? `${pl(combien, 'besoin')}, en commençant par « ${esc(x?.n)} ».` : x ? duBesoin(vise) + '.' : 'Se construit au fil de l\'eau, avec chaque besoin.';
   const signe = premier ? `Choisi par ${premier.moi ? 'vous' : esc(premier.par || 'un collègue')}. ` : '';
-  $('#cap').innerHTML = `<div class="local ${premier ? 'pris' : ''}"><span class="et2"><i></i>${premier ? 'En vert : on commence par là' : 'Ma recommandation pour commencer'}</span><b class="nm">${nom}</b><p>${signe}${detail}${!premier && x.p ? ' ' + esc(x.p) : ''}${avantLui?.length ? ` Juste avant, il faut ${liste(avantLui)}.` : ''}</p><div class="fin"><button type="button" class="vert" data-vert="${esc(premier ? premier.k : x.id)}">${premier ? 'Retirer le vert' : 'Commencer par là'}</button>${premier ? '<a class="bt" href="#suivant">Voir la suite</a>' : ''}</div></div>
-<div><span class="et2">Toute la roadmap</span><b class="nm">environ ${duree}</b><p>${pl(l.length, 'besoin')}, du ${leJour(debut)} ${debut.getFullYear()} au ${leJour(bout)} ${bout.getFullYear()}.${ecart ? ` ${pl(Math.abs(ecart), 'semaine')} de construction en ${ecart > 0 ? 'plus' : 'moins'} par rapport à ma recommandation.` : ''}</p><div class="fin"><a class="bt" href="#roadmap">Voir la roadmap</a></div></div>${budgetHTML(x, avantLui?.length ? liste(avantLui) : '')}`;
+  const local = fin => `<div class="local ${premier ? 'pris' : ''}"><span class="et2"><i></i>${premier ? 'En vert : on commence par là' : 'Ma recommandation pour commencer'}</span><b class="nm">${nom}</b><p>${signe}${detail}${!premier && x.p ? ' ' + esc(x.p) : ''}${avantLui?.length ? ` Juste avant, il faut ${liste(avantLui)}.` : ''}</p><div class="fin"><button type="button" class="vert" data-vert="${esc(premier ? premier.k : x.id)}">${premier ? 'Retirer le vert' : 'Commencer par là'}</button>${fin}</div></div>`;
+  $('#cap').innerHTML = local('') + budgetHTML(x, avantLui?.length ? liste(avantLui) : '');
+  $('#cap-carte').innerHTML = local(lien('accueil', D.prix_semaine ? 'Voir le budget et la suite' : 'Voir la suite', 'bt', 'decision'));
+  $('#p-carte').textContent = `${pl(systemes().length, 'système')} et les processus qui font tourner chacun`;
+  $('#p-roadmap').textContent = `L'ordre que je recommande, un besoin après l'autre : environ ${duree} si on faisait tout`;
+  $('#plan-ecart').textContent = ecart ? `${pl(Math.abs(ecart), 'semaine')} de construction en ${ecart > 0 ? 'plus' : 'moins'} par rapport à ma recommandation.` : '';
   const s = $('#suivant'), b1 = l[0]; s.hidden = false;
   s.innerHTML = `<h3>${premier ? `Le premier chantier : ${nom}. Et ensuite ?` : 'Et une fois le premier chantier choisi ?'}</h3><p>${moi ? 'La même suite que pour une entreprise :' : 'On ne lance rien à l\'aveugle. Voici ce qui se passe entre votre choix et la construction :'}</p>
 <ol class="temps"><li><b>On en parle 30 minutes</b>ce que vous voulez exactement, et comment ça se passe aujourd'hui</li><li><b>Je propose un plan</b>simple, avec ce qui change pour chacun</li><li><b>Vous validez le plan</b>ou on le corrige ensemble</li><li><b>Je le construis</b>avec les personnes concernées, puis chacun sait quoi faire</li></ol>
@@ -1000,7 +1096,7 @@ function recalculer() {
   $('#g-part').textContent = [!temps ? '' : reste ? `Dont ${euros(rendu)} de temps rendu et ${euros(reste)} de missions placées plus vite, avec d'autres personnes.` : 'C\'est la valeur du temps rendu, pas de l\'argent encaissé.', p == null ? '' : `Soit ${(Math.round(p * 1000) / 10).toLocaleString('fr-FR')} % du chiffre d'affaires.`].filter(Boolean).join(' ');
   const mois = part(fois(b, 12), total);
   $('#g-retour').textContent = total == null ? 'Le retour s\'affiche dès qu\'un des gains est chiffré.' : b ? `Pour 1 € investi, environ ${(Math.round(10 * total / b) / 10).toLocaleString('fr-FR')} € de gain la première année. Remboursé en ${mois < 1 ? 'moins d\'un mois' : Math.ceil(mois) + ' mois'}.` : `À ce niveau de gain, le projet se rembourserait en un an tant qu'il coûte moins de ${euros(total)}, temps de l'équipe compris.`;
-  if (D.prix_semaine) $('#g-prix').innerHTML = 'Ce gain réunit plusieurs besoins de la carte. <a href="#cap">Voir le budget du premier chantier</a>, seul.';
+  if (D.prix_semaine) $('#g-prix').innerHTML = 'Ce gain réunit plusieurs besoins de la carte. ' + lien('accueil', 'Voir le budget du premier chantier', '', 'decision') + ', seul.';
   const ex = $('#mo [data-g="experts"]'); if (ex && ex !== document.activeElement && !('experts' in tapes)) ex.value = fr(G('experts') ?? 0);
   dessinerCouts();
   $('#g-depart').hidden = !Object.keys(tapes).length;
@@ -1122,9 +1218,9 @@ function brancher() {
   const maj = () => { $('#resume').textContent = resume() || 'Aucun choix pour le moment : laissez simplement un mot.'; $('#go').disabled = !resume(); };
   prevenir = () => { if (enCarte) { $('#de-t').textContent = premier ? 'Dire à Stéphane par où commencer' : 'Écrire à Stéphane'; $('#de-p').textContent = premier ? `Vous voulez commencer par : ${premier.n}.` : 'Vous n\'avez pas encore mis de branche en vert. Un mot suffit.'; } $('#de-form').hidden = false; $('#de-ok').hidden = true; $('#de-err').textContent = ''; maj(); dE.showModal(); };
   // Un seul bouton fort à la fois : aller choisir, puis prévenir.
-  const aChoisir = () => enCarte && !premier && $('#liste').getBoundingClientRect().top > innerHeight * .6;
+  const aChoisir = () => enCarte && !premier && page !== 'carte';
   majBouton = () => { if (enCarte) $('#envoyer').textContent = aChoisir() ? 'Choisir un chantier' : 'Prévenir Stéphane'; };
-  $('#envoyer').onclick = () => aChoisir() ? $('#liste').scrollIntoView() : prevenir(); addEventListener('scroll', majBouton, { passive: true });
+  $('#envoyer').onclick = () => aChoisir() ? aller('carte') : prevenir();
   $('#mot').oninput = maj;
   $('#fermer').onclick = $('#fermer2').onclick = () => dE.close();
   $('#copier').onclick = async e => { try { await navigator.clipboard.writeText(resume()); e.target.textContent = 'Copié'; } catch (_) { getSelection().selectAllChildren($('#resume')); e.target.textContent = 'Texte sélectionné'; } };
@@ -1161,6 +1257,7 @@ function brancher() {
     b.disabled = false; b.textContent = champ ? 'Lui envoyer son lien' : 'Créer son lien';
   };
   $('#di-copier').onclick = async e => { try { await navigator.clipboard.writeText($('#di-lien').value); e.target.textContent = 'Copié'; } catch (_) { $('#di-lien').select(); e.target.textContent = 'Lien sélectionné'; } };
+  if (enCarte) return montrerPage(page);
   const liens = [...document.querySelectorAll('nav a')];
   const vue = () => { let ici = liens[0]; for (const l of liens) if ($(l.hash).getBoundingClientRect().top < 160) ici = l; if (ici.classList.contains('ici')) return; liens.forEach(l => l.classList.toggle('ici', l === ici)); const m = ici.parentElement; m.scrollTo({ left: ici.offsetLeft - m.offsetLeft - (m.clientWidth - ici.offsetWidth) / 2 }); }; // au téléphone, l'entrée du menu en cours reste visible
   addEventListener('scroll', vue, { passive: true }); vue();
@@ -1201,7 +1298,7 @@ function suivre() {
   const compter = e => { if (e.isTrusted && vu + (vuDepuis ? Date.now() - vuDepuis : 0) >= 10000) ouvrir(); };
   gestes.forEach(g => addEventListener(g, compter, { passive: true }));
   // Parcourue : un onglet touché, un système déplié, la carte modifiée, ou deux secondes sur la carte.
-  addEventListener('click', e => { if (e.isTrusted && e.target.closest('nav a, .gestes a, #cap button, #carte [data-s], #tout, #systemes button, #mm button')) parcourir(); }, true);
+  addEventListener('click', e => { if (e.isTrusted && e.target.closest('a[data-p], nav a, .cap button, #carte [data-s], #tout, #systemes button, #mm button')) parcourir(); }, true);
   const vue = new IntersectionObserver(l => { devant = l[l.length - 1].isIntersecting; attendre(); }, { rootMargin: '-45% 0px' });
   vue.observe($('#liste'));
   // Temps actif : page à l'écran et un geste dans la dernière minute. Le numéro de visite
