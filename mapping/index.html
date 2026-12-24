@@ -153,6 +153,46 @@ nav a.ici{color:var(--texte);border-color:var(--p-texte)}
 input,textarea{font:16px/1.4 var(--fx),system-ui,sans-serif;color:var(--texte);background:var(--fond);border:1px solid color-mix(in srgb,var(--texte) 45%,var(--fond));border-radius:8px;padding:10px 12px;width:100%}
 textarea{min-height:76px;resize:vertical}
 .aj{border-style:dashed;margin-top:8px}
+/* carte des besoins : l'entreprise au centre, les systèmes en branches, les besoins au bout */
+.mmz{position:relative}
+.mm{position:relative;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:22px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0 38px;align-items:center}
+.mm .fils{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:color-mix(in srgb,var(--p-texte) 55%,var(--carte));stroke-width:1.5}
+.mm .fils .gros{stroke-width:2.5;stroke:var(--p-texte)}
+.mm button{border-radius:9px;min-height:0;position:relative}
+.cote{display:grid;gap:20px}
+.noyau{display:grid;gap:10px;justify-items:center;width:138px}
+.noyau>b{display:grid;place-items:center;text-align:center;background:var(--p);color:var(--sur-p);border-radius:20px;padding:18px 12px;width:100%;font:700 19px/1.15 var(--ft),system-ui,sans-serif;overflow-wrap:anywhere;position:relative}
+.mm .plus{border:1px dashed var(--p-texte);background:var(--carte);font-size:13px;padding:5px 10px;border-radius:99px;font-weight:600}
+.br{display:flex;align-items:center;gap:32px}.cote.g .br{flex-direction:row-reverse}
+.tete{flex:none;width:132px;display:grid;gap:6px;justify-items:center;position:relative}
+.mm .sy{width:100%;display:grid;gap:1px;justify-content:stretch;text-align:center;border:1.5px solid var(--p-texte);background:var(--p-pale);padding:8px 9px;font:700 15px/1.2 var(--ft),system-ui,sans-serif}
+.sy small{font:400 12.5px/1.3 var(--fx),system-ui,sans-serif;color:var(--doux)}
+.fe,.sb{list-style:none;margin:0;padding:0}.fe{flex:1}
+.lg{display:flex;align-items:center;gap:2px}.cote.g .lg{flex-direction:row-reverse}
+.sb{padding-left:26px}.cote.g .sb{padding:0 26px 0 0}
+.mm .ne{border:0;background:none;padding:2px 6px;font:400 14px/1.25 var(--fx),system-ui,sans-serif;display:flex;gap:7px;justify-content:flex-start;text-align:left}
+.cote.g .ne{flex-direction:row-reverse;text-align:right}
+.mm .ne:hover,.mm .ne.vu{background:var(--p-pale)}.mm .ne.vu,.mm .sy.vu{box-shadow:0 0 0 2px var(--p-texte)}
+.ne .nt{flex:none;width:19px;height:19px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--ligne)}.ne .nt.n9{background:var(--p)}.ne .nt.n6{background:var(--p-pale)}
+.ne .pt{flex:none;width:7px;height:7px;border-radius:50%;background:var(--p-texte);margin:0 6px}
+.ne.sup .tx{text-decoration:line-through;opacity:.6}
+.ne .mq{flex:none;font-size:12px;font-weight:700;color:var(--p-texte)}
+.mm .pl{border:0;background:none;color:var(--p-texte);padding:0 7px;font-size:16px;opacity:0}.lg:hover .pl,.pl:focus-visible{opacity:1}
+.mm .retour{justify-self:start}
+.lgd{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:14px;color:var(--doux);margin:10px 0 0}.lgd span{display:flex;align-items:center;gap:6px}.lgd i{width:19px;height:19px;border-radius:6px;display:grid;place-items:center;font:700 12px/1 var(--fx),sans-serif}
+.fiche{position:absolute;z-index:7;width:min(400px,100%);background:var(--carte);border:1px solid var(--p-texte);border-radius:var(--r);box-shadow:0 14px 44px rgba(0,0,0,.24);padding:4px 18px 16px;scroll-margin:70px 0 90px}
+.fiche:focus{outline:0}.fiche .b{border:0;padding-top:14px}.fiche .b>div:first-child{padding-right:30px}.fiche .tn{font:700 18px/1.25 var(--ft),system-ui,sans-serif}.fiche .sc{margin-right:34px}
+.fiche .x{position:absolute;right:8px;top:8px;border:0;background:none;min-height:40px;width:40px;padding:0;font-size:21px;z-index:1}
+.papier{display:none}
+@media(min-width:900px){.mmz{margin-inline:calc((100% - min(1240px,100vw - 52px))/2)}}
+@media(min-width:900px) and (pointer:coarse){.mm .ne{min-height:34px}.mm .pl{opacity:1;min-width:34px;min-height:34px}}
+@media screen and (max-width:899px){
+.mm{padding:18px 10px;gap:0 16px}.noyau{width:92px}.noyau>b{font-size:14.5px;padding:14px 6px;border-radius:16px}.tete{width:100%}.mm .sy{min-height:62px;padding:8px 5px;font-size:14px;align-content:center}.cote{gap:14px}.mm .plus{min-height:44px;padding:6px 10px}
+.mm:not(.zoom) :is(.fe,.tete .plus){display:none}
+.mm.zoom{display:block;padding:12px 12px 16px}.zoom .br,.zoom .cote.g .br{display:block}.zoom .retour{margin-bottom:12px;min-height:44px;border-radius:99px}.zoom .tete{width:auto;justify-items:start}.mm.zoom .sy{width:auto;min-width:190px;font-size:17px;padding:10px 16px}
+.zoom .fe{padding:12px 0 0 34px}.zoom .lg{flex-direction:row}.mm.zoom .ne{min-height:44px;flex:1;font-size:15.5px;text-align:left;flex-direction:row;padding:6px 8px}.zoom .ne .nt{width:24px;height:24px;font-size:13.5px}.mm.zoom .pl{opacity:1;width:44px;height:44px;padding:0;font-size:20px}.zoom .sb{padding:0 0 0 30px}
+.zoom .suite{margin:12px 0 0 34px;position:relative}
+.fiche{position:fixed;inset:auto 0 0;width:auto;z-index:11;border-width:1px 0 0;border-radius:20px 20px 0 0;max-height:78vh;overflow:auto;padding-bottom:calc(18px + env(safe-area-inset-bottom))}.fiche .x{position:sticky;float:right;top:4px;margin-right:-8px}.fiche .ac button{min-height:44px}}
 /* version d'origine */
 .zone{margin:34px 0 0;border:1px solid var(--sur-fond-alerte);border-radius:var(--r);padding:17px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center;background:color-mix(in srgb,var(--alerte) 6%,var(--carte))}
 .zone h3{font-size:17px}.zone p{font-size:14.5px;color:var(--doux);margin-top:4px}
@@ -180,7 +220,12 @@ pre{white-space:pre-wrap;font:14.5px/1.5 var(--fx),system-ui,sans-serif;backgrou
 @media(max-width:860px){.lev,.total,.mo .sais,.cou .sais{grid-template-columns:minmax(0,1fr)}.quatre{grid-template-columns:1fr 1fr}}@media(max-width:560px){.pas3,.deuxniv{grid-template-columns:minmax(0,1fr)}.mo{padding:16px 14px 6px}}
 @media(max-width:560px){.ia{grid-template-columns:1fr}.carte6{grid-template-columns:1fr}.tuile{gap:8px}.zone{grid-template-columns:1fr}.zone button{width:100%}.dabord li{padding:13px 14px}.barre .cpt span{display:none}.barre .w{flex-wrap:wrap}.barre .cpt{flex:1 0 100%}.barre button{flex:1;padding-inline:10px}.crit div{grid-template-columns:26px minmax(0,1fr)}.crit span{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{@page{size:A4;margin:11mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html{font-size:11px}body{font-size:11px;background-image:none}nav,.ecran,.barre,.ac,.outils,.zone,.aj,.avis,.brou,.fl{display:none!important}.carte6{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.deux{grid-template-columns:1.1fr 1fr}.w{padding:0}h1{font-size:27px;margin-top:12px}h2{font-size:18px}h3{font-size:13.5px}.intro,.sous{font-size:12.5px}section{padding:14px 0 4px}.tuile,.enc,.sys,.dabord li,.b{break-inside:avoid}.sys,.ia,.casc li{break-inside:avoid}.temps,.casc,.casc li:first-child,.casc small,.cles,.ia p,.ia .qd{font-size:10.5px}.ia h4{font-size:12px}.casc li{padding:4px 0}.piste i{height:12px}.tuile{font-size:11px;padding:10px 12px;gap:6px}.et,.qui,footer,.puce,.meta,.note,.leg,.lab,.pq,.com,.dabord small,.dabord .j,.sys>button small,.sys>button .q,.jours,.crit{font-size:10.5px}.bes{display:block!important;columns:2;column-gap:18px}.b{padding:5px 0;gap:2px 8px}.sc{width:24px;height:24px;font-size:12px}.dabord li{padding:6px 12px}.lettre{width:16px;height:16px;font-size:9px}.sys>button{padding:9px 14px}.etapes{gap:7px}.etapes li{padding-left:28px}.etapes li::before{width:19px;height:19px;font-size:11px}footer.w{padding-block:12px 0}#methode,#gain,#liste{break-before:page}.lev>div,.total{break-inside:avoid}.lev{grid-template-columns:repeat(var(--l),minmax(0,1fr))}.lev details{display:none}.fac,.fac small,.lev .bs,.lev .res small,.src,.total p{font-size:10.5px}.lev>div{padding:10px 12px;gap:6px}.fac li{padding:4px 0}.total{grid-template-columns:1fr 1fr}.total input{border:0;background:none;padding:0;min-height:0;font-size:12px}.lev .res{font-size:17px}.total .gros{font-size:21px}}
+@media print{@page{size:A4;margin:11mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html{font-size:11px}body{font-size:11px;background-image:none}nav,.ecran,.barre,.ac,.outils,.zone,.aj,.avis,.brou,.fl{display:none!important}.carte6{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.deux{grid-template-columns:1.1fr 1fr}.w{padding:0}h1{font-size:27px;margin-top:12px}h2{font-size:18px}h3{font-size:13.5px}.intro,.sous{font-size:12.5px}section{padding:14px 0 4px}.tuile,.enc,.sys,.dabord li,.b{break-inside:avoid}.sys,.ia,.casc li{break-inside:avoid}.temps,.casc,.casc li:first-child,.casc small,.cles,.ia p,.ia .qd{font-size:10.5px}.ia h4{font-size:12px}.casc li{padding:4px 0}.piste i{height:12px}.tuile{font-size:11px;padding:10px 12px;gap:6px}.et,.qui,footer,.puce,.meta,.note,.leg,.lab,.pq,.com,.dabord small,.dabord .j,.sys>button small,.sys>button .q,.jours,.crit{font-size:10.5px}.bes{display:block!important;columns:2;column-gap:18px}.b{padding:5px 0;gap:2px 8px}.sc{width:24px;height:24px;font-size:12px}.dabord li{padding:6px 12px}.lettre{width:16px;height:16px;font-size:9px}.sys>button{padding:9px 14px}.etapes{gap:7px}.etapes li{padding-left:28px}.etapes li::before{width:19px;height:19px;font-size:11px}footer.w{padding-block:12px 0}#methode,#gain,#liste{break-before:page}.lev>div,.total{break-inside:avoid}.lev{grid-template-columns:repeat(var(--l),minmax(0,1fr))}.lev details{display:none}.fac,.fac small,.lev .bs,.lev .res small,.src,.total p{font-size:10.5px}.lev>div{padding:10px 12px;gap:6px}.fac li{padding:4px 0}.total{grid-template-columns:1fr 1fr}.total input{border:0;background:none;padding:0;min-height:0;font-size:12px}.lev .res{font-size:17px}.total .gros{font-size:21px}.mmz{display:none}.papier{display:block!important;position:static!important;visibility:visible!important}}
+/* la carte du PDF : tout déplié, aux dimensions exactes d'une page A4, sur écran comme sur papier */
+.papier.pret{display:block;position:absolute;left:-9999px;top:0;width:710px}
+.papier .mm{display:grid;padding:12px 6px;gap:0 20px;border:0;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);break-inside:avoid;break-after:page;margin:0}
+.papier .cote{gap:11px}.papier .noyau{width:84px}.papier .noyau>b{font-size:13px;padding:11px 6px;border-radius:12px}.papier .br{display:flex;gap:18px}.papier .tete{width:78px}.papier .mm .sy{width:100%;min-height:0;min-width:0;font-size:10.5px;padding:5px 4px;border-width:1px}.papier .sy small{font-size:9px}
+.papier .mm .vu{background:none;box-shadow:none}.papier .mm .ne{font-size:9.6px;line-height:1.2;padding:1.2px 3px;gap:4px;min-height:0}.papier .ne .nt{width:12px;height:12px;border-radius:3px;font-size:8.5px}.papier .ne .pt{width:4px;height:4px;margin:0 4px}.papier .ne .mq{font-size:9px}.papier .sb{padding-left:15px}.papier .cote.g .sb{padding:0 15px 0 0}.papier :is(.plus,.pl){display:none}.papier .fils{stroke-width:.8}.papier .fils .gros{stroke-width:1.4}.papier .mm .fe{display:block}
 </style>
 </head>
 <body>
@@ -226,6 +271,19 @@ function habiller(c) {
    `serveur` = les changements partagés, `attente` = les miens, pas encore enregistrés. */
 let D, SYS, items, revision = 0, serveur = {}, neuf = null, ouverts = new Set(), enEdition = null, saisie = null;
 const attente = new Map();
+/* La carte remplace la liste, sauf sur une page figée. Trois sortes de branches ajoutées,
+   reconnues à la première lettre de leur identifiant : y = système, n = besoin, d = détail
+   d'un besoin ou d'un autre détail (`de` = la branche qui le porte). */
+let enCarte = false, zoom = null, choisi = null, plies = new Set();
+const estAjout = (it, lettre) => !!it.ajout && it.id[0] === lettre;
+const estBesoin = it => !it.ajout || it.id[0] === 'n';
+const parentDe = it => estAjout(it, 'd') ? it.de : estAjout(it, 'n') && !SYS.some(s => s.n === it.s) ? it.s : null;
+const details = id => items.filter(x => estAjout(x, 'd') && x.de === id);
+const profondeur = it => estAjout(it, 'd') ? 1 + profondeur(items.find(x => x.id === it.de)) : 0;
+const descendance = id => items.filter(x => parentDe(x) === id).flatMap(x => [x, ...descendance(x.id)]);
+/* Les systèmes envoyés, puis ceux que l'entreprise a ajoutés. k = ce que porte le champ s d'un besoin. */
+const systemes = () => [...SYS.map(s => ({ k: s.n, n: s.n, but: s.but })), ...items.filter(x => estAjout(x, 'y')).map(x => ({ k: x.id, n: x.n, but: x.c, ajout: x }))];
+const nomSys = k => items.find(x => x.id === k && estAjout(x, 'y'))?.n || k;
 const deBase = id => D.contenu.besoins.find(b => b.id === id);
 function recomposer() {
   const c = { ...serveur };
@@ -233,10 +291,12 @@ function recomposer() {
   items = D.contenu.besoins.map(b => ({ ...b, c: '', ...c[b.id], s: b.s }));
   for (const [id, x] of Object.entries(c)) if (!deBase(id)) items.push({ g: null, p: '', ...x, id, ajout: true });
   if (neuf) items.push(neuf);
+  // Une branche dont le support a été supprimé disparaît avec lui.
+  for (let n = -1; n !== items.length;) { n = items.length; const ids = new Set(items.map(x => x.id)); items = items.filter(x => !parentDe(x) || ids.has(parentDe(x))); }
   for (const it of items) { it.touche = !!c[it.id]; it.mod = !it.ajout && (it.n !== deBase(it.id).n || it.v !== deBase(it.id).v || !!it.c); }
 }
 const inutile = x => { const b = deBase(x.id); return b ? !x.ok && !x.sup && !x.c && x.n === b.n && x.v === b.v : x.sup; };
-const charge = it => ({ id: it.id, s: it.s, n: it.n, v: it.v, c: it.c || '', ok: !!it.ok, sup: !!it.sup });
+const charge = it => ({ id: it.id, ...(it.de ? { de: it.de } : {}), ...(it.s ? { s: it.s } : {}), n: it.n, ...(it.v ? { v: it.v } : {}), c: it.c || '', ok: !!it.ok, sup: !!it.sup });
 
 async function api(chemin, corps) {
   if (APERCU) return local(chemin, corps);
@@ -284,7 +344,7 @@ const jours = it => it.g ? (points(it) <= 3 ? 2 : points(it) <= 6 ? 4 : 8) : nul
 const noteDe = it => it.v && facilite(it) ? it.v * facilite(it) : null;
 const VAL = { 1: 'utile', 2: 'important', 3: 'critique' };
 const LET = [['O', 'Outils'], ['D', 'Données'], ['J', 'Jugement de l\'IA'], ['S', 'Sortie']];
-const vivants = s => items.filter(x => !x.sup && (!s || x.s === s));
+const vivants = s => items.filter(x => estBesoin(x) && !x.sup && (!s || x.s === s));
 const parNote = (a, b) => (noteDe(b) ?? 0) - (noteDe(a) ?? 0) || !!b.p - !!a.p || (b.v || 0) - (a.v || 0);
 const classeNote = n => n >= 9 ? 'n9' : n >= 6 ? 'n6' : '';
 const changes = () => items.filter(x => x.touche);
@@ -301,13 +361,14 @@ function squelette() {
      Toute partie ajoutée plus tard doit être masquée ici aussi. */
   const gain = !D.figee && Object.keys(montres).length > 0; // aucun gain chiffrable : « Le gain » dit seulement ce qui ne se chiffre pas
   const v2 = D.contenu.version >= 2; // textes « comprendre d'abord » ; les présentations envoyées avant gardent les leurs
+  enCarte = !D.figee;
   document.title = moi ? 'Stéphane Wickra : systémiser mon activité' : `${D.entreprise} : proposition de Stéphane Wickra`;
   $('#page').innerHTML = `
 ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas encore été envoyée</div>' : ''}
 <header class="w"><div class="haut${D.figee ? '' : ' empile'}"><div class="nom">${E}</div><span>2027 · ${moi ? 'Stéphane Wickra' : `Proposition de Stéphane Wickra${D.destinataire || D.prenom ? ' pour ' + esc(D.destinataire || D.prenom) : ''}`}</span></div>
 <h1>${esc(D.contenu.titre || `Systémiser ${D.entreprise} en 2027, avec toute l'équipe.`)}</h1>
 <p class="intro">${esc(D.contenu.intro || `Une page pour construire ensemble la liste de ce que ${D.entreprise} doit systémiser.`)}</p></header>
-<nav aria-label="Sections"><div class="w"><a href="#ensemble">Vue d'ensemble</a><a href="#methode">La méthode</a>${D.figee ? '' : '<a href="#gain">Le gain</a>'}<a href="#liste">La liste des besoins</a></div></nav>
+<nav aria-label="Sections"><div class="w"><a href="#ensemble">Vue d'ensemble</a><a href="#methode">La méthode</a>${D.figee ? '' : '<a href="#gain">Le gain</a>'}<a href="#liste">${enCarte ? 'La carte des besoins' : 'La liste des besoins'}</a></div></nav>
 <main class="w">
 <section id="ensemble"><div class="lab"><b>01</b>Vue d'ensemble</div><h2 id="titre-carte"></h2>
 <p class="sous ecran">Touchez un système pour voir ses besoins.</p>
@@ -338,7 +399,7 @@ ${D.figee ? '' : `<div class="enc large"><h3>Le planning : pendant qu'un besoin 
 <ol class="temps"><li><b>Début de semaine</b>20 minutes pour comprendre le besoin</li><li><b>Le lendemain</b>une proposition simple, à valider ensemble</li><li><b>Ensuite</b>la construction, avec les personnes concernées</li><li><b>Fin de semaine</b>la passation : chacun sait quoi faire</li></ol>
 <ol class="casc" id="casc"></ol>
 <div class="cles"><span><i class="form"></i>Formation, une demi-journée</span><span><i class="fait"></i>Construction</span><span><i class="rode"></i>Rodage, six semaines</span></div>
-<p class="note">Un exemple avec les premiers besoins de la liste. L'ordre se choisit ensemble, et les plus gros prennent deux semaines.</p></div>
+<p class="note">Un exemple avec les premiers besoins de la carte. L'ordre se choisit ensemble, et les plus gros prennent deux semaines.</p></div>
 <div class="enc large"><h3>Une façon de travailler : avec l'IA, sur un système commun</h3><div class="ia">
 <div class="socle"><h4>D'abord, le système</h4><p>Les mêmes données et les mêmes règles pour tous. Sans lui, on ne peut pas coordonner une équipe, ni une IA.</p></div>
 <div><h4>On travaille avec l'IA</h4><p class="qd">À l'écrit ou à l'oral, comme avec un assistant</p><p>Elle fait, votre équipe supervise et corrige en direct. On reste souple.</p><p>Par exemple : préparer un rendez-vous important.</p></div>
@@ -353,31 +414,155 @@ ${D.figee ? '' : `<section id="gain"><div class="lab"><b>03</b>Le gain</div>${ga
 <h3 class="gt">Ce qui ne se chiffre pas, et qui compte autant</h3>` : `<h2>Ce que ces systèmes pourraient vous apporter.</h2>
 <p class="sous">Sans vos chiffres, je préfère ne pas inventer de montant : on l'estimera ensemble. Voici ce qui ne se chiffre pas, et qui compte autant.</p>`}
 <div class="nc"><div><h4>Une autre façon de travailler</h4><p>L'équipe travaille avec l'IA et supervise, au lieu de saisir, copier et relancer.</p></div><div><h4>Un savoir qui reste et se partage</h4><p>Ce que l'un ajoute au système sert aux autres. Le savoir reste dans l'entreprise, et un nouvel arrivant trouve ses réponses plus vite.</p></div><div><h4>Une équipe plus autonome</h4><p>Chacun comprend le système dans lequel il agit, et peut le faire évoluer.</p></div></div></section>`}
-<section id="liste"><div class="lab"><b>${D.figee ? '03' : '04'}</b>À vous</div><h2>Cette liste est-elle la bonne ?</h2>
-<p class="sous">Validez ce qui compte, corrigez, ajoutez ce qui manque, supprimez ce qui ne sert pas. Vos choix s'enregistrent tout seuls : vos collègues qui ont leur propre lien les voient, et moi aussi. Pour en faire venir un, touchez « Inviter un collègue ».</p>
+<section id="liste"><div class="lab"><b>${D.figee ? '03' : '04'}</b>À vous</div><h2>Cette ${enCarte ? 'carte' : 'liste'} est-elle la bonne ?</h2>
+<p class="sous">${enCarte ? 'Touchez une branche pour l\'ouvrir. Validez ce qui compte, corrigez, ajoutez des branches, supprimez ce qui ne sert pas.' : 'Validez ce qui compte, corrigez, ajoutez ce qui manque, supprimez ce qui ne sert pas.'} Vos choix s'enregistrent tout seuls : vos collègues qui ont leur propre lien les voient, et moi aussi. Pour en faire venir un, touchez « Inviter un collègue ».</p>
 <div class="outils"><button id="tout" type="button"></button><button id="pdf" type="button">Enregistrer en PDF</button></div>
-<div id="systemes"></div>
+${enCarte ? `<div class="mmz" id="mmz"><div class="mm" id="mm"></div><div class="fiche" id="fiche" role="dialog" tabindex="-1" hidden></div></div>
+<p class="lgd"><span><i class="n9">9</i>par où commencer</span><span><i class="n6">6</i>ensuite</span><span><i class="g0">3</i>plus tard</span><span>Note sur 9 : valeur × facilité</span></p>
+<div class="papier" id="papier" aria-hidden="true"></div>` : '<div id="systemes"></div>'}
 <div class="zone"><div><h3>Revenir à la version envoyée par Stéphane</h3><p id="zone-texte"></p></div><button id="origine" type="button">Tout effacer et revenir au départ…</button></div></section>
 </main>
 <footer class="w"><span class="sig"><i></i><span><b>Stéphane Wickra</b> · <a href="https://wickra.pro">wickra.pro</a> · <a href="mailto:${MAIL}">${MAIL}</a></span></span><span>${moi ? '' : `Proposition indépendante, préparée à partir d'informations publiques sur ${E}. `}Cette page n'est pas référencée ; toute personne à qui vous transmettez votre lien peut l'ouvrir. <span class="ecran">${D.interne ? 'Vos visites depuis ce navigateur ne sont pas comptées.' : D.figee ? 'Stéphane voit si vous avez ouvert et parcouru cette page, sans cookie ni outil tiers.' : 'Stéphane voit si vous avez ouvert et parcouru cette page, et combien de temps, sans cookie ni outil tiers.'}</span></span></footer>
 <div class="barre"><div class="w"><div class="cpt" id="cpt" aria-live="polite"></div><button id="inviter" type="button">Inviter un collègue</button><button class="fort" id="envoyer" type="button">Prévenir Stéphane</button></div></div>
 <div class="avis" id="avis" hidden><span></span><button id="annuler" type="button">Annuler</button></div>
-<dialog id="d-origine" aria-labelledby="do-t"><h2 id="do-t">Effacer tout le travail fait sur cette liste ?</h2><p id="do-p"></p><pre id="do-l"></pre><p id="do-err" role="alert"></p><div class="fin"><button id="do-non" class="fort" type="button" autofocus>Garder le travail</button><button id="do-oui" class="danger" type="button">Oui, tout effacer</button></div></dialog>
+<dialog id="d-origine" aria-labelledby="do-t"><h2 id="do-t">Effacer tout le travail fait sur cette ${enCarte ? 'carte' : 'liste'} ?</h2><p id="do-p"></p><pre id="do-l"></pre><p id="do-err" role="alert"></p><div class="fin"><button id="do-non" class="fort" type="button" autofocus>Garder le travail</button><button id="do-oui" class="danger" type="button">Oui, tout effacer</button></div></dialog>
 <dialog id="d-inviter" aria-labelledby="di-t"><form id="di-form" novalidate><h2 id="di-t">Inviter un collègue</h2><p>${D.mail ? 'Votre collègue recevra par mail son propre lien vers cette page.' : '<b>Aucun mail ne part d\'ici</b> : vous créez son lien, puis vous le copiez et le lui envoyez vous-même.'} Ses choix seront signés de son prénom. Stéphane verra son nom et son poste.</p><div class="champs"><label>Son prénom<input id="di-prenom" maxlength="40" autocomplete="off" required></label><label>Son nom de famille<input id="di-nom" maxlength="60" autocomplete="off" required></label><label>Son poste<input id="di-poste" maxlength="80" autocomplete="off" placeholder="Responsable commercial, office manager…" required></label>${D.mail ? '<label>Son adresse mail<input id="di-mail" type="email" maxlength="200" autocomplete="off" required><small>Elle sert à lui envoyer son lien. Stéphane la voit aussi ; elle n\'est ajoutée à aucune liste.</small></label>' : ''}</div><p id="di-err" role="alert"></p><div class="fin"><button id="di-go" class="fort" type="submit">${D.mail ? 'Lui envoyer son lien' : 'Créer son lien'}</button><button type="button" data-ferme>Fermer</button></div></form>
 <div id="di-ok" hidden><h2 id="di-titre" tabindex="-1"></h2><p id="di-suite" role="status"></p><input id="di-lien" readonly aria-label="Lien de votre collègue"><div class="fin" style="margin-top:12px"><button id="di-copier" class="fort" type="button">Copier le lien</button><button id="di-autre" type="button">Inviter une autre personne</button><button type="button" data-ferme>Fermer</button></div></div></dialog>
 <dialog id="d-envoi" aria-labelledby="de-t"><div id="de-form"><h2 id="de-t">Prévenir Stéphane que vous avez regardé</h2><label for="mot" style="font-size:14.5px;display:block;margin-bottom:5px">Un mot pour accompagner (facultatif)</label><textarea id="mot" placeholder="Ce qui vous parle, ce qui manque, par où vous commenceriez…"></textarea><pre id="resume"></pre><div class="fin"><button id="go" class="fort" type="button">Envoyer</button><button id="copier" type="button">Copier le texte</button><button id="fermer" type="button">Fermer</button></div><p id="de-err" role="alert" style="margin:12px 0 0"></p></div>
 <div id="de-ok" hidden><h2>C'est envoyé, merci.</h2><p>Stéphane revient vers vous avec une liste mise à jour et une proposition de premier besoin.</p><button id="fermer2" type="button">Fermer</button></div></dialog>`;
 }
-function besoinHTML(it) {
+function besoinHTML(it, papier) {
   const n = noteDe(it), j = jours(it), b0 = deBase(it.id);
-  let h = `<div class="b ${it.sup ? 'sup' : ''}" data-id="${esc(it.id)}"><div><span class="tn">${esc(it.n)}</span>${etats(it).map(e => `<span class="et ${it.sup ? 'sup' : ''}">${e}</span>`).join('')}${it.touche && auteur(it) ? `<span class="qui">par ${esc(auteur(it))}</span>` : ''}
+  let h = `<div class="b ${it.sup ? 'sup' : ''}" data-id="${esc(it.id)}"><div><span class="tn">${esc(it.n || (enCarte ? 'Nouveau besoin' : ''))}</span>${etats(it).map(e => `<span class="et ${it.sup ? 'sup' : ''}">${e}</span>`).join('')}${it.touche && auteur(it) ? `<span class="qui">par ${esc(auteur(it))}</span>` : ''}
 <div class="meta"><span>${it.v ? VAL[it.v] : 'valeur à définir'}</span><span>${j ? j + ' jours' : it.ajout ? 'effort à estimer' : 'inclus dans chaque besoin'}</span>${it.g ? `<span class="gs">${it.g.map((x, k) => `<i class="lettre g${x}" style="font-style:normal" title="${LET[k][1]} : ${x} sur 3">${LET[k][0]}</i>`).join('')}</span>` : ''}${b0 && b0.n !== it.n ? `<span>avant : ${esc(b0.n)}</span>` : ''}</div></div><div class="sc ${classeNote(n)}" title="Note sur 9">${n ?? '?'}</div>`;
   if (it.p) h += `<p class="pq">${esc(it.p)}</p>`;
   if (it.c) h += `<div class="com">${esc(it.c)}</div>`;
   if (enEdition === it.id) { const x = saisie || it; h += `<div class="ed"><label>Nom du besoin<input class="e-n" maxlength="140" value="${esc(x.n)}"></label><label>Précision (ce qu'il doit faire, pour qui)<textarea class="e-c" maxlength="800">${esc(x.c)}</textarea></label><fieldset><legend style="padding:0 0 5px">Valeur pour vous</legend><div class="ac">${[1, 2, 3].map(v => `<button type="button" data-v="${v}" aria-pressed="${x.v === v}" class="${x.v === v ? 'on' : ''}">${VAL[v]}</button>`).join('')}</div></fieldset><div class="ac"><button type="button" class="on" data-a="save">Enregistrer</button><button type="button" data-a="cancel">Annuler</button></div></div>`; }
   else if (it.sup) h += '<div class="ac"><button type="button" data-a="undel">Rétablir</button></div>';
-  else h += `<div class="ac"><button type="button" data-a="ok" aria-pressed="${!!it.ok}" class="${it.ok ? 'on' : ''}">✓ ${it.ok ? 'Validé' : 'Valider'}</button><button type="button" data-a="edit">Modifier</button><button type="button" data-a="del">Supprimer</button></div>`;
+  else h += `<div class="ac"><button type="button" data-a="ok" aria-pressed="${!!it.ok}" class="${it.ok ? 'on' : ''}">✓ ${it.ok ? 'Validé' : 'Valider'}</button><button type="button" data-a="edit">Modifier</button>${enCarte ? '<button type="button" data-a="det">＋ Détailler</button>' : ''}<button type="button" data-a="del">Supprimer</button></div>`;
+  if (papier) h += sousListe(it.id);
   return h + '</div>';
+}
+
+/* ---------- La carte ---------- */
+const petit = matchMedia('(max-width:899px)');
+const sousListe = id => { const l = details(id); return l.length ? `<ul class="com">${l.map(x => `<li>${esc(x.n)}${x.c ? ' : ' + esc(x.c) : ''}${sousListe(x.id)}</li>`).join('')}</ul>` : ''; };
+const trier = (a, b) => !!a.sup - !!b.sup || parNote(a, b);
+function brancheHTML(it) {
+  const n = estBesoin(it) ? noteDe(it) : null, vu = choisi === it.id;
+  const marques = [it.ok && !it.sup && '✓', it.c && '…', it.ajout && it.touche && '＋', it.mod && !it.sup && '✎'].filter(Boolean).join(' ');
+  return `<li><div class="lg"><button type="button" class="ne ${it.sup ? 'sup' : ''} ${vu ? 'vu' : ''}" data-k="${esc(it.id)}" aria-expanded="${vu}">${estBesoin(it) ? `<span class="nt ${classeNote(n)}">${n ?? '?'}</span>` : '<span class="pt"></span>'}<span class="tx">${esc(it.n || (estBesoin(it) ? 'Nouveau besoin' : 'Nouveau détail'))}</span>${marques ? `<span class="mq" title="${esc([...etats(it), it.c && 'précisé'].filter(Boolean).join(', '))}">${marques}</span>` : ''}</button>${it.sup || profondeur(it) > 2 ? '' : `<button type="button" class="pl" data-det="${esc(it.id)}" aria-label="Ajouter un détail sous ${esc(it.n)}" title="Ajouter un détail">＋</button>`}</div>${it.sup ? '' : `<ul class="sb">${details(it.id).map(brancheHTML).join('')}</ul>`}</li>`;
+}
+function systemeHTML(s, tout) {
+  const n = vivants(s.k).length, choix = [...items.filter(x => estBesoin(x) && x.s === s.k).flatMap(x => [x, ...descendance(x.id)]), ...(s.ajout ? [s.ajout] : [])].filter(x => x.touche).length, ferme = !tout && plies.has(s.k) && !petit.matches;
+  return `<div class="br" data-br="${esc(s.k)}"><div class="tete"><button type="button" class="sy ${choisi === s.k ? 'vu' : ''}" data-sy="${esc(s.k)}" data-k="${esc(s.k)}" aria-expanded="${choisi === s.k || zoom === s.k}">${esc(s.n || 'Nouveau système')}<small>${pl(n, 'besoin')}${choix ? ` · ${choix} choix` : ''}${ferme ? ' · replié' : ''}</small></button>${zoom && !tout ? '' : `<button type="button" class="plus" data-aj="${esc(s.k)}">＋ besoin</button>`}</div>${ferme ? '' : `<ul class="fe">${items.filter(x => estBesoin(x) && x.s === s.k).sort(trier).map(brancheHTML).join('')}</ul>`}</div>`;
+}
+/* Deux côtés de hauteur proche. Le partage se fait sur la version envoyée : ajouter un besoin ne déplace pas les branches. */
+function cotes() {
+  const c = [[], []], h = [0, 0];
+  for (const s of systemes()) { const i = h[0] <= h[1] ? 0 : 1; c[i].push(s); h[i] += 3 + D.contenu.besoins.filter(b => b.s === s.k).length; }
+  return c;
+}
+function carteHTML(tout) {
+  const [g, d] = cotes();
+  if (zoom && !tout) { const s = systemes().find(x => x.k === zoom); return `<svg class="fils" aria-hidden="true"></svg><button type="button" class="retour" data-retour>‹ ${esc(D.entreprise)}</button><div class="cote d">${systemeHTML(s)}</div><button type="button" class="plus suite" data-aj="${esc(zoom)}">＋ Ajouter un besoin</button>`; }
+  return `<svg class="fils" aria-hidden="true"></svg><div class="cote g">${g.map(s => systemeHTML(s, tout)).join('')}</div><div class="noyau"><b>${esc(D.entreprise)}</b><button type="button" class="plus" data-ajs>＋ système</button></div><div class="cote d">${d.map(s => systemeHTML(s, tout)).join('')}</div>`;
+}
+/* Les traits, d'après la place réelle de chaque étiquette. */
+function tracer(mm) {
+  const o = mm.getBoundingClientRect(), svg = $('.fils', mm); if (!svg || !o.width) return;
+  const bx = o.left + mm.clientLeft, by = o.top + mm.clientTop, r = el => { const q = el.getBoundingClientRect(); return { g: q.left - bx, d: q.right - bx, h: q.top - by, b: q.bottom - by, y: (q.top + q.bottom) / 2 - by }; };
+  const f = n => n.toFixed(1), courbe = (x1, y1, x2, y2, c = '') => `<path class="${c}" d="M${f(x1)} ${f(y1)}C${f((x1 + x2) / 2)} ${f(y1)} ${f((x1 + x2) / 2)} ${f(y2)} ${f(x2)} ${f(y2)}"/>`;
+  const coude = (x, y1, x2, y2) => { const k = Math.min(9, Math.abs(x2 - x), Math.abs(y2 - y1)); return `<path d="M${f(x)} ${f(y1)}V${f(y2 - k)}Q${f(x)} ${f(y2)} ${f(x + Math.sign(x2 - x) * k)} ${f(y2)}H${f(x2)}"/>`; };
+  let t = ''; const c = $('.noyau>b', mm), gros = mm.classList.contains('zoom');
+  for (const br of mm.querySelectorAll('.br')) {
+    const g = !gros && !!br.closest('.g'), s = r($('.sy', br));
+    if (c) { const n = r(c); t += g ? courbe(n.g, n.y, s.d, s.y, 'gros') : courbe(n.d, n.y, s.g, s.y, 'gros'); }
+    const enfants = (ul, trait) => { for (const li of ul?.children || []) { const e = r($('.ne', li)); if (e.d === e.g) return; trait(e); enfants($(':scope>.sb', li), x => { const k = g ? e.d - 14 : e.g + 14; t += coude(k, e.b - 2, g ? x.d : x.g, x.y); }); } };
+    enfants($('.fe', br), e => { t += gros ? coude(s.g + 16, s.b, e.g, e.y) : g ? courbe(s.g, s.y, e.d, e.y) : courbe(s.d, s.y, e.g, e.y); });
+    if (gros) { const a = r($('.suite', mm)); t += coude(s.g + 16, s.b, a.g, a.y); }
+  }
+  svg.innerHTML = t;
+}
+function dessinerCarte() {
+  if (zoom && (!petit.matches || !systemes().some(s => s.k === zoom))) zoom = null;
+  if (choisi && !items.some(x => x.id === choisi) && !systemes().some(s => s.k === choisi)) choisi = null;
+  const mm = $('#mm'); mm.classList.toggle('zoom', !!zoom); mm.innerHTML = carteHTML(); tracer(mm);
+  $('#tout').hidden = petit.matches; $('#tout').textContent = plies.size ? 'Tout déplier' : 'Tout replier';
+  const f = $('#fiche'), haut = f.scrollTop; f.hidden = !choisi; if (!choisi) return;
+  f.innerHTML = `<button type="button" class="x" data-ferme aria-label="Fermer">×</button>${ficheHTML()}`; f.scrollTop = haut;
+  placer();
+}
+/* La fiche s'ouvre sous l'étiquette touchée, ou au-dessus en bas de carte ; au téléphone, en bas de l'écran. */
+function placer() {
+  const f = $('#fiche'), n = $('#mm .vu'); f.style.left = f.style.top = ''; if (!n || f.hidden || petit.matches) return;
+  const z = $('#mmz').getBoundingClientRect(), q = n.getBoundingClientRect(), droite = !!n.closest('.g');
+  f.style.left = Math.max(0, Math.min(droite ? q.right - z.left - f.offsetWidth : q.left - z.left, z.width - f.offsetWidth)) + 'px'; const bas = q.bottom - z.top + 7, haut = q.top - z.top - 7 - f.offsetHeight; f.style.top = (bas + f.offsetHeight > z.height + 60 && haut >= 0 ? haut : bas) + 'px';
+}
+function ficheHTML() {
+  const it = items.find(x => x.id === choisi), s = !it || estAjout(it, 'y') ? systemes().find(x => x.k === choisi) : null;
+  $('#fiche').setAttribute('aria-label', it?.n || s?.n || 'Nouvelle branche');
+  if (it && estBesoin(it)) return besoinHTML(it);
+  const nom = it ? it.n : s.n, sur = s ? pl(vivants(s.k).length, 'besoin') : `détail de « ${esc(items.find(x => x.id === it.de)?.n)} »`;
+  let h = `<div class="b" data-id="${esc(it ? it.id : s.k)}"><div style="grid-column:1/-1"><span class="tn">${esc(nom || (s ? 'Nouveau système' : 'Nouveau détail'))}</span>${it?.touche ? `<span class="et">ajouté</span><span class="qui">par ${esc(auteur(it))}</span>` : ''}<div class="meta"><span>${sur}</span></div></div>`;
+  if (it && enEdition === it.id) { const x = saisie || it; return h + `<div class="ed"><label>${s ? 'Nom du système' : 'Nom du détail'}<input class="e-n" maxlength="140" value="${esc(x.n)}"></label><label>${s ? 'À quoi il sert (facultatif)' : 'Précision (facultatif)'}<textarea class="e-c" maxlength="800">${esc(x.c)}</textarea></label><div class="ac"><button type="button" class="on" data-a="save">Enregistrer</button><button type="button" data-a="cancel">Annuler</button></div></div></div>`; }
+  const texte = it ? it.c : s.but; if (texte) h += `<p class="pq">${esc(texte)}</p>`;
+  return h + `<div class="ac">${s ? `<button type="button" data-aj="${esc(s.k)}">＋ Ajouter un besoin</button>${petit.matches ? '' : `<button type="button" data-plier="${esc(s.k)}">${plies.has(s.k) ? 'Déplier' : 'Replier'} la branche</button>`}` : ''}${it ? `<button type="button" data-a="edit">Modifier</button>${!s && profondeur(it) < 3 ? '<button type="button" data-a="det">＋ Détailler</button>' : ''}<button type="button" data-a="del">Supprimer</button>` : ''}</div></div>`;
+}
+/* Ce qui est en train d'être écrit n'est jamais perdu en touchant ailleurs ; sans nom, l'ajout est abandonné. */
+function refermer(garder = true) {
+  const ed = $('#fiche .ed'), it = ed && items.find(x => x.id === enEdition), x = it && lireEdition($('#fiche .b'), it);
+  neuf = enEdition = null; choisi = null;
+  if (garder && x?.n && (it.touche || !it.ajout ? x.n !== it.n || x.c !== (it.c || '') || x.v !== it.v : true)) enregistrer(x); else afficher();
+}
+function choisir(k) { const deja = choisi === k; if (choisi) refermer(); if (deja) return; choisi = k; afficher(); montrerFiche(); }
+function montrerFiche() {
+  const f = $('#fiche'), n = $('#mm .vu'); if (f.hidden) return;
+  if (!enEdition) f.focus({ preventScroll: true });
+  if (!petit.matches) return f.scrollIntoView({ block: 'nearest' });
+  const y = n?.getBoundingClientRect(); if (y && (y.bottom > innerHeight - f.offsetHeight - 10 || y.top < 60)) scrollBy({ top: y.top - 80 });
+}
+function creer(lettre, plus) {
+  if (choisi) refermer();
+  const id = lettre + [...crypto.getRandomValues(new Uint8Array(12))].map(x => (x % 36).toString(36)).join('');
+  neuf = { id, n: '', g: null, p: '', c: '', ajout: true, ...plus }; choisi = enEdition = id;
+  if (plus.s) plies.delete(plus.s);
+  afficher(); montrerFiche(); $('#fiche .e-n').focus({ preventScroll: true });
+}
+/* Au téléphone, ouvrir un système compte comme une page : le geste « retour » ramène à la carte entière. */
+function zoomer(k) { try { history[zoom ? 'replaceState' : 'pushState']({ z: k }, ''); } catch { /* aperçu */ } zoom = k; choisi = null; afficher(); $('#mmz').scrollIntoView(); }
+function dezoomer() { if (choisi) refermer(); zoom = null; afficher(); try { if (history.state?.z) history.back(); } catch { /* aperçu */ } $('#mmz').scrollIntoView(); }
+function brancherCarte() {
+  const clic = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.dataset;
+    if ('retour' in d) return dezoomer();
+    if ('ferme' in d) { const k = choisi; refermer(); return $(`#mm [data-k="${k}"]`)?.focus({ preventScroll: true }); }
+    if ('ajs' in d) return creer('y', {});
+    if (d.aj) return creer('n', { s: d.aj, v: 2 });
+    if (d.det) return creer('d', { de: d.det });
+    if (d.plier) { plies.has(d.plier) ? plies.delete(d.plier) : plies.add(d.plier); choisi = null; return afficher(); }
+    if (d.sy && petit.matches && !zoom) { if (choisi) refermer(); return zoomer(d.sy); }
+    if (d.k) return choisir(d.k);
+    agir(b);
+  };
+  $('#mm').onclick = clic; $('#fiche').onclick = clic;
+  $('#fiche').onkeydown = e => {
+    if (e.key === 'Escape') { const k = choisi; e.stopPropagation(); refermer(false); $(`#mm [data-k="${k}"]`)?.focus({ preventScroll: true }); }
+    if (e.key === 'Enter' && e.target.matches('.e-n') && !e.isComposing) { e.preventDefault(); $('#fiche [data-a="save"]').click(); }
+  };
+  document.addEventListener('pointerdown', e => { if (choisi && !e.target.closest('#fiche,#mm button,.avis,dialog')) refermer(); });
+  addEventListener('popstate', e => { zoom = e.state?.z || null; if (choisi) refermer(); else afficher(); });
+  petit.addEventListener('change', () => afficher());
+  new ResizeObserver(() => { tracer($('#mm')); placer(); }).observe($('#mm'));
+  document.fonts?.ready.then(() => { tracer($('#mm')); placer(); });
+  /* PDF : la carte entière sur une page, puis le détail de chaque besoin. */
+  addEventListener('beforeprint', () => {
+    const p = $('#papier'); p.className = 'papier pret';
+    p.innerHTML = `<div class="mm">${carteHTML(true)}</div>${systemes().map(s => `<div class="sys o"><button type="button"><h3>${esc(s.n)}</h3><span class="q">${pl(vivants(s.k).length, 'besoin')}</span><small>${esc(s.but)}</small></button><div class="bes">${items.filter(x => estBesoin(x) && x.s === s.k).sort(trier).map(x => besoinHTML(x, true)).join('')}</div></div>`).join('')}`;
+    tracer($('.mm', p));
+  });
+  addEventListener('afterprint', () => { $('#papier').className = 'papier'; $('#papier').innerHTML = ''; });
 }
 /* Une semaine par besoin, deux au-delà de cinq jours, puis six semaines de rodage pendant qu'on construit le suivant. */
 const RODAGE = 6;
@@ -391,32 +576,33 @@ function cascade(besoins) {
 }
 function afficher() {
   // On redessine tout : garder la saisie en cours et le bouton actif.
-  const ed = $('#systemes .ed');
+  const ici = enCarte ? '#fiche' : '#systemes', ed = $(ici + ' .ed');
   saisie = ed && ed.closest('.b').dataset.id === enEdition ? { n: $('.e-n', ed).value, c: $('.e-c', ed).value, v: +$('[data-v].on', ed)?.dataset.v || 2 } : null;
-  const f = document.activeElement?.closest?.('#systemes button'), focus = f && { id: f.closest('.b')?.dataset.id, a: f.dataset.a, s: f.dataset.s };
+  const f = document.activeElement?.closest?.('#systemes button,#mm [data-k],#fiche button'), focus = f && { id: f.closest('.b')?.dataset.id, a: f.dataset.a, s: f.dataset.s, k: f.dataset.k };
   recomposer();
-  const max = Math.max(1, ...SYS.map(s => vivants(s.n).length));
-  $('#titre-carte').textContent = `Six systèmes, ${pl(vivants().length, 'besoin')}, une base de données au centre.`;
-  $('#carte').innerHTML = SYS.map(s => {
-    const v = vivants(s.n).sort(parNote);
-    return `<button type="button" class="tuile" data-s="${esc(s.n)}"><span class="t"><h3>${esc(s.n)}</h3><span>${pl(v.length, 'besoin')}</span></span><span class="jauge"><i style="width:${100 * v.length / max}%"></i></span><p>${esc(s.but)}</p><span class="puces">${v.slice(0, 3).map(x => `<span class="puce ${noteDe(x) >= 9 ? 'f' : ''}">${esc(x.n)}</span>`).join('')}</span></button>`;
+  const S = systemes(), max = Math.max(1, ...S.map(s => vivants(s.k).length));
+  $('#titre-carte').textContent = `${['', '', '', '', '', '', 'Six', 'Sept', 'Huit', 'Neuf', 'Dix'][S.length] || S.length} systèmes, ${pl(vivants().length, 'besoin')}, une base de données au centre.`;
+  $('#carte').innerHTML = S.map(s => {
+    const v = vivants(s.k).sort(parNote);
+    return `<button type="button" class="tuile" data-s="${esc(s.k)}"><span class="t"><h3>${esc(s.n)}</h3><span>${pl(v.length, 'besoin')}</span></span><span class="jauge"><i style="width:${100 * v.length / max}%"></i></span><p>${esc(s.but)}</p><span class="puces">${v.slice(0, 3).map(x => `<span class="puce ${noteDe(x) >= 9 ? 'f' : ''}">${esc(x.n)}</span>`).join('')}</span></button>`;
   }).join('');
   // Les besoins propres à l'entreprise d'abord, puis les mieux notés.
   const premiers = vivants().sort((a, b) => !!b.p - !!a.p || parNote(a, b)).slice(0, 5);
-  $('#dabord').innerHTML = premiers.map(x => `<li><span class="sc ${classeNote(noteDe(x))}">${noteDe(x) ?? '?'}</span><span><b>${esc(x.n)}</b><small>${esc(x.p || x.s)}</small></span><span class="j">${jours(x) ? jours(x) + ' jours' : ''}</span></li>`).join('');
+  $('#dabord').innerHTML = premiers.map(x => `<li><span class="sc ${classeNote(noteDe(x))}">${noteDe(x) ?? '?'}</span><span><b>${esc(x.n)}</b><small>${esc(x.p || nomSys(x.s))}</small></span><span class="j">${jours(x) ? jours(x) + ' jours' : ''}</span></li>`).join('');
   if ($('#casc')) $('#casc').innerHTML = cascade(premiers);
   if ($('#lev')?.firstChild) recalculer(); // les besoins cités suivent la liste
-  $('#systemes').innerHTML = SYS.map((s, i) => {
+  if (enCarte) dessinerCarte();
+  else $('#systemes').innerHTML = SYS.map((s, i) => {
     const l = items.filter(x => x.s === s.n).sort((a, b) => !!a.sup - !!b.sup || parNote(a, b)), o = ouverts.has(s.n);
     const vus = l.filter(x => x.touche).length;
     return `<div class="sys ${o ? 'o' : ''}" id="sys-${i}"><button type="button" data-s="${esc(s.n)}" aria-expanded="${o}"><h3>${esc(s.n)}</h3><span class="q">${pl(vivants(s.n).length, 'besoin')}${vus ? ` · ${vus} choix` : ''}</span><span class="fl" aria-hidden="true">›</span><small>${esc(s.but)}</small></button><div class="bes">${l.map(besoinHTML).join('')}<button type="button" class="aj" data-aj="${esc(s.n)}">＋ Ajouter un besoin</button></div></div>`;
   }).join('');
-  $('#tout').textContent = ouverts.size === SYS.length ? 'Tout replier' : 'Tout déplier';
+  if (!enCarte) $('#tout').textContent = ouverts.size === SYS.length ? 'Tout replier' : 'Tout déplier';
   const c = changes().length;
   $('#origine').disabled = !c;
-  $('#zone-texte').textContent = c ? `Attention : cela efface pour toute l'entreprise ${c > 1 ? `les ${c} choix faits` : 'le choix fait'} par ${liste(auteurs()) || 'vous'}.` : 'La liste est exactement celle que Stéphane vous a envoyée.';
+  $('#zone-texte').textContent = c ? `Attention : cela efface pour toute l'entreprise ${c > 1 ? `les ${c} choix faits` : 'le choix fait'} par ${liste(auteurs()) || 'vous'}.` : `La ${enCarte ? 'carte' : 'liste'} est exactement celle que Stéphane vous a envoyée.`;
   compteur();
-  if (focus) (focus.id ? $(`#systemes [data-id="${focus.id}"] [data-a="${focus.a}"]`) : [...document.querySelectorAll('.sys>button')].find(b => b.dataset.s === focus.s))?.focus({ preventScroll: true });
+  if (focus) (focus.k ? $(`#mm [data-k="${focus.k}"]`) : focus.id ? $(`${ici} [data-id="${focus.id}"] [data-a="${focus.a}"]`) : [...document.querySelectorAll('.sys>button')].find(b => b.dataset.s === focus.s))?.focus({ preventScroll: true });
 }
 
 /* ---------- Le gain : ce qu'un besoin de la liste pourrait rapporter ----------
@@ -540,7 +726,7 @@ function dessinerMain(oui) {
   for (const q of ['#niv', '#mo', '#amb']) $(q).hidden = !oui;
   if (!oui) return;
   const champ = (k, nom, v) => `<label>${esc(nom)}<input data-g="${esc(k)}" inputmode="decimal" autocomplete="off" value="${v == null ? '' : fr(v)}"></label>`, gr = mainOeuvre()?.gr || [];
-  $('#mo').innerHTML = `<h3>Premier pas : le temps rendu à l'équipe</h3><p>Le temps passé chaque semaine sur des tâches répétitives de la liste, et ce qu'on pourrait en rendre.</p>
+  $('#mo').innerHTML = `<h3>Premier pas : le temps rendu à l'équipe</h3><p>Le temps passé chaque semaine sur des tâches répétitives de la carte, et ce qu'on pourrait en rendre.</p>
 <fieldset class="choix ecran"><legend>Ce temps, vous en faites quoi ?</legend><label><input type="radio" name="usage" value="0"${frais() ? '' : ' checked'}><span>Faire plus avec la même équipe</span></label><label><input type="radio" name="usage" value="1"${frais() ? ' checked' : ''}><span>Éviter une dépense : embauche ou sous-traitance</span></label></fieldset><div id="mo-res"></div>
 <details class="ecran"><summary>Corriger ces chiffres</summary><div class="sais">${['personnes', ...(gr.length > 1 ? ['experts'] : []), 'coutPersonne', 'rendu', 'ambition'].map(k => champ(k, k === 'personnes' && gr.length > 1 ? 'Personnes au commerce et à la gestion' : NOMS[k], G(k))).join('')}${gr.flatMap(g => g.t.map(t => champ(t.k, t.n + ', en heures par semaine', heuresDe(t)))).join('')}</div></details>`;
 }
@@ -551,7 +737,7 @@ function recalculerMain() {
   const deux = m.gr.length > 1, st = (...k) => k.every(x => x in tapes) ? 'corrigé par vous' : 'supposé', corrige = m.gr.some(g => g.t.some(t => t.k in tapes));
   $('#mo-res').innerHTML = `<h4>En temps</h4><div class="quatre"><div><b>${h1(m.sem)} h</b>rendues par personne et par semaine</div><div><b>${fr(m.qui)}</b>personnes concernées</div><div><b>${fr(arrondi(m.an))} h</b>rendues par an, sur ${SEMAINES} semaines</div><div><b>${h1(m.postes)}</b>${m.postes < 2 ? 'équivalent temps plein' : 'équivalents temps plein'}</div></div>
 <h4>En argent</h4><div class="pas3"><div><b>${euros(m.masse)}</b>par an : le coût de ces ${fr(m.qui)} personnes, à ${fr(G('coutPersonne'))}\u00a0€ chacune (${comptes() && !('coutPersonne' in tapes) ? 'calculé avec vos comptes' : st('coutPersonne')})</div><div><b>${euros(m.coutAvant)}</b>passent dans ces tâches, soit ${fr(Math.round(100 * m.avant / (m.qui * 35 * SEMAINES)))} % de leur semaine</div><div class="res3"><b>${euros(m.gain)}</b>${frais() ? 'de dépenses évitées' : 'de travail en plus possible'} par an, si on rend ${fr(G('rendu') ?? 0)} % de ce temps (${st('rendu')})</div></div>
-<h4>D'où viennent ces heures</h4><table class="tach"><thead><tr><th>Besoin de la liste</th><th>Aujourd'hui, par personne et par semaine</th><th>Rendu par an, à tous</th></tr></thead><tbody>${m.gr.map(g => `<tr class="grp"><td colspan="3">${fr(g.qui)} ${g.k === 'experts' ? `experts sur les projets et les services managés (${'experts' in tapes ? 'corrigé par vous' : `calculé : les ${fr(100 - G('partMissions'))} % qui ne seraient pas en mission chez un client`})` : `personnes${deux ? ' au commerce et à la gestion' : ''} (${st('personnes')})`}</td></tr>${g.t.map(t => `<tr><td>${esc(t.n)}</td><td>${h1(heuresDe(t) || 0)} h</td><td>${fr(arrondi((heuresDe(t) || 0) * g.qui * SEMAINES * (G('rendu') ?? 0) / 100))} h</td></tr>`).join('')}`).join('')}</tbody></table>
+<h4>D'où viennent ces heures</h4><table class="tach"><thead><tr><th>Besoin de la carte</th><th>Aujourd'hui, par personne et par semaine</th><th>Rendu par an, à tous</th></tr></thead><tbody>${m.gr.map(g => `<tr class="grp"><td colspan="3">${fr(g.qui)} ${g.k === 'experts' ? `experts sur les projets et les services managés (${'experts' in tapes ? 'corrigé par vous' : `calculé : les ${fr(100 - G('partMissions'))} % qui ne seraient pas en mission chez un client`})` : `personnes${deux ? ' au commerce et à la gestion' : ''} (${st('personnes')})`}</td></tr>${g.t.map(t => `<tr><td>${esc(t.n)}</td><td>${h1(heuresDe(t) || 0)} h</td><td>${fr(arrondi((heuresDe(t) || 0) * g.qui * SEMAINES * (G('rendu') ?? 0) / 100))} h</td></tr>`).join('')}`).join('')}</tbody></table>
 <p class="note">${corrige ? 'Les autres heures par tâche sont supposées' : 'Toutes les heures par tâche sont supposées'}, à remplacer par les vôtres. Repère : une <a href="https://www.adobe.com/content/dam/dx-dc/pdf/fr/the-future-of-time-fr.pdf" target="_blank" rel="noopener noreferrer">enquête Adobe de 2021</a>, menée dans sept pays dont la France, estime qu'un tiers de la semaine part dans des tâches peu importantes. Ce temps devient un gain s'il sert à autre chose, comme vendre ou suivre vos clients, ou s'il évite une embauche. L'un ou l'autre : il ne compte qu'une fois.</p>`;
 }
 /* L'ambition : la même équipe, une fois presque toute la liste construite. Elle comprend le premier pas. */
@@ -560,8 +746,8 @@ function dessinerAmbition(total) {
   const a = fr(G('ambition') ?? 0), st = 'ambition' in tapes ? 'corrigé par vous' : 'supposé', cap = fr(Math.round(m.capacite * 100)), lien = (u, t) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
   const nb = new Set([...m.gr.flatMap(g => g.t.map(t => t.n)), ...leviers().filter(l => l.id === 'jours' && l.gain != null).map(l => besoinDe(l.id)?.n)].filter(Boolean)).size;
   const eff = G('effectif'), qui = eff > m.qui ? `${fr(m.qui)} personnes sur ${fr(eff)}` : `les ${fr(m.qui)} personnes concernées`; // jamais toute l'entreprise si le calcul n'en prend qu'une partie
-  $('#niv').innerHTML = `<div><span>Le premier pas</span><b>${euros(total)}</b>par an, avec ${nb} besoins de la liste</div><div class="res3"><span>L'ambition, une fois l'entreprise structurée</span>${frais() ? `<b>${euros(m.ambition)}</b>par an d'embauches ou de sous-traitance évitées pendant que l'activité grandit${comptes() ? `, avec le temps rendu à ${qui}` : ''}` : `<b>+ ${cap} % de capacité</b>estimation pour ${qui}, soit environ ${euros(m.ambition)} de temps rendu par an`}</div>${!frais() && eco().humain ? `<p style="grid-column:1/-1;max-width:none;margin:2px 0">Ce temps rendu pourrait aller là où l'humain est indispensable : définir une structure, porter une vision, parler avec d'autres humains. Par exemple : ${esc(eco().humain)}.</p>` : ''}`;
-  $('#amb').innerHTML = `<h3>L'ambition : faire plus avec la même équipe</h3><p>Quand l'essentiel de la liste est en place et que ${comptes() ? `${qui} travaillent` : 'toute l\'équipe travaille'} avec l'IA, sur le même système. Ce niveau comprend déjà le temps rendu du premier pas.</p>
+  $('#niv').innerHTML = `<div><span>Le premier pas</span><b>${euros(total)}</b>par an, avec ${nb} besoins de la carte</div><div class="res3"><span>L'ambition, une fois l'entreprise structurée</span>${frais() ? `<b>${euros(m.ambition)}</b>par an d'embauches ou de sous-traitance évitées pendant que l'activité grandit${comptes() ? `, avec le temps rendu à ${qui}` : ''}` : `<b>+ ${cap} % de capacité</b>estimation pour ${qui}, soit environ ${euros(m.ambition)} de temps rendu par an`}</div>${!frais() && eco().humain ? `<p style="grid-column:1/-1;max-width:none;margin:2px 0">Ce temps rendu pourrait aller là où l'humain est indispensable : définir une structure, porter une vision, parler avec d'autres humains. Par exemple : ${esc(eco().humain)}.</p>` : ''}`;
+  $('#amb').innerHTML = `<h3>L'ambition : faire plus avec la même équipe</h3><p>Quand l'essentiel de la carte est en place et que ${comptes() ? `${qui} travaillent` : 'toute l\'équipe travaille'} avec l'IA, sur le même système. Ce niveau comprend déjà le temps rendu du premier pas.</p>
 <div class="pas3" style="margin-top:14px"><div><b>${a} %</b>de la semaine rendue, soit ${h1(m.hAmb)} h par personne (${st})</div><div><b>+ ${cap} %</b>de capacité : le même travail tient dans ${fr(100 - (G('ambition') ?? 0))} % du temps, le reste est disponible</div><div class="res3"><b>${euros(m.ambition)}</b>par an : la valeur de ce temps pour ${fr(m.qui)} personnes, soit ${fr(arrondi(m.anAmb))} h</div></div>
 <p class="note">Pourquoi ${a} % : ${lien('https://www.mckinsey.com/mgi/reports/the-economic-potential-of-generative-ai-the-next-productivity-frontier', 'McKinsey')} estimait en 2023 que la technologie pourrait automatiser des activités qui prennent 60 à 70 % du temps de travail. C'est un potentiel technique, pas un résultat constaté. ${lien('https://economics.mit.edu/news/study-finds-chatgpt-boosts-worker-productivity-some-writing-tasks', 'Une expérience du MIT')} a mesuré 40 % de temps en moins sur des tâches de rédaction. Sur une tâche précise, l'effet peut être plus fort : un compte rendu qui passe d'une heure à un quart d'heure, c'est quatre fois plus de comptes rendus dans le même temps.</p>`;
 }
@@ -614,31 +800,57 @@ function compteur() {
   const c = changes().length;
   $('#cpt').innerHTML = probleme && attente.size ? `<b>${probleme}</b>` : c ? `<b>${c} choix</b><span> par ${esc(liste(auteurs()))}</span> · ${attente.size ? 'enregistrement…' : 'enregistré'}` : 'Rien de modifié<span> pour le moment</span>';
 }
-function ouvrir(s) { ouverts.add(s); afficher(); $('#sys-' + SYS.findIndex(x => x.n === s)).scrollIntoView(); }
+function ouvrir(s) {
+  if (enCarte) { if (petit.matches) return zoomer(s); plies.delete(s); afficher(); const b = $(`#mm [data-br="${s}"]`); b.scrollIntoView({ block: 'center' }); return $('.sy', b).focus({ preventScroll: true }); }
+  ouverts.add(s); afficher(); $('#sys-' + SYS.findIndex(x => x.n === s)).scrollIntoView(); }
 let minuteur;
 let defaire = null;
 function avis(t, annulable) { defaire = annulable || null; const a = $('#avis'); $('span', a).textContent = t; $('#annuler').hidden = !annulable; a.hidden = false; clearTimeout(minuteur); minuteur = setTimeout(() => { a.hidden = true; }, annulable ? 15000 : 4000); }
 
 function resume() {
   const L = [], mot = $('#mot').value.trim();
-  const f = x => `${x.n} (${x.s}${x.v ? ', ' + VAL[x.v] : ''})${x.c ? ' : ' + x.c : ''}`;
+  const ou = x => estAjout(x, 'y') ? 'nouveau système' : x.de ? `détail de « ${items.find(b => b.id === x.de)?.n} »` : nomSys(x.s);
+  const f = x => `${x.n} (${ou(x)}${x.v ? ', ' + VAL[x.v] : ''})${x.c ? ' : ' + x.c : ''}`;
   const part = (t, garde, fn) => { const a = changes().filter(garde); if (a.length) L.push(t, ...a.map(x => '- ' + fn(x)), ''); };
   if (mot) L.push(mot, '');
   part('AJOUTÉS', x => x.ajout, f);
   part('MODIFIÉS', x => x.mod && !x.sup, x => { const b = deBase(x.id); return (b.n !== x.n ? b.n + ' → ' : '') + f(x); });
-  part('SUPPRIMÉS', x => x.sup, x => `${x.n} (${x.s})`);
-  part('VALIDÉS', x => x.ok && !x.sup, x => `${x.n} (${x.s})`);
+  part('SUPPRIMÉS', x => x.sup, x => `${x.n} (${ou(x)})`);
+  part('VALIDÉS', x => x.ok && !x.sup, x => `${x.n} (${ou(x)})`);
   return L.join('\n').trim();
 }
 
 /* ---------- Actions ---------- */
+const lireEdition = (carte, it) => ({ ...it, n: $('.e-n', carte).value.trim(), c: $('.e-c', carte).value.trim(), ...(it.v ? { v: +($('[data-v].on', carte)?.dataset.v || it.v) } : {}) });
+/* Les boutons d'un besoin, dans la liste comme dans la fiche de la carte. */
+function agir(b) {
+  const carte = b.closest('.b'); if (!carte) return;
+  const it = items.find(x => x.id === carte.dataset.id), a = b.dataset.a;
+  if (b.dataset.v) { carte.querySelectorAll('[data-v]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); return; }
+  if (a === 'ok') return enregistrer({ ...it, ok: !it.ok });
+  if (a === 'det') return creer('d', { de: it.id });
+  if (a === 'del') {
+    const suite = it.ajout ? descendance(it.id) : [];
+    enregistrer({ ...it, sup: true });
+    if (it.ajout) avis(estBesoin(it) ? 'Besoin supprimé.' : 'Branche supprimée.', () => [it, ...suite].forEach(enregistrer));
+    return;
+  }
+  if (a === 'undel') return enregistrer({ ...it, sup: false });
+  if (a === 'edit') { if (neuf) neuf = null; enEdition = it.id; afficher(); return $(`[data-id="${it.id}"] .e-n`).focus(); }
+  if (a === 'cancel') { neuf = enEdition = null; return afficher(); }
+  if (a === 'save') {
+    const x = lireEdition(carte, it); if (!x.n) return $('.e-n', carte).focus();
+    neuf = enEdition = null; enregistrer(x);
+  }
+}
 function brancher() {
   /* La barre fixe change de hauteur (une ou deux lignes) : le bas de page garde toujours cette place. */
   new ResizeObserver(() => { const h = $('.barre').offsetHeight; if (h) document.documentElement.style.setProperty('--barre', h + 'px'); }).observe($('.barre'));
   $('#carte').onclick = e => { const b = e.target.closest('[data-s]'); if (b) ouvrir(b.dataset.s); };
-  $('#tout').onclick = () => { ouverts = ouverts.size === SYS.length ? new Set() : new Set(SYS.map(s => s.n)); afficher(); };
+  $('#tout').onclick = () => { if (enCarte) { plies = plies.size ? new Set() : new Set(systemes().map(s => s.k)); choisi = null; return afficher(); } ouverts = ouverts.size === SYS.length ? new Set() : new Set(SYS.map(s => s.n)); afficher(); };
   $('#pdf').onclick = () => window.print();
-  $('#systemes').onclick = e => {
+  if (enCarte) brancherCarte();
+  else $('#systemes').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.s) { ouverts.has(b.dataset.s) ? ouverts.delete(b.dataset.s) : ouverts.add(b.dataset.s); return afficher(); }
     if (b.dataset.aj) {
@@ -646,25 +858,13 @@ function brancher() {
       neuf = { id, s: b.dataset.aj, n: '', v: 2, g: null, p: '', c: '', ajout: true };
       enEdition = id; afficher(); const i = $(`[data-id="${id}"] .e-n`); i.focus({ preventScroll: true }); return i.scrollIntoView({ block: 'center' });
     }
-    const carte = b.closest('.b'); if (!carte) return;
-    const it = items.find(x => x.id === carte.dataset.id), a = b.dataset.a;
-    if (b.dataset.v) { carte.querySelectorAll('[data-v]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); return; }
-    if (a === 'ok') return enregistrer({ ...it, ok: !it.ok });
-    if (a === 'del') { enregistrer({ ...it, sup: true }); if (it.ajout) avis('Besoin supprimé.', () => enregistrer(it)); return; }
-    if (a === 'undel') return enregistrer({ ...it, sup: false });
-    if (a === 'edit') { if (neuf) neuf = null; enEdition = it.id; afficher(); return $(`[data-id="${it.id}"] .e-n`).focus(); }
-    if (a === 'cancel') { neuf = enEdition = null; return afficher(); }
-    if (a === 'save') {
-      const n = $('.e-n', carte).value.trim(); if (!n) return $('.e-n', carte).focus();
-      const x = { ...it, n, c: $('.e-c', carte).value.trim(), v: +($('[data-v].on', carte)?.dataset.v || it.v) };
-      neuf = enEdition = null; enregistrer(x);
-    }
+    agir(b);
   };
   const dO = $('#d-origine'), dE = $('#d-envoi');
   let vue0 = 0; // ce que la personne a sous les yeux quand elle confirme
   const montrer = () => {
     vue0 = revision;
-    $('#do-p').textContent = `La liste redeviendra exactement celle que Stéphane a envoyée, pour vous et pour tous vos collègues. Sera effacé :`;
+    $('#do-p').textContent = `La ${enCarte ? 'carte' : 'liste'} redeviendra exactement celle que Stéphane a envoyée, pour vous et pour tous vos collègues. Sera effacé :`;
     $('#do-l').textContent = changes().map(x => `${x.n} : ${etats(x).join(', ')}${auteur(x) ? ' par ' + auteur(x) : ''}`).join('\n');
   };
   $('#origine').onclick = async () => { neuf = enEdition = null; if (attente.size) await vider(); afficher(); $('#do-err').textContent = ''; montrer(); dO.showModal(); };
@@ -675,10 +875,10 @@ function brancher() {
       recevoir(await api('/origine', { revision: vue0 })); dO.close();
       avis('La version de Stéphane est rétablie.', async () => {
         try { recevoir(await api('/origine/annuler', {})); avis('Le travail est revenu.'); }
-        catch (x) { avis(x.statut === 409 ? 'Un collègue a repris la liste depuis : écrivez à Stéphane, il a gardé une copie.' : 'Pas de réseau. Stéphane a gardé une copie, il peut tout remettre.'); }
+        catch (x) { avis(x.statut === 409 ? 'Un collègue a repris le travail depuis : écrivez à Stéphane, il a gardé une copie.' : 'Pas de réseau. Stéphane a gardé une copie, il peut tout remettre.'); }
       });
     } catch (x) {
-      if (x.statut === 409) { try { recevoir(await api('/travail')); montrer(); } catch (_) { /* l'essai suivant le dira */ } $('#do-err').textContent = 'Un collègue vient de changer quelque chose. Voici la liste à jour : relisez avant de confirmer.'; }
+      if (x.statut === 409) { try { recevoir(await api('/travail')); montrer(); } catch (_) { /* l'essai suivant le dira */ } $('#do-err').textContent = 'Un collègue vient de changer quelque chose. Voici le travail à jour : relisez avant de confirmer.'; }
       else $('#do-err').textContent = 'Rien n\'a été effacé : la connexion ne répond pas. Réessayez dans un instant.';
     }
     b.disabled = false;
@@ -714,7 +914,7 @@ function brancher() {
     try {
       const r = await api('/inviter', { prenom, nom, poste, ...(champ ? { mail } : {}) });
       $('#di-titre').textContent = r.mail ? `Le mail pour ${r.prenom} est parti` : r.mail === false ? 'Le mail n\'est pas parti' : `Le lien de ${r.prenom} est prêt`;
-      $('#di-suite').textContent = r.mail ? `Envoyé à ${mail}. S'il n'arrive pas d'ici quelques minutes, regardez dans les indésirables ou transmettez-lui ce lien.` : r.mail === false ? `Le lien de ${r.prenom} est bien créé : copiez-le et envoyez-le-lui vous-même.` : 'Copiez ce lien et envoyez-le-lui vous-même : il ouvre la même liste que la vôtre.'; $('#di-lien').value = r.lien; $('#di-copier').textContent = 'Copier le lien';
+      $('#di-suite').textContent = r.mail ? `Envoyé à ${mail}. S'il n'arrive pas d'ici quelques minutes, regardez dans les indésirables ou transmettez-lui ce lien.` : r.mail === false ? `Le lien de ${r.prenom} est bien créé : copiez-le et envoyez-le-lui vous-même.` : 'Copiez ce lien et envoyez-le-lui vous-même : il ouvre la même page que la vôtre.'; $('#di-lien').value = r.lien; $('#di-copier').textContent = 'Copier le lien';
       $('#di-form').hidden = true; $('#di-ok').hidden = false; $('#di-titre').focus();
     } catch (x) {
       err.textContent = x.apercu ? 'Ceci est un aperçu : l\'invitation fonctionnera sur la page en ligne.' : x.statut === 400 ? `Vérifiez le prénom et le nom (des lettres), le poste${champ ? ' et l\'adresse mail' : ''}.` : x.statut === 409 ? `Beaucoup de collègues sont déjà invités : écrivez à Stéphane, ${MAIL}.` : x.statut === 429 ? 'Trop d\'invitations d\'un coup : réessayez dans dix minutes.' : 'Le lien n\'a pas pu être créé. Réessayez dans un instant.';
@@ -754,8 +954,8 @@ function suivre() {
   const attendre = () => { clearTimeout(minuterie); if (ouverte && devant) minuterie = setTimeout(parcourir, 2000); };
   const compter = e => { if (e.isTrusted && vu + (vuDepuis ? Date.now() - vuDepuis : 0) >= 10000) ouvrir(); };
   gestes.forEach(g => addEventListener(g, compter, { passive: true }));
-  // Parcourue : un onglet touché, un système déplié, la liste modifiée, ou deux secondes sur la liste.
-  addEventListener('click', e => { if (e.isTrusted && e.target.closest('nav a, #carte [data-s], #tout, #systemes button')) parcourir(); }, true);
+  // Parcourue : un onglet touché, un système déplié, la carte modifiée, ou deux secondes sur la carte.
+  addEventListener('click', e => { if (e.isTrusted && e.target.closest('nav a, #carte [data-s], #tout, #systemes button, #mm button')) parcourir(); }, true);
   const vue = new IntersectionObserver(l => { devant = l[l.length - 1].isIntersecting; attendre(); }, { rootMargin: '-45% 0px' });
   vue.observe($('#liste'));
   // Temps actif : page à l'écran et un geste dans la dernière minute. Le numéro de visite
