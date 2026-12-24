@@ -293,13 +293,18 @@ pre{white-space:pre-wrap;font:14.5px/1.5 var(--fx),system-ui,sans-serif;backgrou
 .roles,.acces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.acces{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}:is(.roles,.acces)>div{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:15px 17px;font-size:15px}:is(.roles,.acces) h4{font:700 18px/1.25 var(--ft),system-ui,sans-serif;margin:0 0 5px}:is(.roles,.acces) p,.semaine p{color:var(--doux)}.roles .moi{background:var(--p-pale)}.acces .haut-a{grid-column:1/-1;border:2px solid var(--p-texte);text-align:center}
 #methode .note+.deux{margin-top:18px}
 .change{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-weight:600}.change li{display:flex;gap:10px;align-items:baseline}.change li::before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:var(--p)}
+.chiffres{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.chiffres li{border-top:4px solid var(--p);padding-top:10px}.chiffres b{display:block;font:700 clamp(24px,3vw,32px)/1.1 var(--ft),system-ui,sans-serif}.chiffres li>span:not(.src){display:block;color:var(--doux);font-size:15px;line-height:1.35;margin:4px 0 6px}
+.vus h3{margin-bottom:8px}.vus ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vus li{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:15px 17px}.vus small{display:block;margin-top:6px;color:var(--doux);font-size:14px}
+.juste{background:var(--p-pale);border-radius:var(--r);padding:18px 20px}.juste b{font:700 20px/1.25 var(--ft),system-ui,sans-serif}.juste p{color:var(--doux);margin:3px 0 12px}.juste p:empty{display:none}#j-ok{margin:0;color:var(--texte);font-weight:600;outline:0}.juste textarea{width:100%;margin:8px 0 10px}
+.marches{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}.marches li{background:var(--carte);border:1px solid var(--ligne);border-top:5px solid var(--p);border-radius:var(--r) var(--r) 0 0;padding:14px 15px;min-height:130px}.marches li:nth-child(2){min-height:165px}.marches li:nth-child(3){min-height:200px}.marches li:nth-child(4){min-height:235px;background:var(--p);color:var(--sur-p);border-color:var(--p)}.marches b{display:block;font:700 18px/1.25 var(--ft),system-ui,sans-serif;margin-bottom:5px}.marches span{font-size:15px;line-height:1.4;color:var(--doux)}.marches li:nth-child(4) span{color:inherit}
+.volet .boucle{color:var(--texte)}#d-humain{margin-top:12px}#d-humain a{color:var(--p-texte)}
 .fiche1{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px}.fiche1>div{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:15px 17px;font-size:15px}.fiche1 h4{font:700 18px/1.25 var(--ft),system-ui,sans-serif;margin:0 0 5px}.fiche1 p{color:var(--doux)}.fiche1 .mentions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mentions i{font-style:normal;font-size:13.5px;font-weight:600;color:var(--texte);background:var(--p-pale);border-radius:99px;padding:3px 11px}.mentions .non{background:none;box-shadow:inset 0 0 0 1.5px var(--texte)}
 .semaine{list-style:none;margin:0 0 8px;padding:0;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r)}.semaine li{display:grid;grid-template-columns:130px minmax(0,1fr) 250px;gap:4px 20px;padding:13px 18px;font-size:15px;align-items:center}.semaine li+li{border-top:1px solid var(--ligne)}.semaine .q{color:var(--p-texte)}.semaine div>b{font:700 17px/1.3 var(--ft),system-ui,sans-serif}.semaine li>span{display:flex;flex-wrap:wrap;gap:6px}.semaine i{font-style:normal;font-size:13.5px;font-weight:600;background:var(--p-pale);border-radius:99px;padding:3px 11px}.semaine .plus-tard{border-top-style:dashed!important}
 .portes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.portes a{display:block;height:100%;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:18px;color:inherit;text-decoration:none}.portes a:hover{border-color:var(--p-texte)}.portes b{display:flex;justify-content:space-between;font:700 20px/1.25 var(--ft),system-ui,sans-serif;margin-bottom:6px}.portes b::after{content:"→";color:var(--p-texte)}.portes span{color:var(--doux);font-size:15px}
 .neuf .cap .local{grid-column:1/-1}.volet .cap{margin:0}.autre a,.w-suite a:not(.bt),#methode .note a{color:var(--p-texte)}.volet .suivant{margin:0}.gestes{margin-bottom:14px}.note-effort{margin-top:14px}#liste .lgd+.sous{margin-top:14px}#cap-carte+.outils{margin-top:14px}
 .w-suite{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:26px;padding-top:22px;border-top:1px solid var(--ligne)}.w-suite .bt{border-radius:var(--r);padding:13px 20px;font-size:17px;gap:10px}.w-suite .bt small{color:var(--doux);font-weight:400;font-size:14px}.w-suite .bt::after{content:"→"}.w-suite a:not(.bt){min-height:44px;display:inline-flex;align-items:center}
-@media screen and (max-width:760px){.hero,.volet,.portes{grid-template-columns:minmax(0,1fr)}.hero{padding-bottom:20px}.hero .fin .bt{flex:1 1 100%}.hero .qui-suis{flex-direction:row;align-items:center;padding:12px 14px}.hero .qui-suis img{width:56px;height:56px}.volet{padding:26px 0;gap:14px}.volet>blockquote{padding:16px 18px}.portes{gap:8px}.portes a{padding:14px 16px}.roles,.acces,.fiche1{grid-template-columns:minmax(0,1fr);gap:8px}.semaine li{grid-template-columns:minmax(0,1fr);padding:12px 14px}.chemin{grid-template-columns:minmax(0,1fr);gap:0}.chemin li{border-top:0;border-left:4px solid var(--p);padding:6px 0 6px 14px}}
-@media print{.hero,.volet{padding:8px 0;gap:8px 20px}.hero{grid-template-columns:minmax(0,1fr) 190px}.hero h1{font-size:25px;margin:0 0 6px}.hero .qui-suis{padding:10px}.promesse{font-size:14px}.hero .intro,.volet p,.portes span,.volet>blockquote>span{font-size:10.5px}.volet>blockquote{padding:10px 12px}.volet>blockquote b{font-size:13px}.chemin b,.portes b,:is(.roles,.acces) h4,.semaine div>b{font-size:12px}.chemin span,:is(.roles,.acces)>div,.semaine li{font-size:10.5px;line-height:1.35}.semaine i{font-size:9.5px;padding:1px 7px}.fiche1{gap:6px}.fiche1>div{padding:7px 9px;font-size:10.5px;break-inside:avoid}.fiche1 h4{font-size:12px}.fiche1 .mentions{margin-top:4px}.mentions i{font-size:9.5px;padding:1px 7px}.semaine li{padding:5px 10px;break-inside:avoid}.roles,.acces{gap:6px;margin-bottom:6px}:is(.roles,.acces)>div{padding:7px 9px;break-inside:avoid}.portes a{padding:8px 10px}.pg>section>h2:first-of-type{font-size:18px}.pg>section:first-child{padding-top:10px}.portes b::after{content:none}.neuf #roadmap{break-before:page}.neuf #roadmap .enc.large{break-inside:auto}.neuf .gt{break-after:avoid}}
+@media screen and (max-width:760px){.hero,.volet,.portes{grid-template-columns:minmax(0,1fr)}.hero{padding-bottom:20px}.hero .fin .bt{flex:1 1 100%}.hero .qui-suis{flex-direction:row;align-items:center;padding:12px 14px}.hero .qui-suis img{width:56px;height:56px}.volet{padding:26px 0;gap:14px}.volet>blockquote{padding:16px 18px}.portes{gap:8px}.portes a{padding:14px 16px}.roles,.acces,.fiche1,.vus ul{grid-template-columns:minmax(0,1fr);gap:8px}.chiffres{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.marches{grid-template-columns:minmax(0,1fr);gap:7px}.marches li:nth-child(n){min-height:0;border-radius:var(--r);border-top-width:1px;border-left:5px solid var(--p);padding:11px 14px}.volet>blockquote,.portes span{display:none}.portes b{margin:0}.marches li:nth-child(1){margin-right:54px}.marches li:nth-child(2){margin-right:36px}.marches li:nth-child(3){margin-right:18px}.semaine li{grid-template-columns:minmax(0,1fr);padding:12px 14px}.chemin{grid-template-columns:minmax(0,1fr);gap:0}.chemin li{border-top:0;border-left:4px solid var(--p);padding:6px 0 6px 14px}}
+@media print{.hero,.volet{padding:8px 0;gap:8px 20px}.hero{grid-template-columns:minmax(0,1fr) 190px}.hero h1{font-size:25px;margin:0 0 6px}.hero .qui-suis{padding:10px}.promesse{font-size:14px}.hero .intro,.volet p,.portes span,.volet>blockquote>span{font-size:10.5px}.volet>blockquote{padding:10px 12px}.volet>blockquote b{font-size:13px}.chemin b,.portes b,:is(.roles,.acces) h4,.semaine div>b{font-size:12px}.chemin span,:is(.roles,.acces)>div,.semaine li{font-size:10.5px;line-height:1.35}.semaine i{font-size:9.5px;padding:1px 7px}.marches li:nth-child(n){min-height:0;padding:7px 9px}.marches b,.vus h3{font-size:12px}.marches span,.vus li,.vus small,.chiffres li>span:not(.src){font-size:10.5px}.vus li{padding:7px 9px}.chiffres b{font-size:16px}.fiche1{gap:6px}.fiche1>div{padding:7px 9px;font-size:10.5px;break-inside:avoid}.fiche1 h4{font-size:12px}.fiche1 .mentions{margin-top:4px}.mentions i{font-size:9.5px;padding:1px 7px}.semaine li{padding:5px 10px;break-inside:avoid}.roles,.acces{gap:6px;margin-bottom:6px}:is(.roles,.acces)>div{padding:7px 9px;break-inside:avoid}.portes a{padding:8px 10px}.pg>section>h2:first-of-type{font-size:18px}.pg>section:first-child{padding-top:10px}.portes b::after{content:none}.neuf #roadmap{break-before:page}.neuf #roadmap .enc.large{break-inside:auto}.neuf .gt{break-after:avoid}}
 @media print{.but,.idees{padding-top:8px}.but,.livre-tete{gap:6px 18px}.but{grid-template-columns:minmax(0,1fr) 200px}.but p,.idees p,.gestes :is(a,div),.gestes span,.pensees>div,.autres>div,.rang,.rang .ici,.trois li,.cinq li,.qui-suis,.cap>div,.suivant>p{font-size:10.5px;line-height:1.4}.gestes,.pensees,.autres,.cinq,.trois{gap:6px}.mythe{gap:6px}.rang h3{font-size:12.5px}.rang{grid-template-columns:150px minmax(0,1fr);gap:4px 14px}.prix .fx{margin:4px 0}.prix .fx b{font-size:14px}.gestes :is(a,div),.pensees>div,.autres>div,.rang,.cinq li,.cap>div,.suivant{padding:8px 10px!important;break-inside:avoid}.gestes b,.pensees h3,.autres h4,.cinq b{font-size:12px;margin-bottom:2px}.gestes b i{width:18px;height:18px;font-size:10px}.qui-suis img{width:42px;height:42px}.idees blockquote{font-size:14.5px;margin:4px 0 2px}.idees cite,.auteur figcaption{font-size:8.5px}.livre-tete{grid-template-columns:minmax(0,1fr) 150px;margin-bottom:8px}.auteur{grid-template-columns:64px 58px;gap:4px 8px}.auteur img{width:64px;height:80px}.livre{height:76px;padding:7px 4px 6px 9px;font-size:9px;background:linear-gradient(90deg,color-mix(in srgb,#000 24%,var(--p)) 0 4px,var(--p) 4px);box-shadow:none}.livre small{font-size:6.5px}.fil{font-size:11.5px;margin-bottom:4px}.gt{margin:10px 0 6px}.cap .fin,.suivant .fin,.lgd{display:none}.cap b.nm{font-size:14px}.neuf #ensemble h3{break-after:avoid}.neuf #ensemble .dabord{break-inside:avoid}.neuf :is(#methode,#gain,#liste){break-before:auto}.neuf :is(#gain,#liste) :is(.lab,h2,.fil,.sous){break-after:avoid}.neuf #methode .pile{gap:8px}.neuf #methode .pile .enc{padding:10px 14px}.neuf #methode .crit{gap:3px 8px;font-size:10px}.neuf #methode .jours{font-size:10px;margin-top:6px}.neuf #methode .jours div{padding:5px 8px}.papier .tg{display:none!important}.suivant{margin-top:8px}.suivant .temps{margin:6px 0 0}.neuf #liste~footer,.neuf footer{padding-block:6px 0;font-size:9.5px}.neuf #methode :is(.lab,h2,.fil,.sous){break-after:avoid}}
 /* la carte du PDF : tout déplié, aux dimensions exactes d'une page A4, sur écran comme sur papier */
 .papier.pret{display:block;position:absolute;left:-9999px;top:0;width:710px}
@@ -497,6 +502,8 @@ ${v2 ? `<li><b>Comprendre et simplifier chaque processus</b>, le valider avec l'
   const partage = 'Vos choix s\'enregistrent tout seuls : vos collègues qui ont leur propre lien les voient, et moi aussi. Pour en faire venir un, touchez « Inviter un collègue ».';
   const zone = `<div class="zone"><div><h3>Revenir à la version envoyée par Stéphane</h3><p id="zone-texte"></p></div><button id="origine" type="button">Tout effacer et revenir au départ…</button></div>`;
   const etapes = `<ol class="chemin"><li><b>Voir</b><span>toute l'entreprise, sur la carte</span></li><li><b>Choisir</b><span>le premier chantier</span></li><li><b>Construire</b><span>avec l'équipe, après avoir compris et simplifié</span></li><li><b>Roder</b><span>six semaines sur le terrain</span></li><li><b>Transmettre</b><span>l'équipe fait évoluer ses systèmes elle-même</span></li></ol>`;
+  /* Ce qu'on sait de l'entreprise, sans la phrase qui annonce la liste. */
+  const situation = moi ? 'Une activité que je construis avec la même méthode : un besoin à la fois, rodé, puis gardé ou coupé.' : (intro.split(/ (?=Voici (?:les|une) |Cette page |Avant de choisir )/)[0]);
   const suite = (p, n, vers) => `<div class="w-suite ecran">${lien(p, `<small>Ensuite</small>${n}`, 'bt', vers)}${p === 'accueil' ? '' : lien('accueil', 'Retour à l\'accueil')}</div>`;
   $('#page').innerHTML = `
 ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas encore été envoyée</div>' : ''}
@@ -531,25 +538,33 @@ ${zone}</section>
 <p class="promesse">${moi ? 'Je construis pour ma propre activité les systèmes que je propose aux entreprises.' : 'Je construis avec votre équipe les systèmes qui font tourner l\'entreprise, pour lui rendre du temps.'}</p>
 <div class="fin ecran">${lien('carte', 'Voir la carte des systèmes', 'bt fort')}${lien('methode', 'Comment ça se passe', 'bt')}</div></div>
 <div class="qui-suis"><img src="/img/stephane-168.jpg" width="96" height="96" alt="Stéphane Wickra, souriant"><span><b>Stéphane Wickra</b>L'IA et l'automatisation, au service de toute l'entreprise.</span></div></section>
-<section class="volet" id="pourquoi"><div><div class="lab">Pourquoi</div>
+<section class="volet un" id="aujourdhui"><div><div class="lab">Aujourd'hui</div>
+<h2>${moi ? 'Voilà où j\'en suis.' : 'Voilà où je pense que vous en êtes.'}</h2>
+<p>${situation}</p></div>
+<ul class="chiffres" id="d-chiffres" hidden></ul>
+<div class="vus" id="d-vus" hidden></div>
+${moi ? '' : `<div class="juste ecran" id="juste"><div id="j-q"><b>Est-ce que je tombe juste ?</b><p>J'ai regardé de l'extérieur, avec des informations publiques. Votre réponse m'arrive directement.</p><div class="fin"><button type="button" data-juste="oui">Oui, c'est ça</button><button type="button" data-juste="non">Pas tout à fait</button></div></div>
+<form id="j-form" hidden><label for="j-mot"><b>Qu'est-ce qui est différent chez vous ?</b></label><textarea id="j-mot" maxlength="2000" placeholder="Un chiffre, une habitude, une priorité…"></textarea><p id="j-err" role="alert"></p><div class="fin"><button type="submit">Envoyer</button><button type="button" data-juste="retour">Annuler</button></div></form>
+<p id="j-ok" role="status" tabindex="-1"></p></div>`}</section>
+<section class="volet" id="pourquoi"><div><div class="lab">Pourquoi changer</div>
 <h2>Pour que l'entreprise ne repose plus sur la mémoire ou l'énergie de quelques personnes.</h2>
-<p>Construire ce système a longtemps demandé trop de temps. Avec l'IA, c'est à portée de main.</p>
 <ul class="change"><li>Du temps pour ce qui compte vraiment</li><li>Un savoir qui reste dans l'entreprise</li><li>Une équipe qui fait évoluer ses outils elle-même</li></ul>
+<p id="d-humain" hidden></p>
 <p class="ecran">${lien('idees', 'Les idées derrière', 'bt')}</p></div>
 <blockquote><b>« Le système fait tourner l'entreprise. Les gens font tourner le système. »</b><span>Michael E. Gerber, <span lang="en">The E-Myth Revisited</span>, traduit de l'anglais</span></blockquote></section>
-<section class="volet un" id="comment"><div><div class="lab">Comment</div>
-<h2>Un chantier à la fois, avec ceux qui le vivent.</h2></div>
-<ol class="chemin court"><li><b>Voir</b></li><li><b>Choisir</b></li><li><b>Construire</b></li><li><b>Roder</b></li><li><b>Transmettre</b></li></ol>
+<section class="volet un" id="comment"><div><div class="lab">Comment on y va</div>
+<h2>Une marche après l'autre, avec ceux qui font le travail.</h2></div>
+<ol class="marches"><li><b>Aujourd'hui</b><span>On part de l'entreprise telle qu'elle est.</span></li><li><b>Un premier chantier</b><span>Un premier besoin tourne, et l'équipe voit ce que ça change.</span></li><li><b>Un besoin après l'autre</b><span>Les systèmes se relient. Chaque chantier sert au suivant.</span></li><li><b>L'équipe est autonome</b><span>Elle fait évoluer ses systèmes elle-même, sans moi.</span></li></ol>
+<p class="boucle"><b>À chaque marche, la même boucle :</b> voir, choisir, construire, roder, transmettre.</p>
 <p class="ecran">${lien('methode', 'La méthode en détail', 'bt')}</p></section>
-<section class="volet un" id="quoi"><div><div class="lab">Quoi</div>
-<h2>Une carte, une roadmap, et un premier chantier.</h2>
-<p>${intro}</p></div>
-<ul class="portes"><li>${lien('carte', '<b>La carte</b><span id="p-carte"></span>')}</li><li>${lien('roadmap', '<b>La roadmap</b><span id="p-roadmap"></span>')}</li><li>${lien('gain', `<b>Le gain</b><span>${gain ? 'Une première estimation, en temps et en euros, à corriger avec vos chiffres' : 'Du temps rendu, un savoir qui se partage, une équipe plus autonome'}</span>`)}</li></ul></section>
-<section class="volet un" id="decision"><div><div class="lab">À vous</div>
-<h2>${moi ? 'Le but : choisir le prochain chantier.' : 'Le but : choisir ensemble le premier chantier.'}</h2></div>
+<section class="volet un" id="decision"><div><div class="lab">${moi ? 'La prochaine marche' : 'Ce que je vous propose'}</div>
+<h2>${moi ? 'Le but : choisir le prochain chantier.' : 'Choisir ensemble le premier chantier.'}</h2></div>
 <div class="cap" id="cap" aria-live="polite"></div>
 <p class="ecran autre">${moi ? 'Un autre besoin est plus urgent ?' : 'Un autre besoin vous paraît plus urgent ?'} ${lien('carte', 'Le choisir sur la carte')}</p>
-<div class="suivant" id="suivant"></div></section></div>
+<div class="suivant" id="suivant"></div></section>
+<section class="volet un" id="quoi"><div><div class="lab">Pour aller plus loin</div>
+<h2>Tout le reste est prêt, si vous voulez creuser.</h2></div>
+<ul class="portes"><li>${lien('carte', '<b>La carte</b><span id="p-carte"></span>')}</li><li>${lien('roadmap', '<b>La roadmap</b><span id="p-roadmap"></span>')}</li><li>${lien('gain', `<b>Le gain</b><span>${gain ? 'Une première estimation, en temps et en euros, à corriger avec vos chiffres' : 'Du temps rendu, un savoir qui se partage, une équipe plus autonome'}</span>`)}</li></ul></section></div>
 <div class="pg" data-pg="idees" hidden><section id="idees" class="idees"><div class="lab">Pourquoi</div>
 <h2>Une idée de 1986, que l'IA met à portée de main.</h2>
 <div class="livre-tete"><div><p>Cette proposition s'appuie sur l'idée d'un livre : <span lang="en" style="white-space:nowrap">E-Myth</span>, « le mythe de l'entrepreneur ».</p>
@@ -782,6 +797,40 @@ function aller(p, vers) {
   if (vers) return $('#' + vers).scrollIntoView({ behavior: 'instant' });
   const t = $(`[data-pg="${p}"] :is(h1,h2)`); t.tabIndex = -1; t.focus({ preventScroll: true }); // le lecteur d'écran annonce la nouvelle page
 }
+/* Le point de départ, sur l'accueil : seulement ce qu'on sait ou qu'on suppose, et chaque chiffre
+   le dit. Sans chiffre sérieux, la situation reste décrite avec des mots. */
+const pluriel = u => { let fini = false; return u.replace(/s$/, '').split(' ').map(m => { fini ||= /^(de|du|des|d'.*|à|en)$/.test(m); return fini || /[sxz]$/.test(m) ? m : m + 's'; }).join(' '); };
+function dessinerDepart() {
+  const m = montres.temps && mainOeuvre(), e = eco(), L = [];
+  const dire = (k, v, t) => L.push(`<li><b>${v}</b><span>${t}</span>${provenance(['', G(k), '', k])}</li>`);
+  if (e.equipe && e.gens) dire('equipe', fr(G('equipe')), esc(pluriel(e.gens)));
+  if (e.clients?.t === 'publié') dire('clients', fr(G('clients')), 'clients');
+  if (e.ca) dire('ca', euros(G('ca')), 'de chiffre d\'affaires');
+  if (m && G('personnes')) dire('personnes', 'environ ' + fr(G('personnes')), 'personnes dont le quotidien pourrait changer');
+  if (m && m.gr[0]?.sem) L.push(`<li><b>${fr(m.gr[0].sem)} h</b><span>par personne et par semaine sur des tâches qui se répètent</span><span class="src">supposé</span></li>`);
+  const u = $('#d-chiffres'); u.hidden = !L.length; u.innerHTML = L.slice(0, 4).join('');
+  // Deux constats tirés de la carte, hors du chantier recommandé, qui a déjà sa place plus bas.
+  const P = ordonner().map(o => o.x).filter(x => x.p && !x.ajout && x.id !== conseil), vus = P.filter((x, i) => P.findIndex(y => y.s === x.s) === i).slice(0, 2), v = $('#d-vus');
+  v.hidden = !vus.length; v.innerHTML = `<h3>Ce que je crois voir</h3><ul>${vus.map(x => `<li><p>${esc(x.p)}</p><small>${esc(nomSys(x.s))} : ${esc(x.n.charAt(0).toLowerCase() + x.n.slice(1))}</small></li>`).join('')}</ul>`;
+  $('#aujourdhui').hidden = !L.length && !vus.length && D.entreprise !== 'Wickra'; // rien de sérieux à dire : on n'invente pas
+  const h = $('#d-humain'); h.hidden = !e.humain;
+  if (e.humain) h.innerHTML = `Le temps rendu pourrait servir à ${esc(e.humain)}.${m?.an ? ` En première estimation, ${fr(arrondi(m.an))} h par an pour l'équipe concernée. ${lien('gain', 'Voir le calcul')}` : ''}`;
+}
+/* « Est-ce que je tombe juste ? » : la réponse part comme un mot à Stéphane, dans les retours. */
+function brancherJuste() {
+  const z = $('#juste'); if (!z) return;
+  const q = $('#j-q'), f = $('#j-form'), ok = $('#j-ok'), err = $('#j-err');
+  const envoyer = async (texte, merci, b) => {
+    b.disabled = true; err.textContent = ''; ok.textContent = '';
+    try { await api('/retours', { texte: 'POINT DE DÉPART\n' + texte }); }
+    catch (x) { if (!x.apercu) { b.disabled = false; (f.hidden ? ok : err).textContent = 'La réponse n\'est pas partie. Réessayez dans un instant.'; return; } merci += ' (Aperçu : rien n\'est envoyé.)'; }
+    b.disabled = false; q.hidden = f.hidden = true; ok.textContent = merci; ok.focus({ preventScroll: true });
+  };
+  z.onclick = e => { const b = e.target.closest('[data-juste]'); if (!b) return;
+    if (b.dataset.juste === 'oui') return envoyer('Oui, c\'est juste.', 'Merci. On peut partir de là.', b);
+    const non = b.dataset.juste === 'non'; q.hidden = non; f.hidden = !non; if (non) $('#j-mot').focus(); };
+  f.onsubmit = e => { e.preventDefault(); const t = $('#j-mot').value.trim(); if (!t) return $('#j-mot').focus(); envoyer('À corriger : ' + t, 'Merci. Je corrige et je reviens vers vous.', $('[type=submit]', f)); };
+}
 /* Au téléphone, ouvrir un système compte comme une page : le geste « retour » ramène à la carte entière. */
 function zoomer(k) { try { history[zoom ? 'replaceState' : 'pushState']({ z: k }, ''); } catch { /* aperçu */ } zoom = k; choisi = null; afficher(); $('#mmz').scrollIntoView(); }
 function dezoomer() { if (choisi) refermer(); zoom = null; afficher(); try { if (history.state?.z) history.back(); } catch { /* aperçu */ } $('#mmz').scrollIntoView(); }
@@ -944,7 +993,7 @@ function afficher() {
   $('#dabord').innerHTML = premiers.map(x => `<li${premier && (premier.sys ? x.s : x.id) === premier.k ? ' class="vert"' : ''}><span class="sc ${classeNote(noteDe(x))}">${noteDe(x) ?? '?'}</span><span><b>${esc(x.n)}</b><small>${esc(x.p || nomSys(x.s))}</small></span><span class="j">${jours(x) ? jours(x) + ' jours' : ''}</span></li>`).join('');
   if ($('#plan')) planifier();
   if ($('#lev')?.firstChild) recalculer(); // les besoins cités suivent la liste
-  if (enCarte) dessinerCarte();
+  if (enCarte) { dessinerCarte(); dessinerDepart(); }
   else $('#systemes').innerHTML = SYS.map((s, i) => {
     const l = items.filter(x => x.s === s.n).sort((a, b) => !!a.sup - !!b.sup || parNote(a, b)), o = ouverts.has(s.n);
     const vus = l.filter(x => x.touche).length;
@@ -1145,7 +1194,7 @@ function ecouterGain() {
     e.target.removeAttribute('aria-invalid');
     if (v === depart(k)) delete tapes[k]; else tapes[k] = v;
     for (const j of document.querySelectorAll(`#gain [data-g="${k}"]`)) if (j !== e.target) j.value = e.target.value;
-    garder(); recalculer();
+    garder(); recalculer(); dessinerDepart();
   });
   $('#gain').addEventListener('change', e => { const k = e.target.dataset.g; if (k) { e.target.removeAttribute('aria-invalid'); for (const j of document.querySelectorAll(`#gain [data-g="${k}"]`)) j.value = G(k) == null ? '' : fr(G(k)); } });
   $('#g-depart').addEventListener('click', () => { tapes = {}; garder(); $('#couts').innerHTML = ''; dessinerGain(); });
@@ -1288,7 +1337,7 @@ function brancher() {
     b.disabled = false; b.textContent = champ ? 'Lui envoyer son lien' : 'Créer son lien';
   };
   $('#di-copier').onclick = async e => { try { await navigator.clipboard.writeText($('#di-lien').value); e.target.textContent = 'Copié'; } catch (_) { $('#di-lien').select(); e.target.textContent = 'Lien sélectionné'; } };
-  if (enCarte) return montrerPage(page);
+  if (enCarte) { brancherJuste(); return montrerPage(page); }
   const liens = [...document.querySelectorAll('nav a')];
   const vue = () => { let ici = liens[0]; for (const l of liens) if ($(l.hash).getBoundingClientRect().top < 160) ici = l; if (ici.classList.contains('ici')) return; liens.forEach(l => l.classList.toggle('ici', l === ici)); const m = ici.parentElement; m.scrollTo({ left: ici.offsetLeft - m.offsetLeft - (m.clientWidth - ici.offsetWidth) / 2 }); }; // au téléphone, l'entrée du menu en cours reste visible
   addEventListener('scroll', vue, { passive: true }); vue();
@@ -1297,7 +1346,7 @@ function brancher() {
 function demarrer(d) {
   D = d; SYS = d.contenu.systemes; revision = d.revision || 0; serveur = d.changements || {};
   enCarte = !d.figee; document.body.classList.toggle('neuf', enCarte);
-  habiller(d.charte || {}); recomposer(); squelette(); brancher(); afficher(); ecouterGain();
+  habiller(d.charte || {}); recomposer(); squelette(); brancher(); afficher(); ecouterGain(); if (enCarte) dessinerDepart();
   if (enCarte) { espaces($('#page')); new MutationObserver(l => { for (const m of l) espaces(m.target); }).observe($('#page'), { childList: true, subtree: true }); }
   if ($('#plan')) {
     $('#plan').addEventListener('toggle', e => { const t = e.target; if (imprime) return; t.open ? trimOuverts.add(t.dataset.t) : trimOuverts.delete(t.dataset.t); }, true);
@@ -1329,7 +1378,7 @@ function suivre() {
   const compter = e => { if (e.isTrusted && vu + (vuDepuis ? Date.now() - vuDepuis : 0) >= 10000) ouvrir(); };
   gestes.forEach(g => addEventListener(g, compter, { passive: true }));
   // Parcourue : un onglet touché, un système déplié, la carte modifiée, ou deux secondes sur la carte.
-  addEventListener('click', e => { if (e.isTrusted && e.target.closest('a[data-p], nav a, .cap button, #carte [data-s], #tout, #systemes button, #mm button')) parcourir(); }, true);
+  addEventListener('click', e => { if (e.isTrusted && e.target.closest('a[data-p], nav a, .cap button, #juste button, #carte [data-s], #tout, #systemes button, #mm button')) parcourir(); }, true);
   const vue = new IntersectionObserver(l => { devant = l[l.length - 1].isIntersecting; attendre(); }, { rootMargin: '-45% 0px' });
   vue.observe($('#liste'));
   // Temps actif : page à l'écran et un geste dans la dernière minute. Le numéro de visite
