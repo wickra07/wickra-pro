@@ -288,9 +288,60 @@ const parNote = (a, b) => (noteDe(b) ?? 0) - (noteDe(a) ?? 0) || !!b.p - !!a.p |
 const classeNote = n => n >= 9 ? 'n9' : n >= 6 ? 'n6' : '';
 const changes = () => items.filter(x => x.touche);
 const etats = x => x.sup ? ['supprimé'] : [x.ajout && 'ajouté', x.mod && 'modifié', x.ok && 'validé'].filter(Boolean);
-const auteur = x => x.moi ? 'vous' : x.par || '';
+/* Tutoiement, réglé page par page (`D.tutoiement`) : la page est écrite au vouvoiement, et
+   ces morceaux de phrase changent. Tout nouveau texte qui vouvoie doit avoir sa ligne ici. */
+const TU = [
+  ['Touchez un système', 'Touche un système'],
+  ['votre équipe supervise', 'ton équipe supervise'],
+  ['mesure chez vous. Vous pouvez déjà les corriger : vos corrections', 'mesure chez toi. Tu peux déjà les corriger : tes corrections'],
+  ['pourraient vous apporter', 'pourraient t\'apporter'],
+  ['Sans vos chiffres', 'Sans tes chiffres'],
+  ['</b>À vous<', '</b>À toi<'],
+  ['Validez ce qui compte, corrigez, ajoutez ce qui manque, supprimez ce qui ne sert pas. Vos choix s\'enregistrent tout seuls : vos collègues', 'Valide ce qui compte, corrige, ajoute ce qui manque, supprime ce qui ne sert pas. Tes choix s\'enregistrent tout seuls : tes collègues'],
+  ['un, touchez «', 'un, touche «'],
+  ['à qui vous transmettez votre lien', 'à qui tu transmets ton lien'],
+  ['Vos visites', 'Tes visites'],
+  ['si vous avez ouvert', 'si tu as ouvert'],
+  ['Votre collègue recevra', 'Ton collègue recevra'],
+  ['vous créez son lien, puis vous le copiez et le lui envoyez vous-même', 'tu crées son lien, puis tu le copies et le lui envoies toi-même'],
+  ['Lien de votre collègue', 'Lien de ton collègue'],
+  ['que vous avez regardé', 'que tu as regardé'],
+  ['Ce qui vous parle, ce qui manque, par où vous commenceriez', 'Ce qui te parle, ce qui manque, par où tu commencerais'],
+  ['revient vers vous', 'revient vers toi'],
+  ['Valeur pour vous', 'Valeur pour toi'],
+  ['Stéphane vous a envoyée', 'Stéphane t\'a envoyée'],
+  ['pour vous et pour tous vos collègues', 'pour toi et pour tous tes collègues'],
+  ['écrivez à Stéphane', 'écris à Stéphane'],
+  ['relisez avant', 'relis avant'],
+  ['Réessayez', 'Réessaie'],
+  ['réessayez', 'réessaie'],
+  ['laissez simplement', 'laisse simplement'],
+  ['Copiez le texte et envoyez-le', 'Copie le texte et envoie-le'],
+  ['Indiquez', 'Indique'],
+  ['regardez dans les indésirables ou transmettez-lui', 'regarde dans les indésirables ou transmets-lui'],
+  ['copiez-le et envoyez-le-lui vous-même', 'copie-le et envoie-le-lui toi-même'],
+  ['Copiez ce lien et envoyez-le-lui vous-même', 'Copie ce lien et envoie-le-lui toi-même'],
+  ['que la vôtre', 'que la tienne'],
+  ['Vérifiez', 'Vérifie'],
+  ['connais pas vos vrais chiffres', 'connais pas tes vrais chiffres'],
+  ['avec les vôtres', 'avec les tiens'],
+  ['par les vôtres', 'par les tiennes'],
+  ['corrigé par vous', 'corrigé par toi'],
+  ['temps de vos', 'temps de tes'],
+  ['vont vos dépenses', 'vont tes dépenses'],
+  ['Chez vous', 'Chez toi'],
+  ['disponible chez vous', 'disponible chez toi'],
+  ['Dans votre métier', 'Dans ton métier'],
+  ['ceux de vos experts', 'ceux de tes experts'],
+  ['avec vos comptes', 'avec tes comptes'],
+  ['vous en faites quoi', 'tu en fais quoi'],
+  ['suivre vos clients', 'suivre tes clients']
+];
+const T = t => D?.tutoiement ? TU.reduce((x, [v, u]) => x.replaceAll(v, u), String(t)) : t;
+const VOUS = () => D?.tutoiement ? 'toi' : 'vous';
+const auteur = x => x.moi ? VOUS() : x.par || '';
 const liste = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' et ' + a.at(-1);
-const auteurs = () => [...new Set(changes().map(auteur).filter(Boolean))].sort((a, b) => (b === 'vous') - (a === 'vous'));
+const auteurs = () => [...new Set(changes().map(auteur).filter(Boolean))].sort((a, b) => (b === VOUS()) - (a === VOUS()));
 
 /* ---------- Affichage ---------- */
 function squelette() {
@@ -301,7 +352,7 @@ function squelette() {
   const gain = !D.figee && Object.keys(montres).length > 0; // aucun gain chiffrable : « Le gain » dit seulement ce qui ne se chiffre pas
   const v2 = D.contenu.version >= 2; // textes « comprendre d'abord » ; les présentations envoyées avant gardent les leurs
   document.title = moi ? 'Stéphane Wickra : systémiser mon activité' : `${D.entreprise} : proposition de Stéphane Wickra`;
-  $('#page').innerHTML = `
+  $('#page').innerHTML = T(`
 ${D.brouillon ? '<div class="brou">Brouillon : cette présentation n\'a pas encore été envoyée</div>' : ''}
 <header class="w"><div class="haut"><div class="nom">${E}</div><span>2027 · ${moi ? 'Stéphane Wickra' : `Proposition de Stéphane Wickra${D.destinataire || D.prenom ? ' pour ' + esc(D.destinataire || D.prenom) : ''}`}</span></div>
 <h1>${esc(D.contenu.titre || `Systémiser ${D.entreprise} en 2027, avec toute l'équipe.`)}</h1>
@@ -358,14 +409,14 @@ ${D.figee ? '' : `<section id="gain"><div class="lab"><b>03</b>Le gain</div>${ga
 <div id="systemes"></div>
 <div class="zone"><div><h3>Revenir à la version envoyée par Stéphane</h3><p id="zone-texte"></p></div><button id="origine" type="button">Tout effacer et revenir au départ…</button></div></section>
 </main>
-<footer class="w"><span class="sig"><i></i><span><b>Stéphane Wickra</b> · <a href="https://wickra.pro">wickra.pro</a> · <a href="mailto:${MAIL}">${MAIL}</a></span></span><span>${moi ? '' : `Proposition indépendante, préparée à partir d'informations publiques sur ${E}. `}Cette page n'est pas référencée ; toute personne à qui vous transmettez votre lien peut l'ouvrir. <span class="ecran">${D.interne ? 'Vos visites depuis ce navigateur ne sont pas comptées.' : 'Stéphane voit si vous avez ouvert et parcouru cette page, sans cookie ni outil tiers.'}</span></span></footer>
+<footer class="w"><span class="sig"><i></i><span><b>Stéphane Wickra</b> · <a href="https://wickra.pro">wickra.pro</a> · <a href="mailto:${MAIL}">${MAIL}</a></span></span><span>${moi ? '' : D.ancienClient ? `Proposition indépendante de Stéphane, qui a déjà travaillé avec ${E}. ` : `Proposition indépendante, préparée à partir d'informations publiques sur ${E}. `}Cette page n'est pas référencée ; toute personne à qui vous transmettez votre lien peut l'ouvrir. <span class="ecran">${D.interne ? 'Vos visites depuis ce navigateur ne sont pas comptées.' : 'Stéphane voit si vous avez ouvert et parcouru cette page, sans cookie ni outil tiers.'}</span></span></footer>
 <div class="barre"><div class="w"><div class="cpt" id="cpt" aria-live="polite"></div><button id="inviter" type="button">Inviter un collègue</button><button class="fort" id="envoyer" type="button">Prévenir Stéphane</button></div></div>
 <div class="avis" id="avis" hidden><span></span><button id="annuler" type="button">Annuler</button></div>
 <dialog id="d-origine" aria-labelledby="do-t"><h2 id="do-t">Effacer tout le travail fait sur cette liste ?</h2><p id="do-p"></p><pre id="do-l"></pre><p id="do-err" role="alert"></p><div class="fin"><button id="do-non" class="fort" type="button" autofocus>Garder le travail</button><button id="do-oui" class="danger" type="button">Oui, tout effacer</button></div></dialog>
 <dialog id="d-inviter" aria-labelledby="di-t"><form id="di-form" novalidate><h2 id="di-t">Inviter un collègue</h2><p>${D.mail ? 'Votre collègue recevra par mail son propre lien vers cette page.' : '<b>Aucun mail ne part d\'ici</b> : vous créez son lien, puis vous le copiez et le lui envoyez vous-même.'} Ses choix seront signés de son prénom. Stéphane verra son nom et son poste.</p><div class="champs"><label>Son prénom<input id="di-prenom" maxlength="40" autocomplete="off" required></label><label>Son nom de famille<input id="di-nom" maxlength="60" autocomplete="off" required></label><label>Son poste<input id="di-poste" maxlength="80" autocomplete="off" placeholder="Responsable commercial, office manager…" required></label>${D.mail ? '<label>Son adresse mail<input id="di-mail" type="email" maxlength="200" autocomplete="off" required><small>Elle sert à lui envoyer son lien. Stéphane la voit aussi ; elle n\'est ajoutée à aucune liste.</small></label>' : ''}</div><p id="di-err" role="alert"></p><div class="fin"><button id="di-go" class="fort" type="submit">${D.mail ? 'Lui envoyer son lien' : 'Créer son lien'}</button><button type="button" data-ferme>Fermer</button></div></form>
 <div id="di-ok" hidden><h2 id="di-titre" tabindex="-1"></h2><p id="di-suite" role="status"></p><input id="di-lien" readonly aria-label="Lien de votre collègue"><div class="fin" style="margin-top:12px"><button id="di-copier" class="fort" type="button">Copier le lien</button><button id="di-autre" type="button">Inviter une autre personne</button><button type="button" data-ferme>Fermer</button></div></div></dialog>
 <dialog id="d-envoi" aria-labelledby="de-t"><div id="de-form"><h2 id="de-t">Prévenir Stéphane que vous avez regardé</h2><label for="mot" style="font-size:14.5px;display:block;margin-bottom:5px">Un mot pour accompagner (facultatif)</label><textarea id="mot" placeholder="Ce qui vous parle, ce qui manque, par où vous commenceriez…"></textarea><pre id="resume"></pre><div class="fin"><button id="go" class="fort" type="button">Envoyer</button><button id="copier" type="button">Copier le texte</button><button id="fermer" type="button">Fermer</button></div><p id="de-err" role="alert" style="margin:12px 0 0"></p></div>
-<div id="de-ok" hidden><h2>C'est envoyé, merci.</h2><p>Stéphane revient vers vous avec une liste mise à jour et une proposition de premier besoin.</p><button id="fermer2" type="button">Fermer</button></div></dialog>`;
+<div id="de-ok" hidden><h2>C'est envoyé, merci.</h2><p>Stéphane revient vers vous avec une liste mise à jour et une proposition de premier besoin.</p><button id="fermer2" type="button">Fermer</button></div></dialog>`);
 }
 function besoinHTML(it) {
   const n = noteDe(it), j = jours(it), b0 = deBase(it.id);
@@ -373,7 +424,7 @@ function besoinHTML(it) {
 <div class="meta"><span>${it.v ? VAL[it.v] : 'valeur à définir'}</span><span>${j ? j + ' jours' : it.ajout ? 'effort à estimer' : 'inclus dans chaque besoin'}</span>${it.g ? `<span class="gs">${it.g.map((x, k) => `<i class="lettre g${x}" style="font-style:normal" title="${LET[k][1]} : ${x} sur 3">${LET[k][0]}</i>`).join('')}</span>` : ''}${b0 && b0.n !== it.n ? `<span>avant : ${esc(b0.n)}</span>` : ''}</div></div><div class="sc ${classeNote(n)}" title="Note sur 9">${n ?? '?'}</div>`;
   if (it.p) h += `<p class="pq">${esc(it.p)}</p>`;
   if (it.c) h += `<div class="com">${esc(it.c)}</div>`;
-  if (enEdition === it.id) { const x = saisie || it; h += `<div class="ed"><label>Nom du besoin<input class="e-n" maxlength="140" value="${esc(x.n)}"></label><label>Précision (ce qu'il doit faire, pour qui)<textarea class="e-c" maxlength="800">${esc(x.c)}</textarea></label><fieldset><legend style="padding:0 0 5px">Valeur pour vous</legend><div class="ac">${[1, 2, 3].map(v => `<button type="button" data-v="${v}" aria-pressed="${x.v === v}" class="${x.v === v ? 'on' : ''}">${VAL[v]}</button>`).join('')}</div></fieldset><div class="ac"><button type="button" class="on" data-a="save">Enregistrer</button><button type="button" data-a="cancel">Annuler</button></div></div>`; }
+  if (enEdition === it.id) { const x = saisie || it; h += `<div class="ed"><label>Nom du besoin<input class="e-n" maxlength="140" value="${esc(x.n)}"></label><label>Précision (ce qu'il doit faire, pour qui)<textarea class="e-c" maxlength="800">${esc(x.c)}</textarea></label><fieldset><legend style="padding:0 0 5px">${T('Valeur pour vous')}</legend><div class="ac">${[1, 2, 3].map(v => `<button type="button" data-v="${v}" aria-pressed="${x.v === v}" class="${x.v === v ? 'on' : ''}">${VAL[v]}</button>`).join('')}</div></fieldset><div class="ac"><button type="button" class="on" data-a="save">Enregistrer</button><button type="button" data-a="cancel">Annuler</button></div></div>`; }
   else if (it.sup) h += '<div class="ac"><button type="button" data-a="undel">Rétablir</button></div>';
   else h += `<div class="ac"><button type="button" data-a="ok" aria-pressed="${!!it.ok}" class="${it.ok ? 'on' : ''}">✓ ${it.ok ? 'Validé' : 'Valider'}</button><button type="button" data-a="edit">Modifier</button><button type="button" data-a="del">Supprimer</button></div>`;
   return h + '</div>';
@@ -413,7 +464,7 @@ function afficher() {
   $('#tout').textContent = ouverts.size === SYS.length ? 'Tout replier' : 'Tout déplier';
   const c = changes().length;
   $('#origine').disabled = !c;
-  $('#zone-texte').textContent = c ? `Attention : cela efface pour toute l'entreprise ${c > 1 ? `les ${c} choix faits` : 'le choix fait'} par ${liste(auteurs()) || 'vous'}.` : 'La liste est exactement celle que Stéphane vous a envoyée.';
+  $('#zone-texte').textContent = c ? `Attention : cela efface pour toute l'entreprise ${c > 1 ? `les ${c} choix faits` : 'le choix fait'} par ${liste(auteurs()) || VOUS()}.` : T('La liste est exactement celle que Stéphane vous a envoyée.');
   compteur();
   if (focus) (focus.id ? $(`#systemes [data-id="${focus.id}"] [data-a="${focus.a}"]`) : [...document.querySelectorAll('.sys>button')].find(b => b.dataset.s === focus.s))?.focus({ preventScroll: true });
 }
@@ -493,7 +544,7 @@ function leviers() {
 function provenance([, v, , k]) {
   if (v == null) return '<span class="src">à compléter</span>';
   if (!k) return '<span class="src cal">calculé</span>';
-  if (k in tapes) return '<span class="src">corrigé par vous</span>';
+  if (k in tapes) return T('<span class="src">corrigé par vous</span>');
   const e = eco()[k];
   if (e?.t === 'calculé') return '<span class="src cal">calculé</span>';
   if (e?.t !== 'publié') return '<span class="src">supposé</span>';
@@ -502,7 +553,7 @@ function provenance([, v, , k]) {
 function dessinerGain() {
   const L = leviers();
   const publics = [...new Set(L.flatMap(l => l.champs).map(k => eco()[k]).filter(x => x?.t === 'publié' && x.s).map(x => x.s))];
-  $('#g-intro').textContent = `Je ne connais pas vos vrais chiffres. Voici une première estimation, à adapter avec les vôtres. ${publics.length ? `Les chiffres publics viennent de ${liste(publics)}. Le reste est supposé.` : 'Tout est supposé, faute de chiffres publics.'}`;
+  $('#g-intro').textContent = T(`Je ne connais pas vos vrais chiffres. Voici une première estimation, à adapter avec les vôtres. ${publics.length ? `Les chiffres publics viennent de ${liste(publics)}. Le reste est supposé.` : 'Tout est supposé, faute de chiffres publics.'}`);
   const V = L.filter(l => l.id !== 'temps');
   dessinerMain(!!montres.temps);
   $('#lev').hidden = !V.length; $('#lev').style.setProperty('--l', V.length);
@@ -531,8 +582,8 @@ function dessinerCouts() {
 <div class="cent" aria-hidden="true">${P.map(x => `<span class="${x[0]}" style="flex:${x[2]} 1 0">${x[2] >= 6 ? x[2] + ' €' : ''}</span>`).join('')}${reste > 0 ? `<span class="c-aut" style="flex:${reste} 1 0"></span>` : ''}</div>
 <div class="postes" style="--l:${P.length}">${P.map(x => `<div><h4><i class="${x[0]}"></i>${x[1]}</h4><p class="pt">${x[2]} € sur 100 (${Object.keys(tapes).some(k => ['personnel', 'achats', 'effectif', 'personnes', 'coutPersonne'].includes(k)) ? 'corrigé par vous' : x[3]})</p><p class="eu">${x[4]}<small>${x[5]}</small></p><p>${x[6]}</p>${x[7] ? `<p class="bs">Besoin : <b>${esc(x[7])}</b></p>` : ''}</div>`).join('')}</div>`;
   const pied = `<p class="note"><b>Publié :</b> les dépenses et l'effectif, <a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.s)}</a>. <b>Estimé par moi :</b> le partage entre experts et équipe de gestion, et tous les gains.${reste > 0 ? ' Les impôts et l\'usure du matériel, en gris, ne sont pas concernés.' : ''}</p>`;
-  if ($('.co-c', el)) { $('.co-c', el).innerHTML = corps; return; } // la saisie en cours garde sa place
-  el.innerHTML = `<div class="co-c">${corps}</div>${pied}<details class="ecran"><summary>Corriger ces chiffres</summary><div class="sais">${['ca', 'personnel', 'achats', 'effectif', 'personnes'].map(k => `<label>${esc(NOMS[k])}<input data-g="${k}" inputmode="decimal" autocomplete="off" value="${G(k) == null ? '' : fr(G(k))}"></label>`).join('')}</div></details>`;
+  if ($('.co-c', el)) { $('.co-c', el).innerHTML = T(corps); return; } // la saisie en cours garde sa place
+  el.innerHTML = `<div class="co-c">${T(corps)}</div>${pied}<details class="ecran"><summary>Corriger ces chiffres</summary><div class="sais">${['ca', 'personnel', 'achats', 'effectif', 'personnes'].map(k => `<label>${esc(NOMS[k])}<input data-g="${k}" inputmode="decimal" autocomplete="off" value="${G(k) == null ? '' : fr(G(k))}"></label>`).join('')}</div></details>`;
 }
 const h1 = n => (Math.round(n * 10) / 10).toLocaleString('fr-FR');
 function dessinerMain(oui) {
@@ -540,7 +591,7 @@ function dessinerMain(oui) {
   if (!oui) return;
   const champ = (k, nom, v) => `<label>${esc(nom)}<input data-g="${esc(k)}" inputmode="decimal" autocomplete="off" value="${v == null ? '' : fr(v)}"></label>`, gr = mainOeuvre()?.gr || [];
   $('#mo').innerHTML = `<h3>Premier pas : le temps rendu à l'équipe</h3><p>Le temps passé chaque semaine sur des tâches répétitives de la liste, et ce qu'on pourrait en rendre.</p>
-<fieldset class="choix ecran"><legend>Ce temps, vous en faites quoi ?</legend><label><input type="radio" name="usage" value="0"${frais() ? '' : ' checked'}><span>Faire plus avec la même équipe</span></label><label><input type="radio" name="usage" value="1"${frais() ? ' checked' : ''}><span>Éviter une dépense : embauche ou sous-traitance</span></label></fieldset><div id="mo-res"></div>
+<fieldset class="choix ecran"><legend>${T('Ce temps, vous en faites quoi ?')}</legend><label><input type="radio" name="usage" value="0"${frais() ? '' : ' checked'}><span>Faire plus avec la même équipe</span></label><label><input type="radio" name="usage" value="1"${frais() ? ' checked' : ''}><span>Éviter une dépense : embauche ou sous-traitance</span></label></fieldset><div id="mo-res"></div>
 <details class="ecran"><summary>Corriger ces chiffres</summary><div class="sais">${['personnes', ...(gr.length > 1 ? ['experts'] : []), 'coutPersonne', 'rendu', 'ambition'].map(k => champ(k, k === 'personnes' && gr.length > 1 ? 'Personnes au commerce et à la gestion' : NOMS[k], G(k))).join('')}${gr.flatMap(g => g.t.map(t => champ(t.k, t.n + ', en heures par semaine', heuresDe(t)))).join('')}</div></details>`;
 }
 function recalculerMain() {
@@ -548,15 +599,15 @@ function recalculerMain() {
   $('#niv').hidden = $('#amb').hidden = !m;
   if (!m) { $('#mo-res').innerHTML = '<h4>À compléter : le nombre de personnes et leur coût annuel.</h4>'; return; }
   const deux = m.gr.length > 1, st = (...k) => k.every(x => x in tapes) ? 'corrigé par vous' : 'supposé', corrige = m.gr.some(g => g.t.some(t => t.k in tapes));
-  $('#mo-res').innerHTML = `<h4>En temps</h4><div class="quatre"><div><b>${h1(m.sem)} h</b>rendues par personne et par semaine</div><div><b>${fr(m.qui)}</b>personnes concernées</div><div><b>${fr(arrondi(m.an))} h</b>rendues par an, sur ${SEMAINES} semaines</div><div><b>${h1(m.postes)}</b>${m.postes < 2 ? 'équivalent temps plein' : 'équivalents temps plein'}</div></div>
+  $('#mo-res').innerHTML = T(`<h4>En temps</h4><div class="quatre"><div><b>${h1(m.sem)} h</b>rendues par personne et par semaine</div><div><b>${fr(m.qui)}</b>personnes concernées</div><div><b>${fr(arrondi(m.an))} h</b>rendues par an, sur ${SEMAINES} semaines</div><div><b>${h1(m.postes)}</b>${m.postes < 2 ? 'équivalent temps plein' : 'équivalents temps plein'}</div></div>
 <h4>En argent</h4><div class="pas3"><div><b>${euros(m.masse)}</b>par an : le coût de ces ${fr(m.qui)} personnes, à ${fr(G('coutPersonne'))}\u00a0€ chacune (${comptes() && !('coutPersonne' in tapes) ? 'calculé avec vos comptes' : st('coutPersonne')})</div><div><b>${euros(m.coutAvant)}</b>passent dans ces tâches, soit ${fr(Math.round(100 * m.avant / (m.qui * 35 * SEMAINES)))} % de leur semaine</div><div class="res3"><b>${euros(m.gain)}</b>${frais() ? 'de dépenses évitées' : 'de travail en plus possible'} par an, si on rend ${fr(G('rendu') ?? 0)} % de ce temps (${st('rendu')})</div></div>
 <h4>D'où viennent ces heures</h4><table class="tach"><thead><tr><th>Besoin de la liste</th><th>Aujourd'hui, par personne et par semaine</th><th>Rendu par an, à tous</th></tr></thead><tbody>${m.gr.map(g => `<tr class="grp"><td colspan="3">${fr(g.qui)} ${g.k === 'experts' ? `experts sur les projets et les services managés (${'experts' in tapes ? 'corrigé par vous' : `calculé : les ${fr(100 - G('partMissions'))} % qui ne seraient pas en mission chez un client`})` : `personnes${deux ? ' au commerce et à la gestion' : ''} (${st('personnes')})`}</td></tr>${g.t.map(t => `<tr><td>${esc(t.n)}</td><td>${h1(heuresDe(t) || 0)} h</td><td>${fr(arrondi((heuresDe(t) || 0) * g.qui * SEMAINES * (G('rendu') ?? 0) / 100))} h</td></tr>`).join('')}`).join('')}</tbody></table>
-<p class="note">${corrige ? 'Les autres heures par tâche sont supposées' : 'Toutes les heures par tâche sont supposées'}, à remplacer par les vôtres. Repère : une <a href="https://www.adobe.com/content/dam/dx-dc/pdf/fr/the-future-of-time-fr.pdf" target="_blank" rel="noopener noreferrer">enquête Adobe de 2021</a>, menée dans sept pays dont la France, estime qu'un tiers de la semaine part dans des tâches peu importantes. Ce temps devient un gain s'il sert à autre chose, comme vendre ou suivre vos clients, ou s'il évite une embauche. L'un ou l'autre : il ne compte qu'une fois.</p>`;
+<p class="note">${corrige ? 'Les autres heures par tâche sont supposées' : 'Toutes les heures par tâche sont supposées'}, à remplacer par les vôtres. Repère : une <a href="https://www.adobe.com/content/dam/dx-dc/pdf/fr/the-future-of-time-fr.pdf" target="_blank" rel="noopener noreferrer">enquête Adobe de 2021</a>, menée dans sept pays dont la France, estime qu'un tiers de la semaine part dans des tâches peu importantes. Ce temps devient un gain s'il sert à autre chose, comme vendre ou suivre vos clients, ou s'il évite une embauche. L'un ou l'autre : il ne compte qu'une fois.</p>`);
 }
 /* L'ambition : la même équipe, une fois presque toute la liste construite. Elle comprend le premier pas. */
 function dessinerAmbition(total) {
   const m = mainOeuvre(); if (!montres.temps || !m) return;
-  const a = fr(G('ambition') ?? 0), st = 'ambition' in tapes ? 'corrigé par vous' : 'supposé', cap = fr(Math.round(m.capacite * 100)), lien = (u, t) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+  const a = fr(G('ambition') ?? 0), st = 'ambition' in tapes ? T('corrigé par vous') : 'supposé', cap = fr(Math.round(m.capacite * 100)), lien = (u, t) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
   const nb = new Set([...m.gr.flatMap(g => g.t.map(t => t.n)), ...leviers().filter(l => l.id === 'jours' && l.gain != null).map(l => besoinDe(l.id)?.n)].filter(Boolean)).size;
   const eff = G('effectif'), qui = eff > m.qui ? `${fr(m.qui)} personnes sur ${fr(eff)}` : `les ${fr(m.qui)} personnes concernées`; // jamais toute l'entreprise si le calcul n'en prend qu'une partie
   $('#niv').innerHTML = `<div><span>Le premier pas</span><b>${euros(total)}</b>par an, avec ${nb} besoins de la liste</div><div class="res3"><span>L'ambition, une fois l'entreprise structurée</span>${frais() ? `<b>${euros(m.ambition)}</b>par an d'embauches ou de sous-traitance évitées pendant que l'activité grandit${comptes() ? `, avec le temps rendu à ${qui}` : ''}` : `<b>+ ${cap} % de capacité</b>${comptes() ? `pour ${qui}` : 'à équipe égale'}, soit ${euros(m.ambition)} de temps rendu par an`}</div>`;
@@ -616,7 +667,7 @@ function compteur() {
 function ouvrir(s) { ouverts.add(s); afficher(); $('#sys-' + SYS.findIndex(x => x.n === s)).scrollIntoView(); }
 let minuteur;
 let defaire = null;
-function avis(t, annulable) { defaire = annulable || null; const a = $('#avis'); $('span', a).textContent = t; $('#annuler').hidden = !annulable; a.hidden = false; clearTimeout(minuteur); minuteur = setTimeout(() => { a.hidden = true; }, annulable ? 15000 : 4000); }
+function avis(t, annulable) { defaire = annulable || null; const a = $('#avis'); $('span', a).textContent = T(t); $('#annuler').hidden = !annulable; a.hidden = false; clearTimeout(minuteur); minuteur = setTimeout(() => { a.hidden = true; }, annulable ? 15000 : 4000); }
 
 function resume() {
   const L = [], mot = $('#mot').value.trim();
@@ -663,7 +714,7 @@ function brancher() {
   let vue0 = 0; // ce que la personne a sous les yeux quand elle confirme
   const montrer = () => {
     vue0 = revision;
-    $('#do-p').textContent = `La liste redeviendra exactement celle que Stéphane a envoyée, pour vous et pour tous vos collègues. Sera effacé :`;
+    $('#do-p').textContent = T('La liste redeviendra exactement celle que Stéphane a envoyée, pour vous et pour tous vos collègues. Sera effacé :');
     $('#do-l').textContent = changes().map(x => `${x.n} : ${etats(x).join(', ')}${auteur(x) ? ' par ' + auteur(x) : ''}`).join('\n');
   };
   $('#origine').onclick = async () => { neuf = enEdition = null; if (attente.size) await vider(); afficher(); $('#do-err').textContent = ''; montrer(); dO.showModal(); };
@@ -677,13 +728,13 @@ function brancher() {
         catch (x) { avis(x.statut === 409 ? 'Un collègue a repris la liste depuis : écrivez à Stéphane, il a gardé une copie.' : 'Pas de réseau. Stéphane a gardé une copie, il peut tout remettre.'); }
       });
     } catch (x) {
-      if (x.statut === 409) { try { recevoir(await api('/travail')); montrer(); } catch (_) { /* l'essai suivant le dira */ } $('#do-err').textContent = 'Un collègue vient de changer quelque chose. Voici la liste à jour : relisez avant de confirmer.'; }
-      else $('#do-err').textContent = 'Rien n\'a été effacé : la connexion ne répond pas. Réessayez dans un instant.';
+      if (x.statut === 409) { try { recevoir(await api('/travail')); montrer(); } catch (_) { /* l'essai suivant le dira */ } $('#do-err').textContent = T('Un collègue vient de changer quelque chose. Voici la liste à jour : relisez avant de confirmer.'); }
+      else $('#do-err').textContent = T('Rien n\'a été effacé : la connexion ne répond pas. Réessayez dans un instant.');
     }
     b.disabled = false;
   };
   $('#annuler').onclick = () => { const f = defaire; $('#avis').hidden = true; if (f) f(); };
-  const maj = () => { $('#resume').textContent = resume() || 'Aucun choix pour le moment : laissez simplement un mot.'; $('#go').disabled = !resume(); };
+  const maj = () => { $('#resume').textContent = resume() || T('Aucun choix pour le moment : laissez simplement un mot.'); $('#go').disabled = !resume(); };
   $('#envoyer').onclick = () => { $('#de-form').hidden = false; $('#de-ok').hidden = true; $('#de-err').textContent = ''; maj(); dE.showModal(); };
   $('#mot').oninput = maj;
   $('#fermer').onclick = $('#fermer2').onclick = () => dE.close();
@@ -694,7 +745,7 @@ function brancher() {
       await api('/retours', { texte: resume() });
       $('#de-form').hidden = true; $('#de-ok').hidden = false;
     } catch (err) {
-      $('#de-err').innerHTML = err.apercu ? 'Ceci est un aperçu : l\'envoi fonctionnera sur la page en ligne.' : `L'envoi n'a pas marché. Copiez le texte et envoyez-le à <a style="color:inherit" href="mailto:${MAIL}?subject=${encodeURIComponent('Mes retours, ' + D.entreprise)}&body=${encodeURIComponent(resume().slice(0, 1500))}">${MAIL}</a>.`;
+      $('#de-err').innerHTML = err.apercu ? 'Ceci est un aperçu : l\'envoi fonctionnera sur la page en ligne.' : `${T('L\'envoi n\'a pas marché. Copiez le texte et envoyez-le')} à <a style="color:inherit" href="mailto:${MAIL}?subject=${encodeURIComponent('Mes retours, ' + D.entreprise)}&body=${encodeURIComponent(resume().slice(0, 1500))}">${MAIL}</a>.`;
     }
     b.disabled = false; b.textContent = 'Envoyer';
   };
@@ -707,16 +758,16 @@ function brancher() {
     e.preventDefault();
     const err = $('#di-err'), b = $('#di-go'), prenom = $('#di-prenom').value.trim(), nom = $('#di-nom').value.trim(), poste = $('#di-poste').value.trim(), champ = $('#di-mail'), mail = champ && champ.value.trim();
     const manque = !prenom ? '#di-prenom' : !nom ? '#di-nom' : !poste ? '#di-poste' : champ && !(mail && champ.checkValidity()) ? '#di-mail' : null;
-    err.textContent = manque === '#di-mail' ? 'Indiquez une adresse mail complète, par exemple prenom@entreprise.fr.' : manque ? 'Indiquez son prénom, son nom et son poste.' : '';
+    err.textContent = T(manque === '#di-mail' ? 'Indiquez une adresse mail complète, par exemple prenom@entreprise.fr.' : manque ? 'Indiquez son prénom, son nom et son poste.' : '');
     if (manque) return $(manque).focus();
     b.disabled = true; b.textContent = champ ? 'Envoi…' : 'Création…';
     try {
       const r = await api('/inviter', { prenom, nom, poste, ...(champ ? { mail } : {}) });
       $('#di-titre').textContent = r.mail ? `Le mail pour ${r.prenom} est parti` : r.mail === false ? 'Le mail n\'est pas parti' : `Le lien de ${r.prenom} est prêt`;
-      $('#di-suite').textContent = r.mail ? `Envoyé à ${mail}. S'il n'arrive pas d'ici quelques minutes, regardez dans les indésirables ou transmettez-lui ce lien.` : r.mail === false ? `Le lien de ${r.prenom} est bien créé : copiez-le et envoyez-le-lui vous-même.` : 'Copiez ce lien et envoyez-le-lui vous-même : il ouvre la même liste que la vôtre.'; $('#di-lien').value = r.lien; $('#di-copier').textContent = 'Copier le lien';
+      $('#di-suite').textContent = T(r.mail ? `Envoyé à ${mail}. S'il n'arrive pas d'ici quelques minutes, regardez dans les indésirables ou transmettez-lui ce lien.` : r.mail === false ? `Le lien de ${r.prenom} est bien créé : copiez-le et envoyez-le-lui vous-même.` : 'Copiez ce lien et envoyez-le-lui vous-même : il ouvre la même liste que la vôtre.'); $('#di-lien').value = r.lien; $('#di-copier').textContent = 'Copier le lien';
       $('#di-form').hidden = true; $('#di-ok').hidden = false; $('#di-titre').focus();
     } catch (x) {
-      err.textContent = x.apercu ? 'Ceci est un aperçu : l\'invitation fonctionnera sur la page en ligne.' : x.statut === 400 ? `Vérifiez le prénom et le nom (des lettres), le poste${champ ? ' et l\'adresse mail' : ''}.` : x.statut === 409 ? `Beaucoup de collègues sont déjà invités : écrivez à Stéphane, ${MAIL}.` : x.statut === 429 ? 'Trop d\'invitations d\'un coup : réessayez dans dix minutes.' : 'Le lien n\'a pas pu être créé. Réessayez dans un instant.';
+      err.textContent = T(x.apercu ? 'Ceci est un aperçu : l\'invitation fonctionnera sur la page en ligne.' : x.statut === 400 ? `Vérifiez le prénom et le nom (des lettres), le poste${champ ? ' et l\'adresse mail' : ''}.` : x.statut === 409 ? `Beaucoup de collègues sont déjà invités : écrivez à Stéphane, ${MAIL}.` : x.statut === 429 ? 'Trop d\'invitations d\'un coup : réessayez dans dix minutes.' : 'Le lien n\'a pas pu être créé. Réessayez dans un instant.');
     }
     b.disabled = false; b.textContent = champ ? 'Lui envoyer son lien' : 'Créer son lien';
   };
