@@ -291,6 +291,8 @@ pre{white-space:pre-wrap;font:14.5px/1.5 var(--fx),system-ui,sans-serif;backgrou
 .volet>blockquote{margin:0;background:var(--p-pale);border-radius:var(--r);padding:22px 24px}.volet>blockquote b{display:block;font:700 clamp(20px,2.2vw,24px)/1.28 var(--ft),system-ui,sans-serif}.volet>blockquote>span{display:block;margin-top:10px;font-size:14.5px;color:var(--doux)}
 .chemin{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:c}.chemin li{counter-increment:c;border-top:4px solid var(--p);padding-top:10px}.chemin b{display:block;font:700 18px/1.25 var(--ft),system-ui,sans-serif}.chemin b::before{content:counter(c) ". "}.chemin span{color:var(--doux);font-size:14.5px;line-height:1.4;display:block}
 .roles,.acces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.acces{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}:is(.roles,.acces)>div{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:15px 17px;font-size:15px}:is(.roles,.acces) h4{font:700 18px/1.25 var(--ft),system-ui,sans-serif;margin:0 0 5px}:is(.roles,.acces) p,.semaine p{color:var(--doux)}.roles .moi{background:var(--p-pale)}.acces .haut-a{grid-column:1/-1;border:2px solid var(--p-texte);text-align:center}
+#methode .note+.deux{margin-top:18px}
+.change{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-weight:600}.change li{display:flex;gap:10px;align-items:baseline}.change li::before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:var(--p)}
 .fiche1{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px}.fiche1>div{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:15px 17px;font-size:15px}.fiche1 h4{font:700 18px/1.25 var(--ft),system-ui,sans-serif;margin:0 0 5px}.fiche1 p{color:var(--doux)}.fiche1 .mentions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mentions i{font-style:normal;font-size:13.5px;font-weight:600;color:var(--texte);background:var(--p-pale);border-radius:99px;padding:3px 11px}.mentions .non{background:none;box-shadow:inset 0 0 0 1.5px var(--texte)}
 .semaine{list-style:none;margin:0 0 8px;padding:0;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r)}.semaine li{display:grid;grid-template-columns:130px minmax(0,1fr) 250px;gap:4px 20px;padding:13px 18px;font-size:15px;align-items:center}.semaine li+li{border-top:1px solid var(--ligne)}.semaine .q{color:var(--p-texte)}.semaine div>b{font:700 17px/1.3 var(--ft),system-ui,sans-serif}.semaine li>span{display:flex;flex-wrap:wrap;gap:6px}.semaine i{font-style:normal;font-size:13.5px;font-weight:600;background:var(--p-pale);border-radius:99px;padding:3px 11px}.semaine .plus-tard{border-top-style:dashed!important}
 .portes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.portes a{display:block;height:100%;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:18px;color:inherit;text-decoration:none}.portes a:hover{border-color:var(--p-texte)}.portes b{display:flex;justify-content:space-between;font:700 20px/1.25 var(--ft),system-ui,sans-serif;margin-bottom:6px}.portes b::after{content:"→";color:var(--p-texte)}.portes span{color:var(--doux);font-size:15px}
@@ -319,7 +321,7 @@ const APERCU = window.APERCU || null; // aperçu hors ligne : le contenu est pos
 const cle = APERCU ? 'apercu' : ((location.hash + location.search + location.pathname).match(/[#?/]([A-Za-z0-9]{20})(?![A-Za-z0-9])/) || [])[1] || '';
 /* Les pages : une adresse chacune, /mapping/?<clé>&page=carte, le même contenu chargé une fois.
    Le bouton « retour », un nouvel onglet ou un rechargement ouvrent donc la bonne page. */
-const PAGES = { accueil: 'Accueil', idees: 'Les idées', methode: 'La méthode', carte: 'La carte', roadmap: 'La roadmap', gain: 'Le gain' };
+const PAGES = { accueil: 'Accueil', idees: 'Les idées', methode: 'La méthode', donnees: 'Les données', carte: 'La carte', roadmap: 'La roadmap', gain: 'Le gain' };
 const adresse = p => '?' + cle + (p === 'accueil' ? '' : '&page=' + p);
 const lirePage = () => { const p = new URLSearchParams(location.search).get('page'); return Object.hasOwn(PAGES, p || '') ? p : 'accueil'; };
 const lien = (p, html, classe, vers) => `<a href="${adresse(p)}" data-p="${p}"${classe ? ` class="${classe}"` : ''}${vers ? ` data-vers="${vers}"` : ''}>${html}</a>`;
@@ -527,21 +529,21 @@ ${zone}</section>
 <div class="pg" data-pg="accueil">
 <section class="hero" id="accueil"><div><h1 tabindex="-1">${esc(titre)}</h1>
 <p class="promesse">${moi ? 'Je construis pour ma propre activité les systèmes que je propose aux entreprises.' : 'Je construis avec votre équipe les systèmes qui font tourner l\'entreprise, pour lui rendre du temps.'}</p>
-<p class="intro">${intro}</p>
 <div class="fin ecran">${lien('carte', 'Voir la carte des systèmes', 'bt fort')}${lien('methode', 'Comment ça se passe', 'bt')}</div></div>
 <div class="qui-suis"><img src="/img/stephane-168.jpg" width="96" height="96" alt="Stéphane Wickra, souriant"><span><b>Stéphane Wickra</b>L'IA et l'automatisation, au service de toute l'entreprise.</span></div></section>
 <section class="volet" id="pourquoi"><div><div class="lab">Pourquoi</div>
 <h2>Pour que l'entreprise ne repose plus sur la mémoire ou l'énergie de quelques personnes.</h2>
-<p>Construire ce système a longtemps demandé trop de temps. Avec l'IA, quelques personnes peuvent le bâtir, et toute l'équipe le fait vivre.</p>
+<p>Construire ce système a longtemps demandé trop de temps. Avec l'IA, c'est à portée de main.</p>
+<ul class="change"><li>Du temps pour ce qui compte vraiment</li><li>Un savoir qui reste dans l'entreprise</li><li>Une équipe qui fait évoluer ses outils elle-même</li></ul>
 <p class="ecran">${lien('idees', 'Les idées derrière', 'bt')}</p></div>
 <blockquote><b>« Le système fait tourner l'entreprise. Les gens font tourner le système. »</b><span>Michael E. Gerber, <span lang="en">The E-Myth Revisited</span>, traduit de l'anglais</span></blockquote></section>
 <section class="volet un" id="comment"><div><div class="lab">Comment</div>
 <h2>Un chantier à la fois, avec ceux qui le vivent.</h2></div>
-${etapes}
+<ol class="chemin court"><li><b>Voir</b></li><li><b>Choisir</b></li><li><b>Construire</b></li><li><b>Roder</b></li><li><b>Transmettre</b></li></ol>
 <p class="ecran">${lien('methode', 'La méthode en détail', 'bt')}</p></section>
 <section class="volet un" id="quoi"><div><div class="lab">Quoi</div>
 <h2>Une carte, une roadmap, et un premier chantier.</h2>
-<p>${moi ? 'Un état des lieux qui bouge avec mon activité : à chaque changement dans la carte, la roadmap se recalcule.' : `J'ai regardé l'activité de ${E} de l'extérieur, avec des informations publiques. Je me trompe forcément par endroits : corrigez, et la roadmap se recalcule. Vos collègues et moi voyons la même version, à jour.`}</p></div>
+<p>${intro}</p></div>
 <ul class="portes"><li>${lien('carte', '<b>La carte</b><span id="p-carte"></span>')}</li><li>${lien('roadmap', '<b>La roadmap</b><span id="p-roadmap"></span>')}</li><li>${lien('gain', `<b>Le gain</b><span>${gain ? 'Une première estimation, en temps et en euros, à corriger avec vos chiffres' : 'Du temps rendu, un savoir qui se partage, une équipe plus autonome'}</span>`)}</li></ul></section>
 <section class="volet un" id="decision"><div><div class="lab">À vous</div>
 <h2>${moi ? 'Le but : choisir le prochain chantier.' : 'Le but : choisir ensemble le premier chantier.'}</h2></div>
@@ -589,7 +591,13 @@ ${etapes}
 <li><b class="q">Vendredi</b><div><b>Essayer et prendre en main</b><p>Toute l'équipe essaie sur de vrais cas. Le sponsor voit le résultat.</p></div><span><i>Sponsor</i><i>Référent</i><i>Équipe</i></span></li>
 <li class="plus-tard"><b class="q">Six semaines</b><div><b>Roder</b><p>Un point court chaque semaine pour corriger. Puis on garde ou on coupe, chiffres à l'appui.</p></div><span><i>Référent</i></span></li></ol>
 <p class="note">Corriger ${lien('carte', 'la carte')}, c'est déjà commencer : comprendre, puis valider avec la réalité.</p>
-<h3 class="gt">Une seule base pour toute l'entreprise</h3>
+<div class="deux"><div class="enc"><h3>Avant de commencer : une demi-journée de formation, pour toute l'équipe</h3>${formation}</div>
+<div class="pile">${role}</div></div>
+<div class="enc large"><h3>Une façon de travailler : avec l'IA, sur un système commun</h3><div class="ia">
+<div class="socle"><h4>D'abord, le système</h4><p>Les mêmes données et les mêmes règles pour tous. Sans lui, on ne peut pas coordonner une équipe, ni une IA.</p></div>
+<div><h4>On travaille avec l'IA</h4><p class="qd">À l'écrit ou à l'oral, comme avec un assistant</p><p>Elle fait, votre équipe supervise et corrige en direct. On reste souple.</p><p>Par exemple : préparer un rendez-vous important.</p></div>
+<div><h4>Puis on cristallise</h4><p class="qd">Quand le processus est clair</p><p>Il devient une automatisation, qui fait toujours la même tâche. Parfois sans IA : une simple suite d'instructions suffit.</p><p>Par exemple : trier les demandes reçues.</p></div></div></div></section>${suite('donnees', 'Les données')}</div>
+<div class="pg" data-pg="donnees" hidden><section id="donnees"><div class="lab">Comment</div><h2>Une seule base pour toute l'entreprise.</h2>${fil('Les mêmes données pour tous, et à chacun ses accès.')}
 <div class="fiche1"><div><h4>Une personne, une seule fiche</h4><p>Il n'y a pas deux fois la même personne. Tous les contacts de l'entreprise sont donc dans une seule liste, et chacun porte sa mention.</p><p class="mentions"><i>Client</i><i>Prospect</i><i class="non">À ne pas contacter</i></p></div>
 <div><h4>Plusieurs systèmes s'en servent</h4><p>La prospection et la livraison utilisent la même liste. Ce que l'une met à jour, l'autre le voit.</p></div>
 <div><h4>Une veille sur le marché</h4><p>Au fur et à mesure, la liste montre les personnes qui comptent sur le marché de l'entreprise.</p></div></div>
@@ -599,13 +607,9 @@ ${etapes}
 <div><h4>Parfois, quelques champs suffisent</h4><p>On n'ouvre pas toute une table quand un seul champ est utile. Le reste est protégé.</p></div>
 <div><h4>Pour relier deux métiers, on se parle</h4><p>Le responsable en discute avec la personne qui gère l'autre partie des données.</p></div>
 <div><h4>Le dirigeant approuve les changements</h4><p>On lui explique le problème à régler. Il accepte la modification, ou non.</p></div></div>
-<div class="deux"><div class="enc"><h3>Avant de commencer : une demi-journée de formation, pour toute l'équipe</h3>${formation}</div>
-<div class="pile">${role}</div></div>
-<div class="enc large"><h3>Une façon de travailler : avec l'IA, sur un système commun</h3><div class="ia">
-<div class="socle"><h4>D'abord, le système</h4><p>Les mêmes données et les mêmes règles pour tous. Sans lui, on ne peut pas coordonner une équipe, ni une IA.</p></div>
-<div><h4>On travaille avec l'IA</h4><p class="qd">À l'écrit ou à l'oral, comme avec un assistant</p><p>Elle fait, votre équipe supervise et corrige en direct. On reste souple.</p><p>Par exemple : préparer un rendez-vous important.</p></div>
-<div><h4>Puis on cristallise</h4><p class="qd">Quand le processus est clair</p><p>Il devient une automatisation, qui fait toujours la même tâche. Parfois sans IA : une simple suite d'instructions suffit.</p><p>Par exemple : trier les demandes reçues.</p></div></div></div></section>${suite('carte', 'La carte')}</div>
+</section>${suite('carte', 'La carte')}</div>
 <div class="pg" data-pg="carte" hidden><section id="liste"><div class="lab">Quoi</div><h2 id="titre-carte"></h2>${fil('Un système ne vaut que s\'il colle à la réalité du terrain.')}
+<p class="sous">${moi ? 'Un état des lieux qui bouge avec mon activité : à chaque changement dans la carte, la roadmap se recalcule.' : `J'ai regardé l'activité de ${E} de l'extérieur, avec des informations publiques. Je me trompe forcément par endroits : corrigez, et la roadmap se recalcule. Vos collègues et moi voyons la même version, à jour.`}</p>
 <blockquote class="vrai"><b>« Le vrai produit d'une entreprise, c'est l'entreprise elle-même. »</b><span>Michael E. Gerber, <span lang="en">The E-Myth Revisited</span>, traduit de l'anglais. Pour un entrepreneur, ce qu'on construit, c'est l'ensemble. ${moi ? 'Voici le mien, système par système.' : 'Voici le vôtre, système par système.'}</span></blockquote>
 <ol class="gestes ecran"><li><div><b><i>1</i>Regarder</b><span>Touchez une branche pour l'ouvrir.</span></div></li>
 <li><div><b><i>2</i>Corriger</b><span>Ajoutez ce qui manque, changez ou supprimez le reste${moi ? '' : ', seul ou avec vos collègues'}.</span></div></li>
