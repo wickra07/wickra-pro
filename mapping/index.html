@@ -359,7 +359,7 @@ ${D.figee ? '' : `<section id="gain"><div class="lab"><b>03</b>Le gain</div>${ga
 <div id="systemes"></div>
 <div class="zone"><div><h3>Revenir à la version envoyée par Stéphane</h3><p id="zone-texte"></p></div><button id="origine" type="button">Tout effacer et revenir au départ…</button></div></section>
 </main>
-<footer class="w"><span class="sig"><i></i><span><b>Stéphane Wickra</b> · <a href="https://wickra.pro">wickra.pro</a> · <a href="mailto:${MAIL}">${MAIL}</a></span></span><span>${moi ? '' : `Proposition indépendante, préparée à partir d'informations publiques sur ${E}. `}Cette page n'est pas référencée ; toute personne à qui vous transmettez votre lien peut l'ouvrir. <span class="ecran">${D.interne ? 'Vos visites depuis ce navigateur ne sont pas comptées.' : 'Stéphane voit si vous avez ouvert et parcouru cette page, sans cookie ni outil tiers.'}</span></span></footer>
+<footer class="w"><span class="sig"><i></i><span><b>Stéphane Wickra</b> · <a href="https://wickra.pro">wickra.pro</a> · <a href="mailto:${MAIL}">${MAIL}</a></span></span><span>${moi ? '' : `Proposition indépendante, préparée à partir d'informations publiques sur ${E}. `}Cette page n'est pas référencée ; toute personne à qui vous transmettez votre lien peut l'ouvrir. <span class="ecran">${D.interne ? 'Vos visites depuis ce navigateur ne sont pas comptées.' : D.figee ? 'Stéphane voit si vous avez ouvert et parcouru cette page, sans cookie ni outil tiers.' : 'Stéphane voit si vous avez ouvert et parcouru cette page, et combien de temps, sans cookie ni outil tiers.'}</span></span></footer>
 <div class="barre"><div class="w"><div class="cpt" id="cpt" aria-live="polite"></div><button id="inviter" type="button">Inviter un collègue</button><button class="fort" id="envoyer" type="button">Prévenir Stéphane</button></div></div>
 <div class="avis" id="avis" hidden><span></span><button id="annuler" type="button">Annuler</button></div>
 <dialog id="d-origine" aria-labelledby="do-t"><h2 id="do-t">Effacer tout le travail fait sur cette liste ?</h2><p id="do-p"></p><pre id="do-l"></pre><p id="do-err" role="alert"></p><div class="fin"><button id="do-non" class="fort" type="button" autofocus>Garder le travail</button><button id="do-oui" class="danger" type="button">Oui, tout effacer</button></div></dialog>
@@ -733,8 +733,9 @@ function demarrer(d) {
   setInterval(rafraichir, 20000); addEventListener('focus', rafraichir); document.addEventListener('visibilitychange', rafraichir);
   addEventListener('beforeunload', e => { if (attente.size || enEdition) e.preventDefault(); });
 }
-/* Deux faits seulement : la page a été ouverte, puis parcourue. Un navigateur qui a
-   ouvert le lien de Stéphane n'est plus compté nulle part ; rien n'est écrit chez les autres. */
+/* Trois faits seulement : la page a été ouverte, parcourue, et combien de temps. Un
+   navigateur qui a ouvert le lien de Stéphane n'est plus compté nulle part ; rien n'est
+   écrit chez les autres. */
 function suivre() {
   try {
     if (D.interne) localStorage.setItem('visites-internes', '1');
@@ -748,7 +749,7 @@ function suivre() {
   let ouverte = false, parcourue = false, devant = false, minuterie, vuDepuis = 0, vu = 0;
   const chrono = () => { if (document.hidden) { if (vuDepuis) vu += Date.now() - vuDepuis; vuDepuis = 0; } else if (!vuDepuis) vuDepuis = Date.now(); };
   chrono(); addEventListener('visibilitychange', chrono);
-  const ouvrir = () => { if (ouverte) return; ouverte = true; gestes.forEach(g => removeEventListener(g, compter)); api('/ouverture', {}).catch(() => {}); attendre(); };
+  const ouvrir = () => { if (ouverte) return; ouverte = true; gestes.forEach(g => removeEventListener(g, compter)); api('/ouverture', {}).catch(() => {}); attendre(); mesurer(); };
   const parcourir = () => { if (parcourue) return; ouvrir(); parcourue = true; vue.disconnect(); api('/navigation', {}).catch(() => {}); };
   const attendre = () => { clearTimeout(minuterie); if (ouverte && devant) minuterie = setTimeout(parcourir, 2000); };
   const compter = e => { if (e.isTrusted && vu + (vuDepuis ? Date.now() - vuDepuis : 0) >= 10000) ouvrir(); };
@@ -757,6 +758,22 @@ function suivre() {
   addEventListener('click', e => { if (e.isTrusted && e.target.closest('nav a, #carte [data-s], #tout, #systemes button')) parcourir(); }, true);
   const vue = new IntersectionObserver(l => { devant = l[l.length - 1].isIntersecting; attendre(); }, { rootMargin: '-45% 0px' });
   vue.observe($('#liste'));
+  // Temps actif : page à l'écran et un geste dans la dernière minute. Le numéro de visite
+  // est tiré au hasard et reste en mémoire. Une page figée n'annonce pas cette mesure : rien.
+  if (D.figee) return;
+  let actif = 0, envoye = 0, avant = Date.now(), geste = avant;
+  const visite = [...crypto.getRandomValues(new Uint8Array(8))].map(o => o.toString(16).padStart(2, '0')).join('');
+  [...gestes, 'scroll'].forEach(g => addEventListener(g, () => { geste = Date.now(); }, { passive: true, capture: true }));
+  setInterval(() => { const t = Date.now(); if (!document.hidden && t - geste < 60000) actif += Math.min(t - avant, 2000); avant = t; }, 1000);
+  const envoyer = () => {
+    const secondes = Math.round(actif / 1000);
+    if (!ouverte || APERCU || secondes <= envoye) return;
+    envoye = secondes;
+    fetch(API + cle + '/temps', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ visite, secondes }) }).catch(() => {});
+  };
+  function mesurer() { if (D.figee) return; envoyer(); setInterval(envoyer, 30000); }
+  addEventListener('visibilitychange', () => { if (document.hidden) envoyer(); });
+  addEventListener('pagehide', envoyer);
 }
 const absente = (t, p) => { $('#page').innerHTML = `<div class="vide"><h2>${t}</h2><p>${p} <a style="color:inherit" href="mailto:${MAIL}">${MAIL}</a></p></div>`; };
 (async () => {
