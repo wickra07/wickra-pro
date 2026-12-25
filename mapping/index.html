@@ -501,7 +501,7 @@ ${v2 ? `<li><b>Comprendre et simplifier chaque processus</b>, le valider avec l'
   const note9 = `<p class="note">Note sur 9 : la valeur du besoin multipliée par la facilité à le construire. C'est une première estimation${moi ? '' : ', faite de l\'extérieur, à revoir ensemble'}.</p>`;
   const partage = 'Vos choix s\'enregistrent tout seuls : vos collègues qui ont leur propre lien les voient, et moi aussi. Pour en faire venir un, touchez « Inviter un collègue ».';
   const zone = `<div class="zone"><div><h3>Revenir à la version envoyée par Stéphane</h3><p id="zone-texte"></p></div><button id="origine" type="button">Tout effacer et revenir au départ…</button></div>`;
-  const etapes = `<ol class="chemin"><li><b>Voir</b><span>toute l'entreprise, sur la carte</span></li><li><b>Choisir</b><span>le premier chantier</span></li><li><b>Construire</b><span>avec l'équipe, dans une seule application</span></li><li><b>Roder</b><span>six semaines sur le terrain</span></li><li><b>Transmettre</b><span>l'équipe fait évoluer ses systèmes elle-même</span></li></ol>`;
+  const etapes = `<ol class="chemin"><li><b>Voir</b><span>toute l'entreprise sur la carte, et poser le socle</span></li><li><b>Choisir</b><span>le premier chantier</span></li><li><b>Construire</b><span>avec l'équipe, dans l'application</span></li><li><b>Roder</b><span>six semaines sur le terrain</span></li><li><b>Transmettre</b><span>l'équipe fait évoluer ses systèmes elle-même</span></li></ol>`;
   /* Ce qu'on sait de l'entreprise, sans la phrase qui annonce la liste. */
   const situation = moi ? 'Une activité que je construis avec la même méthode : un besoin à la fois, rodé, puis gardé ou coupé.' : (intro.split(/ (?=Voici (?:les|une) |Cette page |Avant de choisir )/)[0]);
   const suite = (p, n, vers) => `<div class="w-suite ecran">${lien(p, `<small>Ensuite</small>${n}`, 'bt', vers)}${p === 'accueil' ? '' : lien('accueil', 'Retour à l\'accueil')}</div>`;
@@ -592,6 +592,11 @@ ${moi ? '' : `<div class="juste ecran" id="juste"><div id="j-q"><b>Est-ce que je
 <div class="pg" data-pg="methode" hidden><section id="methode"><div class="lab">Comment</div><h2>Comprendre d'abord. Automatiser ensuite.</h2>${fil('Construire le système avec ceux qui le feront vivre.')}
 <p class="sous">Une entreprise change un système après l'autre. À chaque tour, l'équipe devient plus autonome.</p>
 ${etapes}
+<h3 class="gt">Dès l'arrivée, une seule application qui centralise tout</h3>
+<p class="sous app">Toute l'entreprise au même endroit, sur ${lien('donnees', 'les mêmes données')}. On commence avec très peu, et tout se construit au fur et à mesure.</p>
+<div class="fiche1 egal"><div><h4>Au départ, un socle léger</h4><p>On pose une base de données et une application presque vides. Elles se branchent sur les outils en place, et les premières informations remontent.</p></div>
+<div><h4>À chaque chantier, elle grandit</h4><p>Chaque besoin y ajoute sa partie. Petit à petit, ce qui se faisait dans les autres outils peut passer dans l'application.</p></div>
+<div><h4>Elle est faite sur mesure</h4><p>Comme on la construit, elle s'adapte à la façon de travailler de l'équipe, jusque dans le détail.</p></div></div>
 <h3 class="gt">Qui vient, et à quel moment</h3>
 <div class="roles"><div><h4>Le sponsor</h4><p>Le plus souvent, le dirigeant. Il donne le cap, choisit le chantier et valide le plan. Il revient à la fin pour voir le résultat.</p></div>
 <div><h4>Le référent</h4><p>Toujours une personne de l'équipe. C'est mon contact du début à la fin : il valide, puis il garde le système en vie.</p></div>
@@ -599,17 +604,12 @@ ${etapes}
 <div class="moi"><h4>Moi</h4><p>Je pose les questions, je simplifie, je construis avec l'IA et je transmets. Je sors de la boucle quand l'équipe est autonome.</p></div></div>
 <h3 class="gt">Une semaine de chantier, au quotidien</h3>
 <p class="sous">Un besoin, c'est un processus : une chose que l'équipe fait déjà, ou devrait faire. Voici la semaine type pour deux jours de construction. Un besoin plus gros prend plus de jours, dans le même ordre.</p>
-<ol class="semaine"><li><b class="q">Avant</b><div><b>Choisir et se former</b><p>Le chantier et le plan sont validés. Pour le tout premier, une demi-journée de formation réunit tout le monde.</p></div><span><i>Sponsor</i><i>Référent</i><i>Équipe</i></span></li>
+<ol class="semaine"><li><b class="q">Avant</b><div><b>Choisir et se former</b><p>Le chantier et le plan sont validés. Pour le tout premier, on pose aussi le socle de l'application, et une demi-journée de formation réunit tout le monde.</p></div><span><i>Sponsor</i><i>Référent</i><i>Équipe</i></span></li>
 <li><b class="q">Lundi</b><div><b>Comprendre</b><p>Qui le fait aujourd'hui, avec quoi, et où ça bloque.</p></div><span><i>Référent</i><i>Équipe</i></span></li>
 <li><b class="q">Mardi</b><div><b>Simplifier, puis valider</b><p>On enlève ce qui ne sert plus, avant de choisir un outil. Puis on vérifie que c'est bien la réalité.</p></div><span><i>Référent</i></span></li>
 <li><b class="q">Mercredi et jeudi</b><div><b>Construire dans l'application, et automatiser</b><p>Au maximum, mais seulement maintenant. Je montre l'avancée chaque soir.</p></div><span><i>Référent</i></span></li>
 <li><b class="q">Vendredi</b><div><b>Essayer et prendre en main</b><p>Toute l'équipe essaie sur de vrais cas. Le sponsor voit le résultat.</p></div><span><i>Sponsor</i><i>Référent</i><i>Équipe</i></span></li>
 <li class="plus-tard"><b class="q">Six semaines</b><div><b>Roder</b><p>Un point court chaque semaine pour corriger. Puis on garde ou on coupe, chiffres à l'appui.</p></div><span><i>Référent</i></span></li></ol>
-<h3 class="gt">Ce qu'on construit : une seule application, qui centralise tout</h3>
-<p class="sous app">Toute l'entreprise au même endroit, sur ${lien('donnees', 'les mêmes données')}. On ne construit pas tout d'un coup : l'application grandit à chaque chantier.</p>
-<div class="fiche1 egal"><div><h4>D'abord, elle se branche</h4><p>Les outils en place restent. L'application fait remonter les bonnes informations, là où on en a besoin.</p></div>
-<div><h4>Puis elle prend le relais</h4><p>Petit à petit, ce qui se faisait dans les autres outils peut passer dans l'application, un besoin après l'autre.</p></div>
-<div><h4>Elle est faite sur mesure</h4><p>Comme on la construit, elle s'adapte à la façon de travailler de l'équipe, jusque dans le détail.</p></div></div>
 <p class="note">Corriger ${lien('carte', 'la carte')}, c'est déjà commencer : comprendre, puis valider avec la réalité.</p>
 <div class="deux"><div class="enc"><h3>Avant de commencer : une demi-journée de formation, pour toute l'équipe</h3>${formation}</div>
 <div class="pile">${role}</div></div>
