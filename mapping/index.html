@@ -651,7 +651,7 @@ ${note9}
 <div class="enc large"><div class="ia vivante"><div><h4>Avant : une roadmap figée</h4><p>Décidée une fois, suivie jusqu'au bout, même quand la réalité a changé.</p></div><div class="v"><h4>Maintenant : une roadmap vivante</h4><p>À chaque pas, on vérifie que le suivant est le bon. Une meilleure idée arrive trois jours plus tard ? Elle entre dans la carte et l'ordre se recalcule. Rien ne se perd, le système garde tout.</p></div></div>
 <p id="plan-intro"></p>
 <div id="plan"></div>
-<div class="cles"><span><i class="form"></i>Formation, une demi-journée</span><span><i class="fait"></i>Construction</span><span><i class="rode"></i>Rodage, six semaines</span><span><i class="arret"></i>Pause</span></div>
+<div class="cles"><span><i class="form"></i>Première formation</span><span><i class="fait"></i>Construction</span><span><i class="rode"></i>Rodage, six semaines</span><span><i class="arret"></i>Pause</span></div>
 <p class="note" id="plan-note"></p></div>
 <p class="note" id="plan-ecart"></p>
 </section>${suite('gain', 'Le gain')}</div>
@@ -975,7 +975,7 @@ function trimestre(cle, l, tous, debut, dernier) {
   const entete = Array.from({ length: t * 3 + 3 - m1 }, (_, i) => { const q = lundis.filter(d => d.getMonth() === m1 + i); return q.length ? `<span style="grid-column:${col(q[0])}/span ${q.length}">${mois(m1 + i)}</span>` : ''; }).join('');
   return `<details data-t="${cle}" ${imprime || trimOuverts.has(cle) ? 'open' : ''}><summary><b>${titre[0].toUpperCase() + titre.slice(1)} ${an}</b><span>${pl(l.length, 'besoin')}</span><small>${parSys}</small></summary><ol class="casc">
 <li><span></span><span class="piste mois" style="--n:${lundis.length}" aria-hidden="true">${entete}</span></li>
-${debut ? `<li><span><b>Formation de l'équipe</b><small>une demi-journée, la semaine du ${leJour(debut)}</small></span>${piste('<i class="form" style="grid-column:1"></i>')}</li>` : ''}
+${debut ? `<li><span><b>Première formation</b><small>la semaine du ${leJour(debut)}</small></span>${piste('<i class="form" style="grid-column:1"></i>')}</li>` : ''}
 ${l.map(({ x, pour, du, au, fin: f, rode }) => `<li><span><b>${esc(x.n)}</b><small>${esc(nomSys(x.s))} · ${du < au ? `semaines du ${leJour(du)} et du ${leJour(au)}` : `semaine du ${leJour(du)}`}, rodé le ${leJour(plusJours(f, 4))}${pour ? `<br>À faire avant « ${esc(pour.n)} »` : ''}${x.ajout && !x.g ? '<br>Durée à préciser ensemble' : ''}</small></span>${piste(barre('fait', col(du), fin(au)) + barre('rode', col(rode), fin(f)))}</li>`).join('')}</ol>
 ${encore.length ? `<p class="encore">Toujours en rodage au début : ${encore.join(', ')}.</p>` : ''}</details>`;
 }
