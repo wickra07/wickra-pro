@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Demander un audit · Stéphane Wickra</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Je prépare une page sur votre entreprise : les systèmes dont elle pourrait avoir besoin et les processus qui font tourner chacun. À confronter à votre réalité.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="L'audit de votre entreprise, sur une page">
+<meta property="og:description" content="Les systèmes dont votre entreprise pourrait avoir besoin, et les processus qui font tourner chacun. À confronter à votre réalité.">
+<meta property="og:image" content="https://wickra.pro/img/og.jpg">
+<meta property="og:url" content="https://wickra.pro/audit/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e3d6c7">
+<link rel="canonical" href="https://wickra.pro/audit/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161616'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='Arial' font-weight='700'%3ESW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://crm-stephane.onrender.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* Charte beige / encre / jaune : le jaune ne sert que de surligneur. */
+:root{color-scheme:light;--mur:#e3d6c7;--papier:#faf8f5;--encre:#151c2c;--gris:#565a63;--ligne:#e2dcd4;--jaune:#ffc42e;--titre:"Space Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--papier);color:var(--encre);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ol{margin:0}
+h1,h2{font-family:var(--titre);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+mark{background:linear-gradient(transparent 62%,var(--jaune) 62%,var(--jaune) 92%,transparent 92%);color:inherit;padding:0 .06em;margin:0 -.06em}
+.large{max-width:1040px;margin:0 auto;padding:0 20px}
+.haut{background:var(--mur);position:relative;overflow:hidden}
+.haut .large{position:relative;padding-top:18px;padding-bottom:104px}
+.orbite{position:absolute;right:-150px;top:-70px;width:420px;pointer-events:none}
+.marque{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:600 1rem var(--titre);min-height:44px}
+.marque img{border-radius:50%}
+h1{font-size:clamp(2rem,6.4vw,3.3rem);margin:34px 0 14px;max-width:14ch}
+.haut p{font-size:1.08rem;color:#3f4450;max-width:44ch}
+.corps{display:grid;gap:36px;margin-top:-68px;padding-bottom:56px;position:relative}
+form,.merci{background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:22px 20px;display:grid;gap:16px;align-content:start}
+label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+label small{font-weight:400;font-size:.88rem;color:var(--gris)}
+input,textarea{font:400 16px/1.4 Inter,system-ui,sans-serif;color:inherit;background:var(--papier);border:1px solid #8d8a85;border-radius:9px;padding:11px 12px;width:100%}
+textarea{min-height:88px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--encre);outline-offset:2px}
+button{font:600 1.02rem Inter,system-ui,sans-serif;background:var(--encre);color:#fff;border:0;border-radius:9px;padding:14px 20px;min-height:48px;cursor:pointer}
+button[disabled]{opacity:.65;cursor:default}
+.erreur{color:#9b1c1c;font-weight:500}
+.erreur:empty{display:none}
+.piege{position:absolute;left:-9999px}
+details{font-size:.88rem;color:var(--gris)}
+summary{cursor:pointer;padding:6px 0}
+details p+p{margin-top:8px}
+h2{font-size:1.4rem;margin-bottom:16px}
+ol{list-style:none;padding:0;display:grid;gap:18px}
+li b{display:block;font-family:var(--titre);font-size:1.06rem}
+li span{color:var(--gris)}
+footer{border-top:1px solid var(--ligne);padding:20px 0 32px;font-size:.92rem;color:var(--gris)}
+footer a,details a{color:var(--encre)}
+[hidden]{display:none!important}
+@media(min-width:820px){
+  .orbite{right:-30px;top:-20px;width:560px}
+  .corps{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px}
+  form,.merci{padding:30px}
+  .suite{padding-top:104px}
+}
+</style>
+</head>
+<body>
+<header class="haut">
+  <svg class="orbite" viewBox="0 0 520 396" aria-hidden="true"><ellipse cx="470" cy="40" rx="250" ry="120" transform="rotate(-18 470 40)" fill="none" stroke="#151c2c" stroke-opacity=".32" stroke-width="1.5"/><ellipse cx="490" cy="20" rx="160" ry="70" transform="rotate(-18 490 20)" fill="none" stroke="#151c2c" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="3 7"/><g transform="translate(262 160) rotate(-40)"><path d="M0,-11 C10,-11 20,-6 24,0 C20,6 10,11 0,11 Z" fill="#faf8f5" stroke="#151c2c" stroke-width="2" stroke-linejoin="round"/><rect x="-7.5" y="-9" width="7.5" height="18" rx="2" fill="#ffc42e" stroke="#151c2c" stroke-width="2"/><circle cx="11" cy="0" r="3" fill="#151c2c"/></g><circle cx="236" cy="190" r="2.2" fill="#151c2c" fill-opacity=".6"/><circle cx="222" cy="204" r="1.6" fill="#151c2c" fill-opacity=".4"/></svg>
+  <div class="large">
+    <a class="marque" href="https://wickra.pro/"><img src="../img/stephane-168.jpg" alt="" width="40" height="40">Stéphane Wickra</a>
+    <h1>L'<mark>audit</mark> de votre entreprise, sur une page.</h1>
+    <p>Les systèmes dont votre entreprise pourrait avoir besoin, et les processus qui font tourner chacun. À confronter à votre réalité.</p>
+  </div>
+</header>
+
+<main class="large corps">
+  <form id="demande" action="mailto:stephane@wickra.pro" method="post" enctype="text/plain">
+    <label for="nom">Prénom et nom<input id="nom" name="nom" autocomplete="name" maxlength="100" required></label>
+    <label for="entreprise">Entreprise<input id="entreprise" name="entreprise" autocomplete="organization" maxlength="120" required></label>
+    <label for="mail">Mail<input id="mail" name="mail" type="email" autocomplete="email" maxlength="200" required></label>
+    <label for="site"><span>Site de l'entreprise <small>(facultatif)</small></span><input id="site" name="site" inputmode="url" autocomplete="url" autocapitalize="none" maxlength="200" placeholder="exemple.fr"></label>
+    <label for="besoin"><span>Qu'est-ce qui vous prend trop de temps aujourd'hui&nbsp;? <small>(facultatif)</small></span><textarea id="besoin" name="demande" maxlength="1500"></textarea></label>
+    <div class="piege" aria-hidden="true"><label for="fax">Ne pas remplir<input id="fax" name="fax" tabindex="-1" autocomplete="off"></label></div>
+    <p class="erreur" id="erreur" role="alert"></p>
+    <button id="envoyer">Demander mon audit</button>
+    <details>
+      <summary>Vos données servent seulement à préparer votre audit et à vous répondre.</summary>
+      <p>Stéphane Wickra en est responsable. Elles ne sont ni vendues ni ajoutées à une liste d'envoi, et passent seulement par les outils qui les hébergent et m'avertissent de votre demande. Elles sont effacées au plus tard un an après notre dernier échange.</p>
+      <p>Pour les consulter, les corriger ou les faire effacer&nbsp;: <a href="mailto:stephane@wickra.pro">stephane@wickra.pro</a>. Vous pouvez aussi vous adresser à la <a href="https://www.cnil.fr" rel="noopener">CNIL</a>.</p>
+    </details>
+  </form>
+
+  <section class="merci" id="merci" tabindex="-1" hidden>
+    <h2 style="margin:0">C'est noté.</h2>
+    <p>Je prépare l'audit de votre entreprise et je vous envoie le lien par mail <span class="delai"></span>.</p>
+    <p>Une précision à ajouter&nbsp;? Écrivez-moi à <a href="mailto:stephane@wickra.pro" style="color:inherit">stephane@wickra.pro</a>.</p>
+  </section>
+
+  <section class="suite">
+    <h2>Ce qui se passe ensuite</h2>
+    <ol>
+      <li><b>Je regarde votre activité</b><span>À partir de votre demande et des informations publiques sur l'entreprise.</span></li>
+      <li><b>Vous recevez votre page</b><span>Un lien personnel, par mail, <span class="delai"></span>.</span></li>
+      <li><b>Vous la corrigez</b><span>Vous validez, modifiez ou complétez la liste, seul ou avec vos collègues.</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer><div class="large">Stéphane Wickra · <a href="https://wickra.pro/">wickra.pro</a> · <a href="mailto:stephane@wickra.pro">stephane@wickra.pro</a></div></footer>
+
+<script>
+{
+  // Le délai promis, à un seul endroit.
+  const DELAI = 'sous quelques heures';
+  const API = 'https://crm-stephane.onrender.com/inscription';
+  const $ = (id) => document.getElementById(id);
+  for (const e of document.querySelectorAll('.delai')) e.textContent = DELAI;
+
+  // Un lien par endroit : wickra.pro/audit/?profil-linkedin, ?post-ford… Le mot
+  // libre après le « ? » arrive tel quel avec la demande, rien à déclarer ici.
+  // Les paramètres avec une valeur (utm_source=…) sont ceux des plateformes.
+  const provenance = () => {
+    for (const [mot, valeur] of new URLSearchParams(location.search)) if (!valeur && /^[a-z0-9-]{1,40}$/i.test(mot)) return mot.toLowerCase();
+    return /linkedin|lnkd\.in/i.test(document.referrer) ? 'linkedin' : 'direct';
+  };
+
+  const f = $('demande');
+  f.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const b = $('envoyer');
+    if (b.disabled) return;
+    $('erreur').textContent = '';
+    b.disabled = true; b.textContent = 'Envoi…';
+    try {
+      if (window.APERCU) await new Promise(r => setTimeout(r, 500));
+      else {
+        const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(new FormData(f)), provenance: provenance() }) });
+        if (!r.ok) throw new Error(r.status < 500 && (await r.json().catch(() => ({}))).erreur || '');
+      }
+      f.hidden = true; $('merci').hidden = false; $('merci').focus({ preventScroll: true }); $('merci').scrollIntoView({ block: 'center' });
+      f.reset();
+    } catch (e) {
+      $('erreur').textContent = e instanceof TypeError || !e.message ? 'L\'envoi n\'a pas marché. Réessayez dans une minute, ou écrivez à stephane@wickra.pro.' : e.message;
+    }
+    b.disabled = false; b.textContent = 'Demander mon audit';
+  });
+}
+</script>
+</body>
+</html>
